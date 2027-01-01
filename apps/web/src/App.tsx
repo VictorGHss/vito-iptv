@@ -499,7 +499,7 @@ export const App: React.FC = () => {
         />
       )}
       {filteredChannels.length > renderLimit && (
-        <button type="button" className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 vito-btn-secondary px-5 py-3 text-sm" onClick={() => setRenderLimit((count) => count + 80)}>
+        <button type="button" className="relative z-40 mx-auto my-6 block vito-btn-secondary px-5 py-3 text-sm" onClick={() => setRenderLimit((count) => count + 80)}>
           Mostrar mais canais ({renderLimit} de {filteredChannels.length})
         </button>
       )}

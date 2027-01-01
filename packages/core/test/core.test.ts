@@ -76,6 +76,10 @@ describe('Vito IPTV Core R04 — Catálogo Separado, Playlists Particulares e Se
     expect(parsed.rejectedInsecureCount).toBe(1);
     expect(parsed.rejectedPrivateHostCount).toBe(1);
     expect(parsed.ignoredHeaderDirectivesCount).toBe(1);
+    const duplicates = parseUserM3uPlaylist('#EXTM3U\n#EXTINF:-1,Same\nhttps://cdn.example/same.m3u8\n#EXTINF:-1,Same again\nhttps://cdn.example/same.m3u8', 'dup', 'Duplicates');
+    expect(duplicates.accepted).toHaveLength(1);
+    expect(duplicates.duplicateCount).toBe(1);
+    expect(() => parseUserM3uPlaylist('x'.repeat(2_000_001), 'large', 'Large')).toThrow();
 
     const labParsed = parseHttpsM3u(raw, 'lab');
     expect(labParsed.accepted[0]?.streamUrl).toBeNull();

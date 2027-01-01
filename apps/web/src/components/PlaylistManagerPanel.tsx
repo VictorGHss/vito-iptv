@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import {
   parseUserM3uPlaylist,
+  isPrivateOrLoopbackHost,
   type PrivatePlaylistRecord,
 } from '../../../../packages/core/src/index.js';
 import { R04_SAMPLE_M3U_CONTENT, R04_SAMPLE_M3U_NAME } from '../fixtures/r04LocalFixture.js';
@@ -24,7 +25,7 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
   const [playlistName, setPlaylistName] = useState<string>('');
   const [rawM3u, setRawM3u] = useState<string>('');
   const [remoteUrl, setRemoteUrl] = useState<string>('');
-  const [authorizedConfirmed, setAuthorizedConfirmed] = useState<boolean>(true);
+  const [authorizedConfirmed, setAuthorizedConfirmed] = useState<boolean>(false);
   const [busy, setBusy] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ kind: 'ok' | 'err'; text: string } | null>(null);
 
@@ -87,7 +88,13 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
     const file = e.target.files?.[0];
     if (!file) return;
     try {
-      const text = await file.text();
+      if (file.size > 2_000_000) throw new Error('Playlist excede o limite de 2 MB.');
+      const text = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Arquivo M3U inválido.'));
+        reader.onerror = () => reject(new Error('Falha ao ler arquivo.'));
+        reader.readAsText(file);
+      });
       const baseName = playlistName.trim() || file.name.replace(/\.(m3u8?|txt)$/i, '');
       finalizeImport(baseName, text, 'file', file.name);
     } catch {
@@ -99,11 +106,12 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
 
   const handleUrlImport = async () => {
     const url = remoteUrl.trim();
-    if (!url.startsWith('https://')) {
-      setFeedback({
-        kind: 'err',
-        text: 'A URL da playlist precisa utilizar HTTPS (https://...).',
-      });
+    let parsedUrl: URL;
+    try {
+      parsedUrl = new URL(url);
+      if (parsedUrl.protocol !== 'https:' || parsedUrl.username || parsedUrl.password || isPrivateOrLoopbackHost(parsedUrl.hostname)) throw new Error('blocked');
+    } catch {
+      setFeedback({ kind: 'err', text: 'Use uma URL HTTPS pública, sem credenciais ou endereços de rede local.' });
       return;
     }
     setBusy(true);
@@ -118,7 +126,7 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
         return;
       }
       const text = await res.text();
-      finalizeImport(playlistName.trim() || new URL(url).hostname, text, 'url', url);
+      finalizeImport(playlistName.trim() || parsedUrl.hostname, text, 'url', url);
     } catch {
       setFeedback({
         kind: 'err',

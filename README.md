@@ -25,11 +25,13 @@ npm run dev
 ## Build Android local
 
 ```sh
-cd native/android-capacitor
+cd apps/web
 npm ci
-npm run build:web
-npm run cap:sync
-npm run android:debug
+npm run build
+cd ../../native/android-capacitor
+npm ci
+npm run import:web-dist
+npm run build:apk:debug
 ```
 
 O APK debug é gerado em `native/android-capacitor/android/app/build/outputs/apk/debug/`. Não há publicação ou deploy automático configurado para esta integração.
