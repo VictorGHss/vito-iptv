@@ -1,15 +1,18 @@
 import React from 'react';
 import type { CatalogChannel } from '../../../../packages/core/src/index.js';
+import type { AccessFilter } from '../App.js';
 
 interface DesktopShellProps {
   readonly channels: readonly CatalogChannel[];
   readonly categories: readonly string[];
   readonly selectedCategory: string;
+  readonly accessFilter: AccessFilter;
   readonly searchQuery: string;
   readonly activeChannelId: string | null;
   readonly favorites: ReadonlySet<string>;
   readonly videoStage: React.ReactNode;
   readonly onSelectCategory: (cat: string) => void;
+  readonly onSelectAccessFilter: (filter: AccessFilter) => void;
   readonly onSearchChange: (q: string) => void;
   readonly onPlayChannel: (ch: CatalogChannel) => void;
   readonly onToggleFavorite: (channelId: string) => void;
@@ -17,16 +20,33 @@ interface DesktopShellProps {
   readonly onSwitchToTv: () => void;
 }
 
-/** Shell Desktop com estética Persona: sidebar inclinada, marca angular, watermark e cards com sombra dura. */
+const ACCESS_LABELS: Record<CatalogChannel['accessStatus'], { tag: string; cta: string; accent: boolean }> = {
+  authorized_direct: { tag: 'AUTORIZADO', cta: 'Assistir Agora', accent: true },
+  official_embed: { tag: 'EMBED OFICIAL', cta: 'Abrir Player Oficial', accent: true },
+  official_site_only: { tag: 'SITE OFICIAL', cta: 'Ver Site Oficial', accent: false },
+  restricted: { tag: 'RESTRITO', cta: 'Ver Motivo', accent: false },
+  unavailable: { tag: 'INDISPONÍVEL', cta: 'Ver Status', accent: false },
+};
+
+const FILTER_TABS: readonly { id: AccessFilter; label: string }[] = [
+  { id: 'all', label: 'Todos' },
+  { id: 'playable', label: 'Reprodução Autorizada' },
+  { id: 'official_site_only', label: 'Site Oficial' },
+  { id: 'restricted_or_unavailable', label: 'Restritos / Indisp.' },
+];
+
+/** Shell Desktop Persona: diferenciação clara de status de autorização, EPG e busca. */
 export const DesktopShell: React.FC<DesktopShellProps> = ({
   channels,
   categories,
   selectedCategory,
+  accessFilter,
   searchQuery,
   activeChannelId,
   favorites,
   videoStage,
   onSelectCategory,
+  onSelectAccessFilter,
   onSearchChange,
   onPlayChannel,
   onToggleFavorite,
@@ -42,7 +62,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
             <span className="vito-brand__suffix">IPTV</span>
           </div>
           <div className="mt-3">
-            <span className="vito-kicker">HTTPS • LIVE</span>
+            <span className="vito-kicker">HTTPS • CATÁLOGO R03</span>
           </div>
         </div>
 
@@ -54,7 +74,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                 key={cat}
                 type="button"
                 onClick={() => onSelectCategory(cat)}
-                className={`vito-focus-ring vito-nav-item px-3.5 py-2.5 text-sm ${
+                className={`vito-focus-ring vito-nav-item px-3.5 py-2 text-xs ${
                   active
                     ? 'vito-nav-item--active'
                     : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
@@ -89,9 +109,9 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
           {selectedCategory}
         </div>
 
-        <header className="vito-section-header relative z-10 mb-6 flex flex-wrap items-end justify-between">
+        <header className="vito-section-header relative z-10 mb-5 flex flex-wrap items-end justify-between">
           <div>
-            <span className="vito-kicker mb-2">SINAL ABERTO • {channels.length} CANAIS</span>
+            <span className="vito-kicker mb-2">{channels.length} CANAIS EXIBIDOS</span>
             <h1 className="vito-display-title text-4xl text-vito-ice">{selectedCategory}</h1>
           </div>
 
@@ -99,10 +119,28 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar canal ou categoria..."
+            placeholder="Buscar canal, país ou região..."
             className="vito-focus-ring mt-3 w-72 border border-vito-cyan/40 bg-vito-surface px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-400"
           />
         </header>
+
+        <div className="relative z-10 mb-6 flex flex-wrap items-center">
+          {FILTER_TABS.map((tab) => (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => onSelectAccessFilter(tab.id)}
+              className={`vito-focus-ring mb-2 mr-2 px-3 py-1.5 font-mono text-xs font-bold uppercase ${
+                accessFilter === tab.id
+                  ? 'bg-vito-cyan text-vito-canvas'
+                  : 'border border-vito-cyan/30 bg-vito-surface text-slate-200 hover:border-vito-cyan'
+              }`}
+              style={{ transform: 'skewX(-8deg)' }}
+            >
+              <span style={{ display: 'inline-block', transform: 'skewX(8deg)' }}>{tab.label}</span>
+            </button>
+          ))}
+        </div>
 
         <div className="relative z-10">{videoStage}</div>
 
@@ -110,17 +148,19 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
           {channels.map((ch, idx) => {
             const isFav = favorites.has(ch.channelId);
             const isActive = ch.channelId === activeChannelId;
+            const meta = ACCESS_LABELS[ch.accessStatus];
+            const playable =
+              ch.accessStatus === 'authorized_direct' || ch.accessStatus === 'official_embed';
+
             return (
               <div
                 key={ch.channelId}
-                style={{ animationDelay: `${Math.min(idx * 45, 360)}ms` }}
+                style={{ animationDelay: `${Math.min(idx * 35, 280)}ms` }}
                 className={`vito-animate-in vito-card p-4 ${isActive ? 'vito-card--active' : ''}`}
               >
                 <div className="flex items-start justify-between">
-                  <span
-                    className={`vito-kicker ${isActive ? 'vito-kicker--accent' : ''}`}
-                  >
-                    {isActive ? 'NO AR' : ch.quality}
+                  <span className={`vito-kicker ${meta.accent || isActive ? 'vito-kicker--accent' : ''}`}>
+                    {isActive && playable ? 'NO AR' : meta.tag}
                   </span>
                   <button
                     type="button"
@@ -128,7 +168,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                     onClick={() => onToggleFavorite(ch.channelId)}
                     className="font-mono text-xs font-bold uppercase text-vito-cyan hover:text-white"
                   >
-                    {isFav ? '★ FAV' : '☆ FAV'}
+                    {isFav ? '★' : '☆'}
                   </button>
                 </div>
 
@@ -136,15 +176,25 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                   {ch.title}
                 </h3>
                 <p className="mt-1 font-mono text-xs text-slate-300">
-                  {ch.category} // {ch.region}
+                  {ch.country} // {ch.region}
                 </p>
+                <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-400">
+                  <span>{ch.languages.join('/').toUpperCase()}</span>
+                  {ch.epg?.available ? (
+                    <span className="text-vito-cyan">EPG ({ch.epg.guidesCount})</span>
+                  ) : (
+                    <span>Sem EPG</span>
+                  )}
+                </div>
 
                 <button
                   type="button"
                   onClick={() => onPlayChannel(ch)}
-                  className="vito-focus-ring vito-btn-primary mt-4 w-full px-3 py-2 text-xs"
+                  className={`vito-focus-ring mt-4 w-full px-3 py-2 text-xs ${
+                    playable ? 'vito-btn-primary' : 'vito-btn-secondary'
+                  }`}
                 >
-                  <span>{isActive ? 'Reproduzindo' : 'Assistir Agora'}</span>
+                  <span>{isActive && playable ? 'Reproduzindo' : meta.cta}</span>
                 </button>
               </div>
             );

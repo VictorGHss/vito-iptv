@@ -2,18 +2,30 @@ import React, { useEffect } from 'react';
 import { init } from '@noriginmedia/norigin-spatial-navigation-core';
 import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
 import type { CatalogChannel } from '../../../../packages/core/src/index.js';
+import type { AccessFilter } from '../App.js';
 
 interface Tv10FootShellProps {
   readonly channels: readonly CatalogChannel[];
   readonly categories: readonly string[];
   readonly selectedCategory: string;
+  readonly accessFilter: AccessFilter;
   readonly activeChannelId: string | null;
+  readonly videoStage: React.ReactNode;
   readonly onSelectCategory: (cat: string) => void;
+  readonly onSelectAccessFilter: (filter: AccessFilter) => void;
   readonly onPlayChannel: (channel: CatalogChannel) => void;
   readonly onOpenLab: () => void;
 }
 
 let noriginInitialized = false;
+
+const TV_STATUS_TAG: Record<CatalogChannel['accessStatus'], string> = {
+  authorized_direct: 'AUTORIZADO',
+  official_embed: 'EMBED OFICIAL',
+  official_site_only: 'SITE OFICIAL',
+  restricted: 'RESTRITO',
+  unavailable: 'INDISPONÍVEL',
+};
 
 interface TvCardProps {
   readonly channel: CatalogChannel;
@@ -27,6 +39,9 @@ const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) =
     onEnterPress: () => onSelect(channel),
   });
 
+  const playable =
+    channel.accessStatus === 'authorized_direct' || channel.accessStatus === 'official_embed';
+
   return (
     <button
       ref={ref}
@@ -38,15 +53,16 @@ const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) =
       }`}
     >
       <div>
-        <span className={`vito-kicker ${focused || isActive ? 'vito-kicker--accent' : ''}`}>
-          {isActive ? 'NO AR' : channel.quality}
+        <span className={`vito-kicker ${focused || playable ? 'vito-kicker--accent' : ''}`}>
+          {isActive && playable ? 'NO AR' : TV_STATUS_TAG[channel.accessStatus]}
         </span>
         <div className="mt-3 font-heading text-xl font-bold leading-snug text-white">
           {channel.title}
         </div>
       </div>
-      <div className="mt-4 font-mono text-sm text-vito-cyan">
-        {channel.category} // {channel.region}
+      <div className="mt-4 font-mono text-xs text-vito-cyan">
+        {channel.country} // {channel.region}{' '}
+        {channel.epg?.available ? `• EPG (${channel.epg.guidesCount})` : ''}
       </div>
     </button>
   );
@@ -71,7 +87,7 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
       type="button"
       tabIndex={0}
       onClick={onSelect}
-      className={`vito-nav-item mb-2.5 px-4 py-3 text-base ${
+      className={`vito-nav-item mb-2 px-4 py-2.5 text-sm ${
         focused
           ? 'vito-nav-item--focused'
           : active
@@ -85,16 +101,19 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
 };
 
 /**
- * Shell 10-Foot UI com estética Persona para Android TV, Google TV e TV Boxes:
- * overscan 5%, foco D-pad de alto contraste com Norigin Spatial Navigation,
- * suporte simultâneo a air-mouse e sem backdrop-filter pesado.
+ * Shell 10-Foot UI com estética Persona para Android TV, Google TV, TV Boxes e navegadores de TV.
+ * Correção R03 (Bug 2): inclui o componente videoStage integrado no layout TV,
+ * além de delegar canais autorizados ao Media3 nativo quando em APK Android.
  */
 export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   channels,
   categories,
   selectedCategory,
+  accessFilter,
   activeChannelId,
+  videoStage,
   onSelectCategory,
+  onSelectAccessFilter,
   onPlayChannel,
   onOpenLab,
 }) => {
@@ -135,7 +154,7 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
         className="vito-tv-overscan relative z-10 flex min-h-screen text-vito-ice"
       >
         <aside className="vito-surface-block mr-8 w-64 shrink-0 p-5">
-          <div className="mb-6 border-b border-vito-cyan/20 pb-4">
+          <div className="mb-5 border-b border-vito-cyan/20 pb-4">
             <div className="vito-brand text-2xl">
               <span className="vito-brand__badge">VITO</span>
               <span className="vito-brand__suffix">IPTV</span>
@@ -145,17 +164,27 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
             </div>
           </div>
 
-          <nav aria-label="Categorias TV">
-            {categories.map((cat) => (
-              <TvNavButton
-                key={cat}
-                label={cat}
-                focusKey={`tv-cat-${cat}`}
-                active={selectedCategory === cat}
-                onSelect={() => onSelectCategory(cat)}
-              />
-            ))}
-            <div className="mt-5 border-t border-vito-cyan/20 pt-4">
+          <nav aria-label="Filtros e Categorias TV">
+            <TvNavButton
+              label={accessFilter === 'playable' ? 'Filtro: Só Autorizados' : 'Filtro: Todos'}
+              focusKey="tv-filter-toggle"
+              active={accessFilter === 'playable'}
+              onSelect={() =>
+                onSelectAccessFilter(accessFilter === 'playable' ? 'all' : 'playable')
+              }
+            />
+            <div className="my-3 border-t border-vito-cyan/20 pt-3">
+              {categories.map((cat) => (
+                <TvNavButton
+                  key={cat}
+                  label={cat}
+                  focusKey={`tv-cat-${cat}`}
+                  active={selectedCategory === cat}
+                  onSelect={() => onSelectCategory(cat)}
+                />
+              ))}
+            </div>
+            <div className="mt-4 border-t border-vito-cyan/20 pt-4">
               <TvNavButton
                 label="Laboratório Técnico"
                 focusKey="tv-open-lab"
@@ -171,16 +200,19 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
             {selectedCategory}
           </div>
 
-          <header className="vito-section-header relative z-10 mb-7 flex items-end justify-between">
+          <header className="vito-section-header relative z-10 mb-6 flex items-end justify-between">
             <div>
               <span className="vito-kicker mb-2">D-PAD • CONTROLE REMOTO</span>
               <h1 className="vito-display-title text-4xl text-vito-ice">{selectedCategory}</h1>
               <p className="mt-2 font-mono text-sm text-slate-300">
-                Use as setas e OK para abrir o canal em tela cheia (Media3 nativo no Android).
+                Use as setas e OK para abrir o canal. Sinais autorizados reproduzem direto no palco TV ou Media3 nativo.
               </p>
             </div>
-            <span className="vito-kicker">{channels.length} CANAIS HTTPS</span>
+            <span className="vito-kicker">{channels.length} CANAIS</span>
           </header>
+
+          {/* Correção Bug 2: palco de reprodução integrado no layout TV */}
+          <div className="relative z-10">{videoStage}</div>
 
           <div className="relative z-10 grid grid-cols-2 gap-6 lg:grid-cols-3">
             {channels.map((ch) => (

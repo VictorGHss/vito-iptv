@@ -5,7 +5,6 @@ import catalogRaw from '../../../data/catalog.json';
 import {
   buildApprovedOrigins,
   extractCategories,
-  parseHttpsM3u,
   type CatalogChannel,
   type CatalogDocument,
 } from '../../../packages/core/src/index.js';
@@ -25,16 +24,21 @@ import { DesktopShell } from './shells/DesktopShell.js';
 import { MobileShell } from './shells/MobileShell.js';
 import { Tv10FootShell } from './shells/Tv10FootShell.js';
 
+export type AccessFilter = 'all' | 'playable' | 'official_site_only' | 'restricted_or_unavailable';
+
 const initialCatalog = catalogRaw as CatalogDocument;
 
 export const App: React.FC = () => {
   const devicePort = useMemo(() => createDeviceAdapter(), []);
   const playerPort = useMemo(() => createUnifiedPlayerAdapter(), []);
 
-  const [channels, setChannels] = useState<readonly CatalogChannel[]>(initialCatalog.channels);
+  const channels = initialCatalog.channels;
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
+  const [accessFilter, setAccessFilter] = useState<AccessFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [favorites, setFavorites] = useState<Set<string>>(() => new Set(['rede-minas', 'tve-rs']));
+  const [favorites, setFavorites] = useState<Set<string>>(
+    () => new Set(['tv-camara', 'tv-senado', 'rpc-tv-curitiba']),
+  );
   const [capabilities, setCapabilities] = useState<DeviceCapabilities | null>(null);
   const [inputMode, setInputMode] = useState<InputMode>('pointer');
   const [showLab, setShowLab] = useState<boolean>(false);
@@ -86,11 +90,22 @@ export const App: React.FC = () => {
     const q = searchQuery.trim().toLowerCase();
     return channels.filter((ch) => {
       const catOk = selectedCategory === 'Todos' || ch.category === selectedCategory;
+      const accessOk =
+        accessFilter === 'all' ||
+        (accessFilter === 'playable' &&
+          (ch.accessStatus === 'authorized_direct' || ch.accessStatus === 'official_embed')) ||
+        (accessFilter === 'official_site_only' && ch.accessStatus === 'official_site_only') ||
+        (accessFilter === 'restricted_or_unavailable' &&
+          (ch.accessStatus === 'restricted' || ch.accessStatus === 'unavailable'));
       const queryOk =
-        !q || ch.title.toLowerCase().includes(q) || ch.category.toLowerCase().includes(q);
-      return catOk && queryOk;
+        !q ||
+        ch.title.toLowerCase().includes(q) ||
+        ch.category.toLowerCase().includes(q) ||
+        ch.country.toLowerCase().includes(q) ||
+        ch.region.toLowerCase().includes(q);
+      return catOk && accessOk && queryOk;
     });
-  }, [channels, selectedCategory, searchQuery]);
+  }, [channels, selectedCategory, accessFilter, searchQuery]);
 
   // Inicializa capacidades reais e listeners de entrada
   useEffect(() => {
@@ -107,7 +122,7 @@ export const App: React.FC = () => {
     };
   }, [devicePort]);
 
-  // Sincroniza allowlist de origens aprovadas com o player (Web e Nativo Media3)
+  // Sincroniza allowlist de sinais expressamente autorizados com o player
   useEffect(() => {
     playerPort.syncApprovedCatalog(allowlist).catch(() => {});
   }, [playerPort, allowlist]);
@@ -141,14 +156,28 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const handlePlayChannel = useCallback(
+  const handleSelectChannel = useCallback(
     (ch: CatalogChannel) => {
       setLastError(null);
       setActiveChannel(ch);
-      playerPort.play(ch).catch((err: unknown) => {
-        const message = err instanceof Error ? err.message : 'Falha ao iniciar canal.';
-        setLastError({ code: 'UNKNOWN', message, recoverable: false, channelId: ch.channelId });
-      });
+
+      if (ch.accessStatus === 'authorized_direct' && ch.streamUrl) {
+        playerPort
+          .play({
+            channelId: ch.channelId,
+            title: ch.title,
+            streamUrl: ch.streamUrl,
+            isLive: ch.isLive,
+          })
+          .catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : 'Falha ao iniciar canal.';
+            setLastError({ code: 'UNKNOWN', message, recoverable: false, channelId: ch.channelId });
+          });
+      } else {
+        // Para embed oficial, site oficial, restrito ou indisponível: encerra qualquer HLS anterior
+        playerPort.stop().catch(() => {});
+        setActiveChannel(ch);
+      }
     },
     [playerPort],
   );
@@ -176,22 +205,6 @@ export const App: React.FC = () => {
   const handleCloseLab = useCallback(() => {
     runWithWaveTransition(() => setShowLab(false));
   }, [runWithWaveTransition]);
-
-  const handleImportM3u = useCallback((rawText: string) => {
-    const parsed = parseHttpsM3u(rawText, 'lab-m3u');
-    if (parsed.accepted.length > 0) {
-      setChannels((prev) => {
-        const existingIds = new Set(prev.map((c) => c.channelId));
-        const fresh = parsed.accepted.filter((c) => !existingIds.has(c.channelId));
-        return [...prev, ...fresh];
-      });
-    }
-    return {
-      accepted: parsed.accepted.length,
-      rejectedInsecure: parsed.rejectedInsecureCount,
-      rejectedInvalid: parsed.rejectedInvalidCount,
-    };
-  }, []);
 
   const formFactor = capabilities?.formFactor ?? 'desktop';
 
@@ -222,7 +235,6 @@ export const App: React.FC = () => {
             inputMode={inputMode}
             allowlist={allowlist}
             onToggleManualTv={handleToggleManualTv}
-            onImportM3u={handleImportM3u}
             onClose={handleCloseLab}
           />
         </div>
@@ -231,9 +243,12 @@ export const App: React.FC = () => {
           channels={filteredChannels}
           categories={categories}
           selectedCategory={selectedCategory}
+          accessFilter={accessFilter}
           activeChannelId={activeChannel?.channelId ?? null}
+          videoStage={videoStage}
           onSelectCategory={setSelectedCategory}
-          onPlayChannel={handlePlayChannel}
+          onSelectAccessFilter={setAccessFilter}
+          onPlayChannel={handleSelectChannel}
           onOpenLab={handleOpenLab}
         />
       ) : formFactor === 'mobile' ? (
@@ -241,13 +256,15 @@ export const App: React.FC = () => {
           channels={filteredChannels}
           categories={categories}
           selectedCategory={selectedCategory}
+          accessFilter={accessFilter}
           searchQuery={searchQuery}
           activeChannelId={activeChannel?.channelId ?? null}
           favorites={favorites}
           videoStage={videoStage}
           onSelectCategory={setSelectedCategory}
+          onSelectAccessFilter={setAccessFilter}
           onSearchChange={setSearchQuery}
-          onPlayChannel={handlePlayChannel}
+          onPlayChannel={handleSelectChannel}
           onToggleFavorite={handleToggleFavorite}
           onOpenLab={handleOpenLab}
           onSwitchToTv={handleToggleManualTv}
@@ -257,13 +274,15 @@ export const App: React.FC = () => {
           channels={filteredChannels}
           categories={categories}
           selectedCategory={selectedCategory}
+          accessFilter={accessFilter}
           searchQuery={searchQuery}
           activeChannelId={activeChannel?.channelId ?? null}
           favorites={favorites}
           videoStage={videoStage}
           onSelectCategory={setSelectedCategory}
+          onSelectAccessFilter={setAccessFilter}
           onSearchChange={setSearchQuery}
-          onPlayChannel={handlePlayChannel}
+          onPlayChannel={handleSelectChannel}
           onToggleFavorite={handleToggleFavorite}
           onOpenLab={handleOpenLab}
           onSwitchToTv={handleToggleManualTv}

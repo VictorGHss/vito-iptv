@@ -29,7 +29,10 @@ const INITIAL_SNAPSHOT: PlayerStateSnapshot = {
 /**
  * Adaptador unificado do PlayerPort:
  * - No APK Android: usa VitoMedia3Plugin (Media3 1.11.2 fullscreen nativo).
- * - No iOS Safari / Web: usa <video> nativo HLS ou HLS.js 1.7.5 com a mesma allowlist HTTPS.
+ * - No iOS Safari / Web / Navegadores de TV: usa HLS.js 1.7.5 ou HLS nativo com allowlist HTTPS.
+ *
+ * Correção R03 (Bug 1): se play() for invocado antes da montagem do <video> no DOM,
+ * o stream fica enfileirado em pendingStream e inicia automaticamente ao montar o elemento.
  */
 export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
   const isNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
@@ -37,6 +40,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
   let snapshot: PlayerStateSnapshot = { ...INITIAL_SNAPSHOT };
   let videoEl: HTMLVideoElement | null = null;
   let hlsInstance: Hls | null = null;
+  let pendingStream: MediaStreamRef | null = null;
 
   const stateListeners = new Set<(s: PlayerStateSnapshot) => void>();
   const errorListeners = new Set<(e: PlayerError) => void>();
@@ -66,9 +70,84 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       hlsInstance = null;
     }
     if (videoEl) {
+      videoEl.onplaying = null;
+      videoEl.onwaiting = null;
+      videoEl.onpause = null;
+      videoEl.onended = null;
+      videoEl.onerror = null;
       videoEl.pause();
       videoEl.removeAttribute('src');
       videoEl.load();
+    }
+  };
+
+  const startWebPlayback = (stream: MediaStreamRef, v: HTMLVideoElement) => {
+    destroyWebHls();
+    v.muted = snapshot.isMuted;
+    v.volume = snapshot.volume;
+
+    v.onplaying = () =>
+      emitState({
+        ...snapshot,
+        state: 'playing',
+        channelId: stream.channelId,
+        positionMs: Math.round((v.currentTime || 0) * 1000),
+      });
+    v.onwaiting = () => emitState({ ...snapshot, state: 'buffering', channelId: stream.channelId });
+    v.onpause = () => {
+      if (snapshot.state === 'playing') {
+        emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
+      }
+    };
+    v.onended = () => emitState({ ...snapshot, state: 'ended', channelId: stream.channelId });
+
+    if (Hls.isSupported()) {
+      const hls = new Hls({
+        lowLatencyMode: false,
+        backBufferLength: 30,
+        maxBufferLength: 25,
+      });
+      hlsInstance = hls;
+      hls.on(Hls.Events.ERROR, (_evt, data) => {
+        if (data.fatal) {
+          emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+          emitError({
+            code:
+              data.type === Hls.ErrorTypes.NETWORK_ERROR
+                ? 'SOURCE_UNAVAILABLE'
+                : 'DECODER_INIT_FAILED',
+            message: `Erro HLS.js (${data.details}).`,
+            recoverable: false,
+            channelId: stream.channelId,
+          });
+        }
+      });
+      hls.loadSource(stream.streamUrl);
+      hls.attachMedia(v);
+      hls.on(Hls.Events.MANIFEST_PARSED, () => {
+        v.play().catch(() => {});
+      });
+    } else if (typeof v.canPlayType === 'function' && v.canPlayType('application/vnd.apple.mpegurl')) {
+      // Caminho nativo iOS Safari / WebKit
+      v.onerror = () => {
+        emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+        emitError({
+          code: 'SOURCE_UNAVAILABLE',
+          message: 'Falha ao carregar transmissão no player HLS nativo.',
+          recoverable: false,
+          channelId: stream.channelId,
+        });
+      };
+      v.src = stream.streamUrl;
+      v.play().catch(() => {});
+    } else {
+      emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+      emitError({
+        code: 'DECODER_INIT_FAILED',
+        message: 'Navegador sem suporte a MSE ou HLS nativo.',
+        recoverable: false,
+        channelId: stream.channelId,
+      });
     }
   };
 
@@ -83,16 +162,26 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     },
 
     attachVideoElement(video: HTMLVideoElement | null): void {
+      if (video === videoEl) return;
+      if (!video && videoEl) {
+        destroyWebHls();
+      }
       videoEl = video;
       if (videoEl) {
         videoEl.muted = snapshot.isMuted;
         videoEl.volume = snapshot.volume;
+        if (pendingStream && !isNative) {
+          const queued = pendingStream;
+          pendingStream = null;
+          startWebPlayback(queued, videoEl);
+        }
       }
     },
 
     async play(stream: MediaStreamRef): Promise<void> {
       const check = validateStreamUrl(stream.channelId, stream.streamUrl, allowlist);
       if (!check.ok) {
+        pendingStream = null;
         emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
         emitError(check.error);
         throw new Error(`${check.error.code}: ${check.error.message}`);
@@ -108,7 +197,6 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
         return;
       }
 
-      destroyWebHls();
       emitState({
         ...snapshot,
         state: 'preparing',
@@ -118,61 +206,13 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       });
 
       if (!videoEl) {
-        emitError({
-          code: 'UNKNOWN',
-          message: 'Elemento de vídeo ainda não montado na interface.',
-          recoverable: true,
-          channelId: stream.channelId,
-        });
+        // Aguarda a montagem do <video> pelo React e inicia automaticamente em attachVideoElement()
+        pendingStream = stream;
         return;
       }
 
-      const v = videoEl;
-      v.onplaying = () => emitState({ ...snapshot, state: 'playing', positionMs: Math.round(v.currentTime * 1000) });
-      v.onwaiting = () => emitState({ ...snapshot, state: 'buffering' });
-      v.onpause = () => {
-        if (snapshot.state === 'playing') {
-          emitState({ ...snapshot, state: 'paused' });
-        }
-      };
-      v.onended = () => emitState({ ...snapshot, state: 'ended' });
-
-      if (Hls.isSupported()) {
-        const hls = new Hls({
-          lowLatencyMode: false,
-          backBufferLength: 30,
-          maxBufferLength: 25,
-        });
-        hlsInstance = hls;
-        hls.on(Hls.Events.ERROR, (_evt, data) => {
-          if (data.fatal) {
-            emitState({ ...snapshot, state: 'error' });
-            emitError({
-              code: data.type === Hls.ErrorTypes.NETWORK_ERROR ? 'SOURCE_UNAVAILABLE' : 'DECODER_INIT_FAILED',
-              message: `Erro HLS.js (${data.details}).`,
-              recoverable: false,
-              channelId: stream.channelId,
-            });
-          }
-        });
-        hls.loadSource(stream.streamUrl);
-        hls.attachMedia(v);
-        hls.on(Hls.Events.MANIFEST_PARSED, () => {
-          v.play().catch(() => {});
-        });
-      } else if (v.canPlayType('application/vnd.apple.mpegurl')) {
-        // Caminho nativo iOS Safari PWA
-        v.src = stream.streamUrl;
-        v.play().catch(() => {});
-      } else {
-        emitState({ ...snapshot, state: 'error' });
-        emitError({
-          code: 'DECODER_INIT_FAILED',
-          message: 'Navegador sem suporte a MSE ou HLS nativo.',
-          recoverable: false,
-          channelId: stream.channelId,
-        });
-      }
+      pendingStream = null;
+      startWebPlayback(stream, videoEl);
     },
 
     async pause(): Promise<void> {
@@ -187,6 +227,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
     async stop(): Promise<void> {
       const prev = snapshot.channelId;
+      pendingStream = null;
       if (isNative) {
         await VitoMedia3.stop();
         return;
