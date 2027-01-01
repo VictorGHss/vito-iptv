@@ -1,5 +1,12 @@
 # Vito IPTV
 
+## Base de desenvolvimento
+
+A branch `main` é a base oficial para todo desenvolvimento futuro. Atualize sua
+cópia de `main` antes de criar uma branch de trabalho. Integrações chegam à
+`main` após a validação dos gates e autorização explícita.
+
+
 Plataforma IPTV multiplataforma focada em desempenho, segurança de mídia e compatibilidade com celulares, navegadores, Android TV, Google TV e TV Boxes.
 
 ## Arquitetura
