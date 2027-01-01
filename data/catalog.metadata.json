@@ -1,17 +1,20 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T14:45:00Z",
+  "generatedAt": "2027-01-01T21:35:00Z",
   "iptvOrgSnapshot": {
     "worldChannels": 32400,
     "brTotal": 833,
     "brActiveNonNsfw": 801,
-    "channelsJsonSha256": "2e4c0be4f0b4a7eb0fbbbcf77926ede61fffb6060d5668343fb86f496f476455"
+    "channelsJsonSha256": "2e4c0be4f0b4a7eb0fbbbcf77926ede61fffb6060d5668343fb86f496f476455",
+    "databaseChannels": 9822,
+    "databaseCsvSha256": "345389427e28ec43c58ff73ba2bdaa4c37781a7d75238c4eaef2ca5015bdd1d6",
+    "importedMetadataOnly": 9786
   },
   "summary": {
-    "cataloged": 55,
+    "cataloged": 9841,
     "approved_direct": 2,
     "approved_embed": 0,
-    "official_link": 29,
+    "official_link": 9815,
     "subscription_required": 10,
     "pending_review": 8,
     "unavailable": 6,

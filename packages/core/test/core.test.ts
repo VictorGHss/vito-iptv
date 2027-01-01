@@ -23,7 +23,7 @@ const channels = composeCatalog(
 );
 
 describe('Vito IPTV Core R03 — Contrato em 4 Arquivos e 6 Estados', () => {
-  it('compõe 55 canais deduplicados e restringe allowlist a playback.approved.json', () => {
+  it('compõe o catálogo expandido deduplicados e restringe allowlist a playback.approved.json', () => {
     const ids = channels.map((c) => c.channelId);
     expect(new Set(ids).size).toBe(ids.length);
     expect(channels.length).toBe(55);

@@ -14,6 +14,7 @@ import {
   type MetadataDocument,
   type PlaybackApprovedDocument,
   type RestrictedDocument,
+  importPrivatePlaylist, readPrivatePlaylists, savePrivatePlaylist, type PrivatePlaylist,
 } from '../../../packages/core/src/index.js';
 import type {
   DeviceCapabilities,
@@ -49,7 +50,18 @@ export const App: React.FC = () => {
   const devicePort = useMemo(() => createDeviceAdapter(), []);
   const playerPort = useMemo(() => createUnifiedPlayerAdapter(), []);
 
-  const channels = composedCatalog;
+  const [privatePlaylists, setPrivatePlaylists] = useState<PrivatePlaylist[]>(() => readPrivatePlaylists());
+  const [extendedCatalog, setExtendedCatalog] = useState<CatalogChannel[]>([]);
+  useEffect(() => {
+    let active = true;
+    fetch(new URL('data/catalog.metadata.extended.json', document.baseURI))
+      .then((response) => { if (!response.ok) throw new Error('Catálogo ampliado indisponível'); return response.json() as Promise<MetadataDocument>; })
+      .then((metadata) => { if (!active) return; setExtendedCatalog(composeCatalog(metadata, { schemaVersion: '3.0.0', approved: [] }, { schemaVersion: '3.0.0', restricted: [] }, { schemaVersion: '3.0.0', timezone: 'UTC', entries: [] })); })
+      .catch(() => { /* catálogo curado continua disponível offline */ });
+    return () => { active = false; };
+  }, []);
+  const channels = useMemo(() => [...composedCatalog, ...extendedCatalog, ...privatePlaylists.flatMap((playlist) => playlist.channels)], [extendedCatalog, privatePlaylists]);
+  const [importMessage, setImportMessage] = useState('');
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [accessFilter, setAccessFilter] = useState<AccessFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -239,6 +251,15 @@ export const App: React.FC = () => {
 
   return (
     <div className={isLowRam ? 'vito-low-ram' : ''}>
+      <label className="fixed bottom-4 right-4 z-50 vito-btn-secondary cursor-pointer px-4 py-3 text-xs shadow-lg">
+        Importar playlist M3U
+        <input className="sr-only" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl,text/plain" onChange={async (event) => {
+          const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; if (!file) return;
+          try { const text = await new Promise<string>((resolve, reject) => { const reader = new FileReader(); reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Arquivo M3U inválido.')); reader.onerror = () => reject(new Error('Falha ao ler arquivo.')); reader.readAsText(file); }); const { playlist, result } = importPrivatePlaylist(file.name, text); savePrivatePlaylist(playlist); setPrivatePlaylists(readPrivatePlaylists()); setImportMessage(`${result.accepted.length} canais importados para playlist particular; ${result.rejectedInsecureCount} HTTP/restritos, ${result.rejectedInvalidCount} inválidos e ${result.duplicateCount} duplicados ignorados.`); }
+          catch (error) { setImportMessage(error instanceof Error ? error.message : 'Não foi possível importar a playlist.'); }
+        }} />
+      </label>
+      {importMessage && <div role="status" className="fixed bottom-16 right-4 z-50 max-w-sm border border-vito-cyan bg-vito-surface p-3 text-sm text-vito-ice">{importMessage}<button className="ml-3 underline" onClick={() => setImportMessage('')}>Fechar</button></div>}
       <PersonaBackdrop lowRam={isLowRam} />
       <WaveTransitionOverlay transitionKey={waveKey} visible={waveVisible} disabled={isLowRam} />
 
