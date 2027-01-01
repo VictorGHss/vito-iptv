@@ -1,0 +1,147 @@
+# WORKFLOW CANDIDATO — MANTIDO FORA DE .github/workflows/ ATÉ AUTORIZAÇÃO DA CENTRAL
+# Gatilho exclusivamente manual (workflow_dispatch) para preservar a franquia compartilhada
+# do GitHub Pro estudantil (US$ 18/mês Actions). Zero push/PR/cron/tag e zero deploy.
+
+name: Vito IPTV Android Manual Verification (Candidate)
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_tv_emulator:
+        description: "Executar emulador Android TV (KVM)"
+        type: boolean
+        default: true
+      run_low_ram_emulator:
+        description: "Executar emulador Low-RAM (1024 MB, API 28)"
+        type: boolean
+        default: false
+
+jobs:
+  android-build-and-unit-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: native/android-capacitor
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: native/android-capacitor/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+          cache: "gradle"
+
+      - name: Instalar dependências Android Capacitor
+        run: npm ci
+
+      - name: Validar contratos compartilhados
+        run: npm run typecheck:ports
+
+      - name: Preparar shell diagnóstico (ou dist web se presente)
+        run: |
+          if [ -f "../../apps/web/dist/index.html" ]; then
+            bash scripts/import-web-dist.sh
+          else
+            bash scripts/use-test-shell.sh
+          fi
+
+      - name: Executar testes unitários Kotlin e compilar APK Debug
+        run: bash scripts/build-debug-apk.sh
+
+      - name: Publicar APK Debug e relatórios de teste (retenção curta 5 dias)
+        uses: actions/upload-artifact@v4
+        with:
+          name: vito-iptv-android-debug-apk
+          retention-days: 5
+          path: |
+            native/android-capacitor/android/app/build/outputs/apk/debug/app-debug.apk
+            native/android-capacitor/android/app/build/reports/tests/testDebugUnitTest/
+
+  android-tv-emulator-smoke:
+    needs: android-build-and-unit-tests
+    if: ${{ inputs.run_tv_emulator }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: vito-iptv-android-debug-apk
+          path: artifacts
+
+      - name: Habilitar KVM para emulação acelerada
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          test -w /dev/kvm
+
+      - name: Smoke Test Android TV (LEANBACK_LAUNCHER + D-pad)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: android-tv
+          arch: x86_64
+          disable-animations: true
+          script: |
+            adb install -r artifacts/app-debug.apk
+            adb shell monkey -p br.com.vito.iptv -c android.intent.category.LEANBACK_LAUNCHER 1
+            sleep 4
+            adb shell input dpad keyevent 22 23 4
+            adb exec-out screencap -p > tv-smoke.png
+            adb logcat -d -t 200 | sed -E 's/([?&][^=]+=)[^& ]+/\1REDACTED/g' > tv-logcat-sanitized.txt
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vito-iptv-tv-emulator-evidence
+          retention-days: 5
+          path: |
+            tv-smoke.png
+            tv-logcat-sanitized.txt
+
+  android-low-ram-smoke:
+    needs: android-build-and-unit-tests
+    if: ${{ inputs.run_low_ram_emulator }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: vito-iptv-android-debug-apk
+          path: artifacts
+
+      - name: Habilitar KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          test -w /dev/kvm
+
+      - name: Smoke Test Low-RAM (1024 MB, API 28)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 28
+          target: google_apis
+          arch: x86_64
+          ram-size: 1024M
+          disable-animations: true
+          script: |
+            adb install -r artifacts/app-debug.apk
+            adb shell monkey -p br.com.vito.iptv -c android.intent.category.LAUNCHER 1
+            sleep 4
+            adb shell dumpsys meminfo br.com.vito.iptv | head -n 35 > lowram-meminfo.txt
+            adb exec-out screencap -p > lowram-smoke.png
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vito-iptv-lowram-evidence
+          retention-days: 5
+          path: |
+            lowram-smoke.png
+            lowram-meminfo.txt

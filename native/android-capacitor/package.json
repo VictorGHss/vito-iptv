@@ -1,0 +1,23 @@
+{
+  "name": "@vito/android-capacitor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Camada nativa Android / Android TV / TV Box (Capacitor 8 + AndroidX Media3) do Vito IPTV",
+  "license": "MIT",
+  "scripts": {
+    "typecheck:ports": "tsc -p ../../packages/platform-ports/tsconfig.json",
+    "stage:test-shell": "bash scripts/use-test-shell.sh",
+    "import:web-dist": "bash scripts/import-web-dist.sh",
+    "cap:sync": "cap sync android",
+    "build:apk:debug": "bash scripts/build-debug-apk.sh"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.5.1",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.5.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.5.1",
+    "typescript": "^5.7.3"
+  }
+}
