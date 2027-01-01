@@ -21,14 +21,14 @@ interface MobileShellProps {
 }
 
 const ACCESS_LABELS: Record<CatalogChannel['accessStatus'], { tag: string; cta: string; accent: boolean }> = {
-  authorized_direct: { tag: 'AUTORIZADO', cta: 'Assistir Agora', accent: true },
-  official_embed: { tag: 'EMBED OFICIAL', cta: 'Player Oficial', accent: true },
-  official_site_only: { tag: 'SITE OFICIAL', cta: 'Ver Site Oficial', accent: false },
-  restricted: { tag: 'RESTRITO', cta: 'Ver Restrição', accent: false },
+  approved_direct: { tag: 'APROVADO • HLS', cta: 'Assistir Agora', accent: true },
+  approved_embed: { tag: 'EMBED OFICIAL', cta: 'Player Oficial', accent: true },
+  official_link: { tag: 'SITE OFICIAL', cta: 'Ver Site Oficial', accent: false },
+  subscription_required: { tag: 'ASSINATURA', cta: 'Serviço Oficial', accent: false },
+  pending_review: { tag: 'EM REVISÃO', cta: 'Ver Portal', accent: false },
   unavailable: { tag: 'INDISPONÍVEL', cta: 'Ver Status', accent: false },
 };
 
-/** Shell Mobile Persona: alvos >= 44px, filtros de status de autorização e safe-areas iOS. */
 export const MobileShell: React.FC<MobileShellProps> = ({
   channels,
   categories,
@@ -81,7 +81,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar canal, país ou região..."
+            placeholder="Buscar canal, rede ou região..."
             className="mt-3 w-full border border-vito-cyan/40 bg-vito-surface px-3 py-2.5 font-mono text-xs text-white placeholder-slate-400"
           />
         )}
@@ -91,9 +91,10 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             <div className="mt-3 flex space-x-2 overflow-x-auto pb-1">
               {([
                 ['all', 'Todos'],
-                ['playable', 'Autorizados'],
-                ['official_site_only', 'Site Oficial'],
-                ['restricted_or_unavailable', 'Restritos'],
+                ['playable', 'Aprovados'],
+                ['official_link', 'Site Oficial'],
+                ['subscription_required', 'Assinatura'],
+                ['pending_or_unavailable', 'Revisão/Indisp.'],
               ] as const).map(([id, label]) => (
                 <button
                   key={id}
@@ -139,12 +140,12 @@ export const MobileShell: React.FC<MobileShellProps> = ({
             const isActive = ch.channelId === activeChannelId;
             const meta = ACCESS_LABELS[ch.accessStatus];
             const playable =
-              ch.accessStatus === 'authorized_direct' || ch.accessStatus === 'official_embed';
+              ch.accessStatus === 'approved_direct' || ch.accessStatus === 'approved_embed';
 
             return (
               <div
                 key={ch.channelId}
-                style={{ animationDelay: `${Math.min(idx * 35, 240)}ms` }}
+                style={{ animationDelay: `${Math.min(idx * 30, 210)}ms` }}
                 className={`vito-animate-in vito-card p-4 ${isActive ? 'vito-card--active' : ''}`}
               >
                 <div className="flex items-center justify-between">
@@ -161,7 +162,8 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                 </div>
                 <h3 className="mt-1 font-heading text-base font-bold text-white">{ch.title}</h3>
                 <p className="font-mono text-xs text-slate-300">
-                  {ch.country} // {ch.region} {ch.epg?.available ? `• EPG (${ch.epg.guidesCount})` : ''}
+                  {ch.modality.toUpperCase()} // {ch.region}{' '}
+                  {ch.epg?.available ? `• EPG (${ch.epg.guidesCount})` : ''}
                 </p>
                 <button
                   type="button"

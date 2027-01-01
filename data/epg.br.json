@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "3.0.0",
+  "generatedAt": "2027-01-01T14:45:00Z",
+  "timezone": "America/Sao_Paulo",
+  "sources": [
+    "iptv-org/api (guides.json)",
+    "limaalef/BrazilTVEPG (referência XMLTV sanitizada)"
+  ],
+  "entries": [
+    {
+      "channelId": "tv-camara",
+      "epgId": "TVCamara.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "tv-senado",
+      "epgId": "TVSenado.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "tv-brasil",
+      "epgId": "TVBrasil.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 3,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv",
+        "tvbrasil.ebc.com.br"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "tv-parana-turismo",
+      "epgId": "TVParanaTurismo.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "rpc-tv-curitiba",
+      "epgId": "RPCTVCuritiba.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "rpc-tv-maringa",
+      "epgId": "RPCTVMaringa.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "rpc-tv-foz-do-iguacu",
+      "epgId": "RPCTVFozdoIguacu.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "band-curitiba",
+      "epgId": "BandCuritiba.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "rede-massa-pr",
+      "epgId": "RedeMassa.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "rede-minas",
+      "epgId": "RedeMinas.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "tve-rs",
+      "epgId": "TVERS.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "canal-futura",
+      "epgId": "CanalFutura.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "sbt-nacional",
+      "epgId": "SBTNacional.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "record-tv",
+      "epgId": "Record.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 3,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv",
+        "teleboy.ch"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "record-news",
+      "epgId": "RecordNews.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 7,
+      "primarySite": "chaines-tv.orange.fr",
+      "sites": [
+        "chaines-tv.orange.fr",
+        "meo.pt",
+        "meuguia.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "cnn-brasil",
+      "epgId": "CNNBrasil.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "jovem-pan-news",
+      "epgId": "JovemPanNews.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "pluto.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "dw-english",
+      "epgId": "DW.de",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 52,
+      "primarySite": "anteltv.com.uy",
+      "sites": [
+        "anteltv.com.uy",
+        "cableplus.com.uy",
+        "chaines-tv.orange.fr"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "france-24",
+      "epgId": "France24.fr",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 118,
+      "primarySite": "airtelxstream.in",
+      "sites": [
+        "airtelxstream.in",
+        "cableplus.com.uy",
+        "canalplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "nhk-world-japan",
+      "epgId": "NHKWorldJapan.jp",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 54,
+      "primarySite": "canalplus.com",
+      "sites": [
+        "canalplus.com",
+        "chaines-tv.orange.fr",
+        "dens.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "al-jazeera",
+      "epgId": "AlJazeera.qa",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 91,
+      "primarySite": "aljazeera.com",
+      "sites": [
+        "aljazeera.com",
+        "canalplus.com",
+        "chaines-tv.orange.fr"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "euronews-pt",
+      "epgId": "EuronewsPortuguese.fr",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 11,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "meo.pt",
+        "nostv.pt"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "euronews-en",
+      "epgId": "EuronewsEnglish.fr",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 59,
+      "primarySite": "bein.com",
+      "sites": [
+        "bein.com",
+        "cubmu.com",
+        "digiturk.com.tr"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "bloomberg-tv",
+      "epgId": "BloombergTV.us",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 73,
+      "primarySite": "bein.com",
+      "sites": [
+        "bein.com",
+        "canalplus.com",
+        "chaines-tv.orange.fr"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "red-bull-tv-fast",
+      "epgId": "RedBullTV.at",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 12,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "nzxmltv.com",
+        "pluto.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "abc-news-live-fast",
+      "epgId": "ABCNewsLive.us",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 7,
+      "primarySite": "epg.iptvx.one",
+      "sites": [
+        "epg.iptvx.one",
+        "i.mjh.nz",
+        "pluto.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "rtp-africa",
+      "epgId": "RTPAfrica.pt",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 5,
+      "primarySite": "meo.pt",
+      "sites": [
+        "meo.pt",
+        "nostv.pt",
+        "rtp.pt"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "globonews",
+      "epgId": "GloboNews.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "sportv",
+      "epgId": "SporTV.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "sportv-2",
+      "epgId": "SporTV2.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "premiere-clubes",
+      "epgId": "PremiereClubes.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "combate",
+      "epgId": "Combate.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "gnt",
+      "epgId": "GNT.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "multishow",
+      "epgId": "Multishow.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "gloob",
+      "epgId": "Gloob.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "bandsports",
+      "epgId": "BandSports.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "espn-brasil",
+      "epgId": "ESPN.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "sky-news-uk",
+      "epgId": "SkyNews.uk",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 33,
+      "primarySite": "chaines-tv.orange.fr",
+      "sites": [
+        "chaines-tv.orange.fr",
+        "freeview.co.uk",
+        "guidatv.sky.it"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "tv-justica",
+      "epgId": "TVJustica.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "nasa-tv-legacy",
+      "epgId": "NASATV.us",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "tvtv.us",
+      "sites": [
+        "tvtv.us"
+      ],
+      "brazilTvEpgEligible": false
+    }
+  ]
+}

@@ -20,10 +20,11 @@ interface Tv10FootShellProps {
 let noriginInitialized = false;
 
 const TV_STATUS_TAG: Record<CatalogChannel['accessStatus'], string> = {
-  authorized_direct: 'AUTORIZADO',
-  official_embed: 'EMBED OFICIAL',
-  official_site_only: 'SITE OFICIAL',
-  restricted: 'RESTRITO',
+  approved_direct: 'APROVADO • HLS',
+  approved_embed: 'EMBED OFICIAL',
+  official_link: 'SITE OFICIAL',
+  subscription_required: 'ASSINATURA',
+  pending_review: 'EM REVISÃO',
   unavailable: 'INDISPONÍVEL',
 };
 
@@ -40,7 +41,7 @@ const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) =
   });
 
   const playable =
-    channel.accessStatus === 'authorized_direct' || channel.accessStatus === 'official_embed';
+    channel.accessStatus === 'approved_direct' || channel.accessStatus === 'approved_embed';
 
   return (
     <button
@@ -61,7 +62,7 @@ const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) =
         </div>
       </div>
       <div className="mt-4 font-mono text-xs text-vito-cyan">
-        {channel.country} // {channel.region}{' '}
+        {channel.modality.toUpperCase()} // {channel.region}{' '}
         {channel.epg?.available ? `• EPG (${channel.epg.guidesCount})` : ''}
       </div>
     </button>
@@ -100,11 +101,6 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
   );
 };
 
-/**
- * Shell 10-Foot UI com estética Persona para Android TV, Google TV, TV Boxes e navegadores de TV.
- * Correção R03 (Bug 2): inclui o componente videoStage integrado no layout TV,
- * além de delegar canais autorizados ao Media3 nativo quando em APK Android.
- */
 export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   channels,
   categories,
@@ -166,7 +162,7 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
 
           <nav aria-label="Filtros e Categorias TV">
             <TvNavButton
-              label={accessFilter === 'playable' ? 'Filtro: Só Autorizados' : 'Filtro: Todos'}
+              label={accessFilter === 'playable' ? 'Filtro: Só Aprovados' : 'Filtro: Todos'}
               focusKey="tv-filter-toggle"
               active={accessFilter === 'playable'}
               onSelect={() =>
@@ -205,13 +201,12 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
               <span className="vito-kicker mb-2">D-PAD • CONTROLE REMOTO</span>
               <h1 className="vito-display-title text-4xl text-vito-ice">{selectedCategory}</h1>
               <p className="mt-2 font-mono text-sm text-slate-300">
-                Use as setas e OK para abrir o canal. Sinais autorizados reproduzem direto no palco TV ou Media3 nativo.
+                Use as setas e OK. Sinais aprovados reproduzem direto no palco TV ou Media3 nativo.
               </p>
             </div>
             <span className="vito-kicker">{channels.length} CANAIS</span>
           </header>
 
-          {/* Correção Bug 2: palco de reprodução integrado no layout TV */}
           <div className="relative z-10">{videoStage}</div>
 
           <div className="relative z-10 grid grid-cols-2 gap-6 lg:grid-cols-3">

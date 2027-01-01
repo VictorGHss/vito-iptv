@@ -1,12 +1,19 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
-import catalogRaw from '../../../data/catalog.json';
+import metaRaw from '../../../data/catalog.metadata.json';
+import playbackRaw from '../../../data/playback.approved.json';
+import restrictedRaw from '../../../data/catalog.restricted.json';
+import epgRaw from '../../../data/epg.br.json';
 import {
   buildApprovedOrigins,
+  composeCatalog,
   extractCategories,
   type CatalogChannel,
-  type CatalogDocument,
+  type EpgDocument,
+  type MetadataDocument,
+  type PlaybackApprovedDocument,
+  type RestrictedDocument,
 } from '../../../packages/core/src/index.js';
 import type {
   DeviceCapabilities,
@@ -24,20 +31,30 @@ import { DesktopShell } from './shells/DesktopShell.js';
 import { MobileShell } from './shells/MobileShell.js';
 import { Tv10FootShell } from './shells/Tv10FootShell.js';
 
-export type AccessFilter = 'all' | 'playable' | 'official_site_only' | 'restricted_or_unavailable';
+export type AccessFilter =
+  | 'all'
+  | 'playable'
+  | 'official_link'
+  | 'subscription_required'
+  | 'pending_or_unavailable';
 
-const initialCatalog = catalogRaw as CatalogDocument;
+const composedCatalog: readonly CatalogChannel[] = composeCatalog(
+  metaRaw as MetadataDocument,
+  playbackRaw as PlaybackApprovedDocument,
+  restrictedRaw as RestrictedDocument,
+  epgRaw as EpgDocument,
+);
 
 export const App: React.FC = () => {
   const devicePort = useMemo(() => createDeviceAdapter(), []);
   const playerPort = useMemo(() => createUnifiedPlayerAdapter(), []);
 
-  const channels = initialCatalog.channels;
+  const channels = composedCatalog;
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [accessFilter, setAccessFilter] = useState<AccessFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [favorites, setFavorites] = useState<Set<string>>(
-    () => new Set(['tv-camara', 'tv-senado', 'rpc-tv-curitiba']),
+    () => new Set(['tv-camara', 'mux-qa-reference', 'rpc-tv-curitiba', 'sportv']),
   );
   const [capabilities, setCapabilities] = useState<DeviceCapabilities | null>(null);
   const [inputMode, setInputMode] = useState<InputMode>('pointer');
@@ -93,21 +110,22 @@ export const App: React.FC = () => {
       const accessOk =
         accessFilter === 'all' ||
         (accessFilter === 'playable' &&
-          (ch.accessStatus === 'authorized_direct' || ch.accessStatus === 'official_embed')) ||
-        (accessFilter === 'official_site_only' && ch.accessStatus === 'official_site_only') ||
-        (accessFilter === 'restricted_or_unavailable' &&
-          (ch.accessStatus === 'restricted' || ch.accessStatus === 'unavailable'));
+          (ch.accessStatus === 'approved_direct' || ch.accessStatus === 'approved_embed')) ||
+        (accessFilter === 'official_link' && ch.accessStatus === 'official_link') ||
+        (accessFilter === 'subscription_required' && ch.accessStatus === 'subscription_required') ||
+        (accessFilter === 'pending_or_unavailable' &&
+          (ch.accessStatus === 'pending_review' || ch.accessStatus === 'unavailable'));
       const queryOk =
         !q ||
         ch.title.toLowerCase().includes(q) ||
         ch.category.toLowerCase().includes(q) ||
         ch.country.toLowerCase().includes(q) ||
-        ch.region.toLowerCase().includes(q);
+        ch.region.toLowerCase().includes(q) ||
+        (ch.network ?? '').toLowerCase().includes(q);
       return catOk && accessOk && queryOk;
     });
   }, [channels, selectedCategory, accessFilter, searchQuery]);
 
-  // Inicializa capacidades reais e listeners de entrada
   useEffect(() => {
     let active = true;
     devicePort.getCapabilities().then((caps) => {
@@ -122,12 +140,10 @@ export const App: React.FC = () => {
     };
   }, [devicePort]);
 
-  // Sincroniza allowlist de sinais expressamente autorizados com o player
   useEffect(() => {
     playerPort.syncApprovedCatalog(allowlist).catch(() => {});
   }, [playerPort, allowlist]);
 
-  // Eventos do PlayerPort
   useEffect(() => {
     const unsubState = playerPort.onStateChange((snap) => setPlayerState(snap));
     const unsubError = playerPort.onError((err) => setLastError(err));
@@ -141,7 +157,6 @@ export const App: React.FC = () => {
     };
   }, [playerPort]);
 
-  // Botão Back físico no Android (Capacitor App)
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
     const handlePromise = CapApp.addListener('backButton', () => {
@@ -161,7 +176,7 @@ export const App: React.FC = () => {
       setLastError(null);
       setActiveChannel(ch);
 
-      if (ch.accessStatus === 'authorized_direct' && ch.streamUrl) {
+      if (ch.accessStatus === 'approved_direct' && ch.streamUrl) {
         playerPort
           .play({
             channelId: ch.channelId,
@@ -174,7 +189,6 @@ export const App: React.FC = () => {
             setLastError({ code: 'UNKNOWN', message, recoverable: false, channelId: ch.channelId });
           });
       } else {
-        // Para embed oficial, site oficial, restrito ou indisponível: encerra qualquer HLS anterior
         playerPort.stop().catch(() => {});
         setActiveChannel(ch);
       }

@@ -7,14 +7,14 @@ export type StreamGuardResult =
 
 /**
  * Constrói a allowlist de origens aprovadas EXCLUSIVAMENTE para canais
- * com accessStatus === 'authorized_direct' e streamUrl HTTPS válida.
+ * com accessStatus === 'approved_direct' e streamUrl HTTPS válida.
  */
 export function buildApprovedOrigins(
   channels: readonly CatalogChannel[],
 ): ApprovedChannelOrigin[] {
   const out: ApprovedChannelOrigin[] = [];
   for (const ch of channels) {
-    if (ch.accessStatus !== 'authorized_direct' || !ch.streamUrl) continue;
+    if (ch.accessStatus !== 'approved_direct' || !ch.streamUrl) continue;
     try {
       const parsed = new URL(ch.streamUrl);
       if (parsed.protocol === 'https:') {
@@ -28,9 +28,7 @@ export function buildApprovedOrigins(
 }
 
 /**
- * Valida URL de transmissão na camada Web antes de invocar HLS.js ou Media3 nativo:
- * - Exige esquema https:// (sem HTTP cleartext em produção);
- * - Exige correspondência exata na allowlist de origens autorizadas.
+ * Valida URL de transmissão na camada Web antes de invocar HLS.js ou Media3 nativo.
  */
 export function validateStreamUrl(
   channelId: string,
@@ -72,7 +70,7 @@ export function validateStreamUrl(
       ok: false,
       error: {
         code: 'UNAUTHORIZED_ORIGIN',
-        message: `Origem ${parsed.origin} não consta na lista de sinais expressamente autorizados.`,
+        message: `Origem ${parsed.origin} não consta em playback.approved.json.`,
         recoverable: false,
         channelId,
       },

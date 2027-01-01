@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "3.0.0",
+  "generatedAt": "2027-01-01T14:45:00Z",
+  "policy": "Sem URLs de transmissão; apenas referência oficial e motivo do bloqueio ou assinatura.",
+  "restricted": [
+    {
+      "channelId": "globonews",
+      "iptvOrgId": "GloboNews.br",
+      "name": "GloboNews",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/globonews/",
+      "reason": "Canal por assinatura (Globoplay + Canais / operadoras). Autenticação e contratação ocorrem no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "sportv",
+      "iptvOrgId": "SporTV.br",
+      "name": "SporTV",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/sportv/",
+      "reason": "Canal esportivo por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "sportv-2",
+      "iptvOrgId": "SporTV2.br",
+      "name": "SporTV 2",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/sportv/",
+      "reason": "Canal esportivo por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "premiere-clubes",
+      "iptvOrgId": "PremiereClubes.br",
+      "name": "Premiere Clubes",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://premiere.globo.com/",
+      "reason": "Canal pay-per-view por assinatura (Premiere). Sem reprodução direta no Vito IPTV.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "combate",
+      "iptvOrgId": "Combate.br",
+      "name": "Combate",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://combate.globo.com/",
+      "reason": "Canal pay-per-view por assinatura (Combate). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "gnt",
+      "iptvOrgId": "GNT.br",
+      "name": "GNT",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/gnt/",
+      "reason": "Canal por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "multishow",
+      "iptvOrgId": "Multishow.br",
+      "name": "Multishow",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/multishow/",
+      "reason": "Canal por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "gloob",
+      "iptvOrgId": "Gloob.br",
+      "name": "Gloob",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/gloob/",
+      "reason": "Canal infantil por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "bandsports",
+      "iptvOrgId": "BandSports.br",
+      "name": "BandSports",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://bandsports.band.uol.com.br/",
+      "reason": "Canal esportivo por assinatura (operadoras / Bandplay). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "espn-brasil",
+      "iptvOrgId": "ESPN.br",
+      "name": "ESPN Brasil",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.espn.com.br/",
+      "reason": "Canal esportivo por assinatura (Disney+ / operadoras). Acesso exclusivamente no serviço oficial.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "cazetv",
+      "iptvOrgId": "CazeTV.br",
+      "name": "CazéTV",
+      "accessStatus": "unavailable",
+      "officialReference": "https://www.livemode.com/cazetv",
+      "reason": "Listado na blocklist oficial do iptv-org (motivo: dmca). Reprodução bloqueada.",
+      "blocklistReason": "dmca"
+    },
+    {
+      "channelId": "sky-news-uk",
+      "iptvOrgId": "SkyNews.uk",
+      "name": "Sky News UK",
+      "accessStatus": "unavailable",
+      "officialReference": "https://news.sky.com/",
+      "reason": "Listado na blocklist oficial do iptv-org (motivo: dmca). Reprodução bloqueada.",
+      "blocklistReason": "dmca"
+    },
+    {
+      "channelId": "tv-justica",
+      "iptvOrgId": "TVJustica.br",
+      "name": "TV Justiça (STF)",
+      "accessStatus": "unavailable",
+      "officialReference": "https://tvjustica.jus.br/",
+      "reason": "Apenas stream HTTP cleartext no iptv-org (rejeitado pela política HTTPS); portal retornou HTTP 403.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "tv-camara-2",
+      "iptvOrgId": "TVCamara2.br",
+      "name": "TV Câmara 2",
+      "accessStatus": "unavailable",
+      "officialReference": "https://www.camara.leg.br/tv",
+      "reason": "Sem stream ativo no iptv-org; manifesto secundário da Câmara dos Deputados retornou HTTP 404.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "aula-parana",
+      "iptvOrgId": "AulaParana.br",
+      "name": "Aula Paraná",
+      "accessStatus": "unavailable",
+      "officialReference": "https://www.educacao.pr.gov.br/",
+      "reason": "Catalogado na base iptv-org sem stream ativo (streams=0).",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "nasa-tv-legacy",
+      "iptvOrgId": "NASATV.us",
+      "name": "NASA TV (Legado → NASA+)",
+      "accessStatus": "unavailable",
+      "officialReference": "https://plus.nasa.gov/",
+      "reason": "Canal linear legado sem stream HLS ativo no iptv-org; substituído oficialmente pela plataforma NASA+.",
+      "blocklistReason": null
+    }
+  ]
+}

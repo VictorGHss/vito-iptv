@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "3.0.0",
+  "generatedAt": "2027-01-01T14:45:00Z",
+  "policy": "Somente sinais com evidência documental verificada habilitam o player interno.",
+  "approved": [
+    {
+      "channelId": "tv-camara",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://stream3.camara.gov.br",
+      "validatedUrl": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
+      "evidence": "Serviço público federal (Câmara dos Deputados); endpoint HLS de 1ª parte publicado em camara.leg.br/tv com CORS=*. Nota técnica: https://www.camara.leg.br/tv/aovivo/embed retornou X-Frame-Options: SAMEORIGIN na inspeção de 01/01/2027, inviabilizando iframe cross-origin.",
+      "licenseOrTerms": "CC BY 4.0 (conteúdo legislativo) — https://www.camara.leg.br/tv/termos-de-uso",
+      "verifiedAt": "2027-01-01T14:45:00Z",
+      "territorialRestrictions": "Nenhuma informada",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d4028",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ],
+        "embedProbeNote": "camara.leg.br/tv/aovivo/embed -> HTTP 200 com X-Frame-Options: SAMEORIGIN"
+      }
+    },
+    {
+      "channelId": "mux-qa-reference",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://test-streams.mux.dev",
+      "validatedUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "evidence": "Stream público oficial da Mux (Big Buck Bunny / CC-BY) disponibilizado para testes de players HLS; homologado no preview vito-iptv.ctrls.dev.br em modo desktop e TV.",
+      "licenseOrTerms": "CC-BY / Public Test Stream (Mux)",
+      "verifiedAt": "2027-01-01T14:45:00Z",
+      "territorialRestrictions": "Global",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640028",
+          "avc1.64001f",
+          "mp4a.40.2",
+          "mp4a.40.5"
+        ],
+        "resolutions": [
+          "320x184",
+          "512x288",
+          "848x480",
+          "1280x720",
+          "1920x1080"
+        ]
+      }
+    }
+  ]
+}

@@ -21,21 +21,22 @@ interface DesktopShellProps {
 }
 
 const ACCESS_LABELS: Record<CatalogChannel['accessStatus'], { tag: string; cta: string; accent: boolean }> = {
-  authorized_direct: { tag: 'AUTORIZADO', cta: 'Assistir Agora', accent: true },
-  official_embed: { tag: 'EMBED OFICIAL', cta: 'Abrir Player Oficial', accent: true },
-  official_site_only: { tag: 'SITE OFICIAL', cta: 'Ver Site Oficial', accent: false },
-  restricted: { tag: 'RESTRITO', cta: 'Ver Motivo', accent: false },
+  approved_direct: { tag: 'APROVADO • HLS', cta: 'Assistir Agora', accent: true },
+  approved_embed: { tag: 'EMBED OFICIAL', cta: 'Player Oficial', accent: true },
+  official_link: { tag: 'SITE OFICIAL', cta: 'Ver Site Oficial', accent: false },
+  subscription_required: { tag: 'ASSINATURA', cta: 'Serviço Oficial', accent: false },
+  pending_review: { tag: 'EM REVISÃO', cta: 'Ver Portal', accent: false },
   unavailable: { tag: 'INDISPONÍVEL', cta: 'Ver Status', accent: false },
 };
 
 const FILTER_TABS: readonly { id: AccessFilter; label: string }[] = [
   { id: 'all', label: 'Todos' },
-  { id: 'playable', label: 'Reprodução Autorizada' },
-  { id: 'official_site_only', label: 'Site Oficial' },
-  { id: 'restricted_or_unavailable', label: 'Restritos / Indisp.' },
+  { id: 'playable', label: 'Reprodução Aprovada' },
+  { id: 'official_link', label: 'Site Oficial' },
+  { id: 'subscription_required', label: 'Assinatura (Oficial)' },
+  { id: 'pending_or_unavailable', label: 'Revisão / Indisp.' },
 ];
 
-/** Shell Desktop Persona: diferenciação clara de status de autorização, EPG e busca. */
 export const DesktopShell: React.FC<DesktopShellProps> = ({
   channels,
   categories,
@@ -119,7 +120,7 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Buscar canal, país ou região..."
+            placeholder="Buscar canal, rede ou região..."
             className="vito-focus-ring mt-3 w-72 border border-vito-cyan/40 bg-vito-surface px-3.5 py-2.5 font-mono text-xs text-white placeholder-slate-400"
           />
         </header>
@@ -150,12 +151,12 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
             const isActive = ch.channelId === activeChannelId;
             const meta = ACCESS_LABELS[ch.accessStatus];
             const playable =
-              ch.accessStatus === 'authorized_direct' || ch.accessStatus === 'official_embed';
+              ch.accessStatus === 'approved_direct' || ch.accessStatus === 'approved_embed';
 
             return (
               <div
                 key={ch.channelId}
-                style={{ animationDelay: `${Math.min(idx * 35, 280)}ms` }}
+                style={{ animationDelay: `${Math.min(idx * 30, 240)}ms` }}
                 className={`vito-animate-in vito-card p-4 ${isActive ? 'vito-card--active' : ''}`}
               >
                 <div className="flex items-start justify-between">
@@ -176,10 +177,10 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
                   {ch.title}
                 </h3>
                 <p className="mt-1 font-mono text-xs text-slate-300">
-                  {ch.country} // {ch.region}
+                  {ch.modality.toUpperCase()} // {ch.region}
                 </p>
                 <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-400">
-                  <span>{ch.languages.join('/').toUpperCase()}</span>
+                  <span>{ch.network ?? ch.languages.join('/').toUpperCase()}</span>
                   {ch.epg?.available ? (
                     <span className="text-vito-cyan">EPG ({ch.epg.guidesCount})</span>
                   ) : (

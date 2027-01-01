@@ -8,7 +8,7 @@ export interface M3uParseResult {
 
 /**
  * Parser M3U isolado para uso exclusivo no Laboratório Técnico de Segurança.
- * Nunca promove canais para 'authorized_direct' nem altera o catálogo público aprovado.
+ * Nunca promove entradas para approved_direct/approved_embed nem altera o catálogo público.
  */
 export function parseHttpsM3u(rawText: string, sourceLabel = 'lab-m3u'): M3uParseResult {
   const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -36,22 +36,24 @@ export function parseHttpsM3u(rawText: string, sourceLabel = 'lab-m3u'): M3uPars
         rejectedInsecureCount += 1;
         continue;
       }
-      const slug = pendingTitle
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/^-|-$/g, '') || `lab-${accepted.length + 1}`;
+      const slug =
+        pendingTitle
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '') || `lab-${accepted.length + 1}`;
       accepted.push({
         channelId: `lab-${slug}-${accepted.length + 1}`,
+        feedId: 'LAB-ISOLATED',
         title: pendingTitle,
         category: pendingGroup,
         country: 'BR',
         region: 'Isolado (Lab)',
         languages: ['por'],
-        quality: 'HTTPS (Não verificado)',
+        modality: 'indefinida',
         isLive: false,
-        accessStatus: 'official_site_only',
-        playbackMode: 'none',
+        accessStatus: 'pending_review',
         streamUrl: null,
+        embedUrl: null,
         officialWebsite: parsed.origin,
         sourceOrigin: sourceLabel,
         authorizationEvidence:

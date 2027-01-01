@@ -1,31 +1,53 @@
 import { describe, expect, it } from 'vitest';
-import catalogRaw from '../../../data/catalog.json';
+import metaRaw from '../../../data/catalog.metadata.json';
+import playbackRaw from '../../../data/playback.approved.json';
+import restrictedRaw from '../../../data/catalog.restricted.json';
+import epgRaw from '../../../data/epg.br.json';
 import {
   buildApprovedOrigins,
+  composeCatalog,
   extractCategories,
   parseHttpsM3u,
   validateStreamUrl,
-  type CatalogDocument,
+  type EpgDocument,
+  type MetadataDocument,
+  type PlaybackApprovedDocument,
+  type RestrictedDocument,
 } from '../src/index.js';
 
-const catalog = catalogRaw as CatalogDocument;
+const channels = composeCatalog(
+  metaRaw as MetadataDocument,
+  playbackRaw as PlaybackApprovedDocument,
+  restrictedRaw as RestrictedDocument,
+  epgRaw as EpgDocument,
+);
 
-describe('Vito IPTV Core R03 — Catálogo, Governança e Segurança', () => {
-  it('mantém catálogo deduplicado e inclui apenas sinais authorized_direct na allowlist', () => {
-    const ids = catalog.channels.map((c) => c.channelId);
+describe('Vito IPTV Core R03 — Contrato em 4 Arquivos e 6 Estados', () => {
+  it('compõe 55 canais deduplicados e restringe allowlist a playback.approved.json', () => {
+    const ids = channels.map((c) => c.channelId);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(catalog.channels.length).toBe(42);
+    expect(channels.length).toBe(55);
 
-    const allowlist = buildApprovedOrigins(catalog.channels);
-    const directCount = catalog.channels.filter((c) => c.accessStatus === 'authorized_direct').length;
-    expect(allowlist.length).toBe(directCount);
+    const allowlist = buildApprovedOrigins(channels);
+    expect(allowlist.length).toBe(2);
     expect(allowlist.some((a) => a.channelId === 'tv-camara')).toBe(true);
-    expect(allowlist.some((a) => a.channelId === 'rpc-tv-curitiba')).toBe(false);
-    expect(allowlist.some((a) => a.channelId === 'cazetv')).toBe(false);
+    expect(allowlist.some((a) => a.channelId === 'mux-qa-reference')).toBe(true);
+
+    // Canais por assinatura ficam visíveis no catálogo, mas nunca na allowlist nem com streamUrl
+    const sportv = channels.find((c) => c.channelId === 'sportv');
+    expect(sportv?.accessStatus).toBe('subscription_required');
+    expect(sportv?.streamUrl).toBeNull();
+    expect(sportv?.officialWebsite).toContain('globoplay.globo.com');
+    expect(allowlist.some((a) => a.channelId === 'sportv')).toBe(false);
   });
 
-  it('bloqueia HTTP cleartext e origens fora da allowlist autorizada', () => {
-    const allowlist = buildApprovedOrigins(catalog.channels);
+  it('garante ausência de URLs de transmissão em catalog.restricted.json', () => {
+    const rawStr = JSON.stringify(restrictedRaw);
+    expect(rawStr.includes('.m3u8')).toBe(false);
+  });
+
+  it('bloqueia HTTP cleartext e origens não aprovadas', () => {
+    const allowlist = buildApprovedOrigins(channels);
 
     const ok = validateStreamUrl(
       'tv-camara',
@@ -43,15 +65,15 @@ describe('Vito IPTV Core R03 — Catálogo, Governança e Segurança', () => {
     if (!insecure.ok) expect(insecure.error.code).toBe('CLEARTEXT_BLOCKED');
 
     const unapproved = validateStreamUrl(
-      'tv-camara',
-      'https://evil.example.com/fake.m3u8',
+      'sportv',
+      'https://unauthorized.example.com/sportv.m3u8',
       allowlist,
     );
     expect(unapproved.ok).toBe(false);
     if (!unapproved.ok) expect(unapproved.error.code).toBe('UNAUTHORIZED_ORIGIN');
   });
 
-  it('isola parser M3U do laboratório sem promover entradas para authorized_direct', () => {
+  it('isola parser M3U do laboratório sem promover entradas para approved_direct', () => {
     const sample = [
       '#EXTM3U',
       '#EXTINF:-1 group-title="Teste",Canal HTTPS',
@@ -63,18 +85,17 @@ describe('Vito IPTV Core R03 — Catálogo, Governança e Segurança', () => {
 
     const parsed = parseHttpsM3u(sample, 'lab-test');
     expect(parsed.accepted.length).toBe(1);
-    expect(parsed.accepted[0].accessStatus).toBe('official_site_only');
-    expect(parsed.accepted[0].playbackMode).toBe('none');
+    expect(parsed.accepted[0].accessStatus).toBe('pending_review');
     expect(parsed.rejectedInsecureCount).toBe(1);
     expect(parsed.rejectedInvalidCount).toBe(1);
     expect(buildApprovedOrigins(parsed.accepted)).toEqual([]);
   });
 
-  it('extrai categorias normalizadas com Todos na primeira posição', () => {
-    const cats = extractCategories(catalog.channels);
+  it('extrai categorias incluindo Paraná e TV por Assinatura', () => {
+    const cats = extractCategories(channels);
     expect(cats[0]).toBe('Todos');
     expect(cats).toContain('Paraná (Regional)');
+    expect(cats).toContain('TV por Assinatura');
     expect(cats).toContain('Legislativo & Público');
-    expect(cats).toContain('Internacional & FAST');
   });
 });

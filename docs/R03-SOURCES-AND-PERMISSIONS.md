@@ -1,69 +1,28 @@
-# Vito IPTV — R03: Relatório de Fontes, Permissões e Validação Técnica
+# Vito IPTV — R03: Relatório de Fontes, Permissões e Contrato de Catálogo
 
-## Resumo do Catálogo Deduplicado
+## 1. Snapshot Canônico (`iptv-org/api`) e Contagens Separadas
 
-- **Base consultada (`iptv-org/api`)**: `32400` canais, `18330` streams, `181158` guias EPG e `712` registros na blocklist oficial.
-- **Total catalogado e normalizado no Vito IPTV**: **42 canais** (deduplicados por `channelId` / `iptvOrgId`).
-- **Reprodução direta autorizada (`authorized_direct`)**: **2**
-- **Player / Embed oficial (`official_embed`)**: **1**
-- **Apenas site oficial (`official_site_only`)**: **31**
-- **Restritos (`restricted`)**: **4**
-- **Fontes indisponíveis (`unavailable`)**: **4**
-- **Canais com metadados de EPG vinculados (`guides.json`)**: **31**
+- **Snapshot `channels.json`**: `32400` canais mundiais | **`833` BR** | **`801` BR ativos não-NSFW** (SHA-256: `2e4c0be4f0b4a7eb0fbbbcf77926ede61fffb6060d5668343fb86f496f476455`).
+- **Catálogo curado e deduplicado (`data/catalog.metadata.json`)**: **55 canais**.
 
-> **Regra de Governança**: presença em playlist pública ou resposta HTTP 200 **não** comprova autorização de redistribuição. O Vito IPTV não retransmite vídeo por infraestrutura própria e habilita playback apenas para sinais expressamente autorizados ou players/embeds oficiais de primeira parte.
+| Estado | Quantidade | Comportamento no Vito IPTV |
+| :--- | ---: | :--- |
+| `approved_direct` | **2** | Reprodução direta via HLS.js / HLS nativo / AndroidX Media3 |
+| `approved_embed` | **0** | Player/embed oficial incorporado (nenhum ativo nesta revisão após teste de `X-Frame-Options`) |
+| `official_link` | **29** | Metadados + EPG + botão para assistir no portal oficial |
+| `subscription_required` | **10** | Canais por assinatura (GloboNews, SporTV, Premiere, Combate, GNT, Multishow, Gloob, BandSports, ESPN) visíveis no catálogo com link para o serviço oficial, sem prometer acesso grátis nem expor streams pagos |
+| `pending_review` | **8** | Emissoras públicas/regionais (TV Senado, TV Brasil, Canal Gov, Canal Educação, Canal Saúde, TV Assembleia PR, TV Paraná Turismo, TV Cultura) aguardando validação formal de embed/autorização |
+| `unavailable` | **6** | Fontes na `blocklist.json` (DMCA) ou sem sinal HTTPS funcional |
+| **Com metadados EPG (`epg.br.json`)** | **40** | Guias indexados via `iptv-org/guides.json` + compatibilidade futura `BrazilTVEPG` |
 
-## Sinais Habilitados para Reprodução (Com Evidência)
+## 2. Sinais Habilitados em `data/playback.approved.json`
 
-| Canal | Modo | Origem / Endpoint | Validação Técnica (HTTPS / CORS / Codecs) | Evidência de Autorização |
+| Canal | Modo | Endpoint Validado | Validação Técnica Real | Evidência / Termos |
 | :--- | :--- | :--- | :--- | :--- |
-| TV Câmara | `authorized_direct` | `https://stream3.camara.gov.br/tv1/manifest.m3u8` | HTTPS=True | HTTP 200 | CORS=* | Codecs=avc1.4d4028, mp4a.40.2 | Serviço público federal de transparência legislativa (Câmara dos Deputados); manifesto HLS HTTPS de 1ª parte publicado abertamente em camara.leg.br/tv (stream3.camara.gov.br) com cabeçalho CORS Access-Control-Allow-Origin: * e sem DRM. |
-| Sinal de Referência HLS (Mux QA) | `authorized_direct` | `https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8` | HTTPS=True | HTTP 200 | CORS=* | Codecs=avc1.640028, avc1.64001f, mp4a.40.2, mp4a.40.5 | Stream público oficial disponibilizado pela Mux (test-streams.mux.dev) explicitamente para testes de reprodutores HLS, ABR e validação técnica. |
-| TV Senado | `official_embed` | `https://www.youtube.com/embed/rmxbTYoopV8?rel=0` | HTTPS=True | HTTP 200 | CORS=embed-iframe | Codecs=embed-youtube-official | Player oficial incorporado extraído diretamente de www12.senado.leg.br/tv (serviço público federal de transparência legislativa); streams HTTP-only listados no iptv-org foram descartados em favor do embed oficial HTTPS. |
+| `tv-camara` | `direct-hls` | `https://stream3.camara.gov.br/tv1/manifest.m3u8` | HTTPS=True | HTTP 200 | CORS=* | Codecs=avc1.4d4028, mp4a.40.2 | Serviço público federal (Câmara dos Deputados); endpoint HLS de 1ª parte publicado em camara.leg.br/tv com CORS=*. Nota técnica: https://www.camara.leg.br/tv/aovivo/embed retornou X-Frame-Options: SAMEORIGIN na inspeção de 01/01/2027, inviabilizando iframe cross-origin. (CC BY 4.0 (conteúdo legislativo) — https://www.camara.leg.br/tv/termos-de-uso) |
+| `mux-qa-reference` | `direct-hls` | `https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8` | HTTPS=True | HTTP 200 | CORS=* | Codecs=avc1.640028, avc1.64001f, mp4a.40.2, mp4a.40.5 | Stream público oficial da Mux (Big Buck Bunny / CC-BY) disponibilizado para testes de players HLS; homologado no preview vito-iptv.ctrls.dev.br em modo desktop e TV. (CC-BY / Public Test Stream (Mux)) |
 
-## Catálogo Completo por Status de Acesso
+## 3. Nota Técnica sobre Embed da TV Câmara
 
-| Canal | ID `iptv-org` | País | Categoria | Status | EPG (`guides.json`) | Site Oficial |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| TV Câmara | `TVCamara.br` | BR | Legislativo & Público | `authorized_direct` | Sim (2 guias) | https://www.camara.leg.br/tv |
-| Sinal de Referência HLS (Mux QA) | `n/a` | US | Referência Técnica | `authorized_direct` | Não | https://www.mux.com/ |
-| TV Senado | `TVSenado.br` | BR | Legislativo & Público | `official_embed` | Sim (2 guias) | https://www12.senado.leg.br/tv |
-| RPC TV Curitiba | `RPCTVCuritiba.br` | BR | Paraná (Regional) | `official_site_only` | Sim (1 guias) | https://redeglobo.globo.com/rpc/ |
-| RPC TV Maringá | `RPCTVMaringa.br` | BR | Paraná (Regional) | `official_site_only` | Sim (1 guias) | https://redeglobo.globo.com/rpc/ |
-| RPC TV Foz do Iguaçu | `RPCTVFozdoIguacu.br` | BR | Paraná (Regional) | `official_site_only` | Sim (1 guias) | https://redeglobo.globo.com/rpc/ |
-| Band Curitiba | `BandCuritiba.br` | BR | Paraná (Regional) | `official_site_only` | Sim (1 guias) | https://www.band.uol.com.br/ |
-| Rede Massa (SBT PR) | `RedeMassa.br` | BR | Paraná (Regional) | `official_site_only` | Sim (1 guias) | https://redemassa.com.br/ |
-| RedeTV! Paraná | `RedeTVParana.br` | BR | Paraná (Regional) | `official_site_only` | Não | https://www.redetvparana.com.br/ |
-| Catve 2 | `Catve2.br` | BR | Paraná (Regional) | `official_site_only` | Não | https://catve.com/ |
-| Catve Master TV | `CatveMasterTV.br` | BR | Paraná (Regional) | `official_site_only` | Não | https://catve.com/ |
-| TV Brasil (EBC) | `TVBrasil.br` | BR | Cultura & Educação | `official_site_only` | Sim (3 guias) | https://tvbrasil.ebc.com.br/webtv |
-| TV Cultura | `TVCultura.br` | BR | Cultura & Educação | `official_site_only` | Não | https://cultura.uol.com.br/aovivo/ |
-| Cultura Fast | `CulturaFast.br` | BR | Variedades & FAST | `official_site_only` | Não | https://cultura.uol.com.br/ |
-| Rede Minas | `RedeMinas.br` | BR | Cultura & Educação | `official_site_only` | Sim (1 guias) | https://redeminas.tv/ |
-| TVE RS | `TVERS.br` | BR | Cultura & Educação | `official_site_only` | Sim (1 guias) | https://www.tve.com.br/ |
-| Canal Futura | `CanalFutura.br` | BR | Cultura & Educação | `official_site_only` | Sim (2 guias) | https://www.futura.org.br/ |
-| SBT Nacional | `SBTNacional.br` | BR | Abertas & Regionais | `official_site_only` | Sim (1 guias) | https://www.sbt.com.br/ao-vivo |
-| SBT News | `SBTNews.br` | BR | Notícias | `official_site_only` | Não | https://sbtnews.sbt.com.br/ |
-| SBT Kids (FAST) | `SBTKids.br` | BR | Variedades & FAST | `official_site_only` | Não | https://mais.sbt.com.br/ |
-| Record | `Record.br` | BR | Abertas & Regionais | `official_site_only` | Sim (3 guias) | https://www.playplus.com/ |
-| Record News | `RecordNews.br` | BR | Notícias | `official_site_only` | Sim (7 guias) | https://noticias.r7.com/record-news/ |
-| CNN Brasil | `CNNBrasil.br` | BR | Notícias | `official_site_only` | Sim (1 guias) | https://www.cnnbrasil.com.br/ao-vivo/ |
-| Jovem Pan News | `JovemPanNews.br` | BR | Notícias | `official_site_only` | Sim (2 guias) | https://jovempan.com.br/ |
-| DW (Deutsche Welle) | `DW.de` | DE | Internacional & FAST | `official_site_only` | Sim (52 guias) | https://www.dw.com/en/live-tv/channel-english |
-| France 24 | `France24.fr` | FR | Internacional & FAST | `official_site_only` | Sim (118 guias) | https://www.france24.com/en/live |
-| NHK World-Japan | `NHKWorldJapan.jp` | JP | Internacional & FAST | `official_site_only` | Sim (54 guias) | https://www3.nhk.or.jp/nhkworld/en/live/ |
-| Al Jazeera | `AlJazeera.qa` | QA | Internacional & FAST | `official_site_only` | Sim (91 guias) | https://www.aljazeera.com/live |
-| Euronews Português | `EuronewsPortuguese.fr` | FR | Internacional & FAST | `official_site_only` | Sim (11 guias) | https://pt.euronews.com/live |
-| Euronews English | `EuronewsEnglish.fr` | FR | Internacional & FAST | `official_site_only` | Sim (59 guias) | https://www.euronews.com/live |
-| Bloomberg TV | `BloombergTV.us` | US | Internacional & FAST | `official_site_only` | Sim (73 guias) | https://www.bloomberg.com/live/us/btv |
-| Red Bull TV (FAST) | `RedBullTV.at` | AT | Esportes | `official_site_only` | Sim (12 guias) | https://www.redbull.com/int-en/live-events |
-| ABC News Live (FAST) | `ABCNewsLive.us` | US | Internacional & FAST | `official_site_only` | Sim (7 guias) | https://abcnews.go.com/Live |
-| RTP África | `RTPAfrica.pt` | PT | Internacional & FAST | `official_site_only` | Sim (5 guias) | https://www.rtp.pt/play/direto/rtpafrica |
-| CazéTV | `CazeTV.br` | BR | Esportes | `restricted` | Não | https://www.livemode.com/cazetv |
-| Sky News UK | `SkyNews.uk` | GB | Internacional & FAST | `restricted` | Sim (33 guias) | https://news.sky.com/ |
-| GloboNews | `GloboNews.br` | BR | Notícias | `restricted` | Sim (2 guias) | https://globoplay.globo.com/globonews/ |
-| BandSports | `BandSports.br` | BR | Esportes | `restricted` | Sim (2 guias) | https://bandsports.band.uol.com.br/ |
-| TV Justiça (STF) | `TVJustica.br` | BR | Legislativo & Público | `unavailable` | Sim (2 guias) | https://tvjustica.jus.br/ |
-| TV Câmara 2 | `TVCamara2.br` | BR | Legislativo & Público | `unavailable` | Não | https://www.camara.leg.br/tv |
-| Aula Paraná | `AulaParana.br` | BR | Paraná (Regional) | `unavailable` | Não | https://www.educacao.pr.gov.br/ |
-| NASA TV (Legado → NASA+) | `NASATV.us` | US | Ciência & Cultura | `unavailable` | Sim (1 guias) | https://plus.nasa.gov/ |
+- Em 01/01/2027, o endpoint `https://www.camara.leg.br/tv/aovivo/embed` respondeu `HTTP 200`, porém com cabeçalho **`X-Frame-Options: SAMEORIGIN`**, o que faz navegadores bloquearem a incorporação em `<iframe>` cross-origin a partir de `https://vito-iptv.ctrls.dev.br`.
+- Por essa razão, a TV Câmara foi mantida em `approved_direct` utilizando o manifesto HLS oficial de primeira parte `https://stream3.camara.gov.br/tv1/manifest.m3u8` (publicado no próprio portal `camara.leg.br/tv`, com `Access-Control-Allow-Origin: *`, `1920x1080`, `avc1.4d4028,mp4a.40.2`), preservando atribuição e link para os termos CC BY 4.0.

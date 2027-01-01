@@ -13,10 +13,11 @@ interface WebVideoStageProps {
 }
 
 const STATUS_BADGE: Record<CatalogChannel['accessStatus'], { label: string; accent: boolean }> = {
-  authorized_direct: { label: 'AUTORIZADO • HLS DIRETO', accent: true },
-  official_embed: { label: 'EMBED OFICIAL', accent: true },
-  official_site_only: { label: 'SOMENTE SITE OFICIAL', accent: false },
-  restricted: { label: 'RESTRITO', accent: false },
+  approved_direct: { label: 'APROVADO • HLS DIRETO', accent: true },
+  approved_embed: { label: 'APROVADO • EMBED OFICIAL', accent: true },
+  official_link: { label: 'LINK OFICIAL', accent: false },
+  subscription_required: { label: 'ASSINATURA OFICIAL', accent: false },
+  pending_review: { label: 'EM REVISÃO', accent: false },
   unavailable: { label: 'INDISPONÍVEL', accent: false },
 };
 
@@ -32,7 +33,7 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const shouldMountVideo =
     Boolean(activeChannel) &&
-    activeChannel?.accessStatus === 'authorized_direct' &&
+    activeChannel?.accessStatus === 'approved_direct' &&
     !isNativeMedia3;
 
   useEffect(() => {
@@ -60,7 +61,7 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
                 {badge.label}
               </span>
             )}
-            {activeChannel?.accessStatus === 'authorized_direct' && (
+            {activeChannel?.accessStatus === 'approved_direct' && (
               <span className="font-mono text-xs uppercase text-vito-cyan">
                 {playerState.state}
               </span>
@@ -76,13 +77,13 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
           </h2>
           {activeChannel && (
             <p className="font-mono text-xs text-slate-300">
-              {activeChannel.category} // {activeChannel.country} ({activeChannel.languages.join(', ')}) // {activeChannel.region}
+              {activeChannel.category} // {activeChannel.modality.toUpperCase()} // {activeChannel.region}
             </p>
           )}
         </div>
 
         <div className="mt-2 flex items-center space-x-3">
-          {activeChannel?.accessStatus === 'authorized_direct' && (
+          {activeChannel?.accessStatus === 'approved_direct' && (
             <button
               type="button"
               onClick={onToggleMute}
@@ -98,7 +99,11 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
               rel="noopener noreferrer"
               className="vito-focus-ring vito-btn-secondary px-3 py-1.5 text-xs"
             >
-              <span>Site Oficial</span>
+              <span>
+                {activeChannel.accessStatus === 'subscription_required'
+                  ? 'Abrir Serviço Oficial'
+                  : 'Site Oficial'}
+              </span>
             </a>
           )}
           <button
@@ -117,7 +122,7 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
         </div>
       )}
 
-      {activeChannel?.accessStatus === 'authorized_direct' &&
+      {activeChannel?.accessStatus === 'approved_direct' &&
         (isNativeMedia3 ? (
           <div className="border border-vito-cyan/30 bg-vito-canvas px-4 py-6 text-center font-mono text-xs text-slate-200">
             Reprodução delegada ao player nativo AndroidX Media3 (SurfaceView fullscreen).
@@ -134,7 +139,7 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
           </div>
         ))}
 
-      {activeChannel?.accessStatus === 'official_embed' && activeChannel.embedUrl && (
+      {activeChannel?.accessStatus === 'approved_embed' && activeChannel.embedUrl && (
         <div className="relative overflow-hidden border border-vito-cyan/30 bg-black">
           <iframe
             title={`Player oficial — ${activeChannel.title}`}
@@ -148,14 +153,16 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
       )}
 
       {activeChannel &&
-        activeChannel.accessStatus !== 'authorized_direct' &&
-        activeChannel.accessStatus !== 'official_embed' && (
+        activeChannel.accessStatus !== 'approved_direct' &&
+        activeChannel.accessStatus !== 'approved_embed' && (
           <div className="border border-vito-cyan/25 bg-vito-canvas p-4 text-sm text-slate-200">
             <p className="font-mono text-xs uppercase text-vito-cyan">
-              Evidência e Política de Acesso
+              {activeChannel.accessStatus === 'subscription_required'
+                ? 'Canal por Assinatura — Acesso pelo Serviço Oficial'
+                : 'Evidência e Política de Acesso'}
             </p>
             <p className="mt-2 leading-relaxed">{activeChannel.authorizationEvidence}</p>
-            {activeChannel.officialWebsite && activeChannel.accessStatus === 'official_site_only' && (
+            {activeChannel.officialWebsite && activeChannel.accessStatus !== 'unavailable' && (
               <div className="mt-4">
                 <a
                   href={activeChannel.officialWebsite}
@@ -163,7 +170,11 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
                   rel="noopener noreferrer"
                   className="vito-focus-ring vito-btn-primary px-4 py-2 text-xs"
                 >
-                  <span>Assistir no Portal Oficial</span>
+                  <span>
+                    {activeChannel.accessStatus === 'subscription_required'
+                      ? 'Assistir no Serviço Oficial (Requer Assinatura)'
+                      : 'Assistir no Portal Oficial'}
+                  </span>
                 </a>
               </div>
             )}
@@ -171,11 +182,12 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
         )}
 
       {activeChannel &&
-        (activeChannel.accessStatus === 'authorized_direct' ||
-          activeChannel.accessStatus === 'official_embed') && (
+        (activeChannel.accessStatus === 'approved_direct' ||
+          activeChannel.accessStatus === 'approved_embed') && (
           <div className="mt-3 border-t border-vito-cyan/15 pt-2 font-mono text-xs text-slate-300">
             <strong className="text-vito-cyan">Origem:</strong> {activeChannel.sourceOrigin} —{' '}
             {activeChannel.authorizationEvidence}
+            {activeChannel.licenseOrTerms ? ` (${activeChannel.licenseOrTerms})` : ''}
           </div>
         )}
     </section>
