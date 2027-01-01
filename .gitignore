@@ -1,0 +1,31 @@
+# Dependências e builds
+node_modules/
+dist/
+build/
+.vite/
+coverage/
+
+# Android / Gradle / Capacitor
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+*.jks
+*.keystore
+*.p12
+*.pem
+local.properties
+.gradle/
+native/android-capacitor/android/app/build/
+native/android-capacitor/android/build/
+native/android-capacitor/android/capacitor-cordova-android-plugins/
+native/android-capacitor/www-staging/
+
+# Ambiente e SO
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+*.log

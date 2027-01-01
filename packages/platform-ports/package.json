@@ -1,0 +1,10 @@
+{
+  "name": "@vito/platform-ports",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Contratos hexagonais compartilhados entre Web (Codex) e Android Nativo (Gemini) do Vito IPTV",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "license": "MIT"
+}
