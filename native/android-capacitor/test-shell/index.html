@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vito IPTV — Shell Diagnóstico Nativo (Não é UI Final)</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      padding: 28px 40px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: sans-serif;
+    }
+    .badge {
+      display: inline-block;
+      background: #0284c7;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+    .grid { margin-top: 18px; }
+    button {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 2px solid #334155;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin: 6px 8px 6px 0;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:focus, button:hover {
+      outline: none;
+      border-color: #38bdf8;
+      background: #0369a1;
+    }
+    pre {
+      background: #020617;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 14px;
+      font-size: 13px;
+      max-height: 260px;
+      overflow: auto;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <span class="badge">SHELL DIAGNÓSTICO NATIVO • R02 (SUBSTITUÍDO PELO DIST DO CODEX)</span>
+  <h1>Vito IPTV — Verificação da Ponte Capacitor + Media3</h1>
+  <p>Navegável via D-pad (setas + OK/Enter) ou toque. Este shell não representa a interface final do produto.</p>
+
+  <div class="grid">
+    <button id="btn-caps" tabindex="0">1. Detectar Capacidades</button>
+    <button id="btn-tv" tabindex="0">2. Alternar Modo TV Manual</button>
+    <button id="btn-catalog" tabindex="0">3. Registrar Allowlist Teste</button>
+    <button id="btn-play-https" tabindex="0">4. Play HTTPS Autorizado</button>
+    <button id="btn-play-blocked" tabindex="0">5. Testar Bloqueio HTTP</button>
+    <button id="btn-stop" tabindex="0">6. Stop Player</button>
+  </div>
+
+  <h3>Log de Eventos da Ponte</h3>
+  <pre id="log"></pre>
+
+  <script>
+    (function () {
+      var logEl = document.getElementById('log');
+      var lastFocusedId = 'btn-caps';
+      var manualTv = false;
+
+      function log(msg, data) {
+        var line = '[' + new Date().toISOString().slice(11, 19) + '] ' + msg;
+        if (data !== undefined) line += ' ' + JSON.stringify(data);
+        logEl.textContent = line + '\n' + logEl.textContent;
+      }
+
+      var cap = window.Capacitor;
+      var plugin = cap && cap.Plugins ? cap.Plugins.VitoMedia3 : null;
+      log('Capacitor inicializado:', { native: !!(cap && cap.isNativePlatform && cap.isNativePlatform()), hasVitoMedia3: !!plugin });
+
+      if (plugin && plugin.addListener) {
+        plugin.addListener('stateChanged', function (s) { log('EVENT stateChanged', s); });
+        plugin.addListener('error', function (e) { log('EVENT error', e); });
+        plugin.addListener('closed', function (c) {
+          log('EVENT closed (restaurando foco)', c);
+          var el = document.getElementById(lastFocusedId);
+          if (el) el.focus();
+        });
+        plugin.addListener('remoteAction', function (r) { log('EVENT remoteAction', r); });
+      }
+
+      document.querySelectorAll('button').forEach(function (btn) {
+        btn.addEventListener('focus', function () { lastFocusedId = btn.id; });
+      });
+
+      document.getElementById('btn-caps').onclick = function () {
+        if (!plugin) return log('Plugin indisponível fora do APK.');
+        plugin.getDeviceCapabilities().then(function (r) {
+          manualTv = !!r.manualTvModeEnabled;
+          log('DeviceCapabilities', r);
+        });
+      };
+
+      document.getElementById('btn-tv').onclick = function () {
+        if (!plugin) return log('Plugin indisponível fora do APK.');
+        manualTv = !manualTv;
+        plugin.setManualTvMode({ enabled: manualTv }).then(function (r) {
+          log('ManualTvMode atualizado', r);
+        });
+      };
+
+      document.getElementById('btn-catalog').onclick = function () {
+        if (!plugin) return log('Plugin indisponível fora do APK.');
+        plugin.setApprovedCatalog({
+          channels: [
+            { channelId: 'demo-hls', allowedOrigins: ['https://test-streams.mux.dev'] },
+            { channelId: 'fixture-local', allowedOrigins: ['http://127.0.0.1:8080'] }
+          ]
+        }).then(function (r) { log('Allowlist registrada', r); });
+      };
+
+      document.getElementById('btn-play-https').onclick = function () {
+        if (!plugin) return log('Plugin indisponível fora do APK.');
+        plugin.play({
+          channelId: 'demo-hls',
+          title: 'Mux Public Test Stream (HTTPS)',
+          streamUrl: 'https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8',
+          isLive: false
+        }).catch(function (err) { log('Play rejeitado', err); });
+      };
+
+      document.getElementById('btn-play-blocked').onclick = function () {
+        if (!plugin) return log('Plugin indisponível fora do APK.');
+        plugin.play({
+          channelId: 'demo-hls',
+          title: 'Teste Bloqueio HTTP',
+          streamUrl: 'http://insecure.example.com/live.m3u8',
+          isLive: true
+        }).catch(function (err) { log('Bloqueio HTTP confirmado', err); });
+      };
+
+      document.getElementById('btn-stop').onclick = function () {
+        if (!plugin) return log('Plugin indisponível fora do APK.');
+        plugin.stop().then(function () { log('Stop enviado'); });
+      };
+
+      document.getElementById('btn-caps').focus();
+    })();
+  </script>
+</body>
+</html>
