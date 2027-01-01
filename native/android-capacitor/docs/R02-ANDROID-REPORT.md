@@ -88,3 +88,12 @@ O script `import-web-dist.sh` substitui o shell diagnóstico em `www-staging/` p
 - **Branch Web**: `agent/gemini/web-full-mvp` (SHA `3804289b25e3dbec5bc9118483db074fcad3aba8`)
 - **Identidade Aplicada**: paleta midnight/electric-blue/cyan/crimson (`#040b16`, `#0e7cff`, `#3ce2ff`, `#ff2e54`), tipografia `Anton` / `Space Grotesk` / `DM Sans` / `JetBrains Mono` com fallback nativo offline, `PersonaBackdrop` (halftone diagonal, slash, brilhos sutis), `WaveTransitionOverlay` em CSS puro na troca de modos/Lab e modo econômico automático em `isLowRamDevice`.
 - **SHA-256 do APK Unificado (Persona)**: `1dd9cd292211e112327b69bbe3549e10ecac366c276af64d2cfc39653db54418` (8.5 MB).
+
+### Integração R03 — Catálogo Real, Governança e Correções Web/TV
+
+- **Branch Web R03**: `agent/gemini/r03-catalog-playback` (SHA `55787b9f689ee78424b0d3bc901bb664df803bda`)
+- **Branch Android Base (preservada sem sobrescrita)**: `agent/gemini/android-full-mvp` (`178cc37b43575197a19d8903751f1f8f2475dd76`)
+- **Catálogo R03**: 42 canais deduplicados da API `iptv-org` (2 `authorized_direct`, 1 `official_embed`, 31 `official_site_only`, 4 `restricted`, 4 `unavailable`, 31 com metadados EPG).
+- **Correções integradas**: enfileiramento de `play()` até montagem do `<video>` (`playerAdapter.ts`), palco de reprodução integrado em `Tv10FootShell.tsx` e isolamento completo do validador M3U em `apps/lab`.
+- **Testes**: Vitest `5/5`, `tsc --noEmit` 0 erros, JUnit Kotlin `14/14`, Gradle `assembleDebug` `BUILD SUCCESSFUL`.
+- **SHA-256 do APK R03**: `577555c0c7c4bf5cabf4c1a5fadaa8b32c11e5d0f8884ed04418f9b6d61b8da2` (9.6 MB).
