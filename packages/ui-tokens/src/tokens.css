@@ -1,20 +1,41 @@
-/* Tokens visuais únicos do Vito IPTV — compatível com Chrome/WebView 60–83 (sem oklch nem backdrop-filter) */
 :root {
-  --vito-bg-canvas: #0b1120;
-  --vito-bg-surface: #111827;
-  --vito-bg-elevated: #1e293b;
-  --vito-border: #334155;
-  --vito-text-primary: #f8fafc;
-  --vito-text-secondary: #94a3b8;
-  --vito-accent: #0ea5e9;
-  --vito-accent-focus: #38bdf8;
-  --vito-danger: #ef4444;
-  --vito-success: #22c55e;
-  --vito-tv-safe-x: 48px;
-  --vito-tv-safe-y: 28px;
-}
+  /* Paleta Vito IPTV — estética Persona (midnight, electric blue, cyan e crimson cirúrgico) */
+  --vito-midnight: #040b16;
+  --vito-elevated: #09172e;
+  --vito-deep: #102b57;
+  --vito-electric: #0e7cff;
+  --vito-cyan: #3ce2ff;
+  --vito-ice: #f4f9ff;
+  --vito-white: #ffffff;
+  --vito-accent: #ff2e54;
 
-.vito-focus-ring:focus {
-  outline: 3px solid var(--vito-accent-focus);
-  outline-offset: 2px;
+  /* Superfícies e bordas */
+  --vito-bg: var(--vito-midnight);
+  --vito-surface: var(--vito-elevated);
+  --vito-surface-deep: #0e2345;
+  --vito-border-subtle: rgba(60, 226, 255, 0.2);
+  --vito-border-strong: rgba(14, 124, 255, 0.65);
+  --vito-border-accent: rgba(255, 46, 84, 0.8);
+
+  /* Tipografia */
+  --vito-text: var(--vito-ice);
+  --vito-text-secondary: #bfd4ee;
+  --vito-text-muted: #7e9bc0;
+  --vito-text-inverse: #040b16;
+
+  --vito-font-display: 'Anton', Impact, 'Arial Narrow', system-ui, sans-serif;
+  --vito-font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --vito-font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --vito-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Ritmo e curvas de animação */
+  --vito-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --vito-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --vito-ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
+  --vito-duration-fast: 220ms;
+  --vito-duration-base: 380ms;
+
+  /* Safe-area TV (5% overscan) */
+  --vito-tv-overscan-x: 48px;
+  --vito-tv-overscan-y: 27px;
 }

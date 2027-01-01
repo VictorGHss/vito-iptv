@@ -9,12 +9,21 @@ module.exports = {
     extend: {
       colors: {
         vito: {
-          canvas: '#0b1120',
-          surface: '#111827',
-          elevated: '#1e293b',
-          accent: '#0ea5e9',
-          focus: '#38bdf8',
+          canvas: '#040b16',
+          surface: '#09172e',
+          elevated: '#102b57',
+          electric: '#0e7cff',
+          cyan: '#3ce2ff',
+          ice: '#f4f9ff',
+          accent: '#ff2e54',
+          focus: '#3ce2ff',
         },
+      },
+      fontFamily: {
+        display: ['Anton', 'Impact', 'system-ui', 'sans-serif'],
+        heading: ['Space Grotesk', 'system-ui', 'sans-serif'],
+        sans: ['DM Sans', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
     },
   },

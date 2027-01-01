@@ -18,6 +18,8 @@ import type {
 import { SecurityLabPanel } from '../../lab/src/SecurityLabPanel.js';
 import { createDeviceAdapter } from './adapters/deviceAdapter.js';
 import { createUnifiedPlayerAdapter } from './adapters/playerAdapter.js';
+import { PersonaBackdrop } from './components/PersonaBackdrop.js';
+import { WaveTransitionOverlay } from './components/WaveTransitionOverlay.js';
 import { WebVideoStage } from './components/WebVideoStage.js';
 import { DesktopShell } from './shells/DesktopShell.js';
 import { MobileShell } from './shells/MobileShell.js';
@@ -37,6 +39,10 @@ export const App: React.FC = () => {
   const [inputMode, setInputMode] = useState<InputMode>('pointer');
   const [showLab, setShowLab] = useState<boolean>(false);
 
+  const [waveVisible, setWaveVisible] = useState<boolean>(false);
+  const [waveKey, setWaveKey] = useState<number>(0);
+  const waveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   const [activeChannel, setActiveChannel] = useState<CatalogChannel | null>(null);
   const [playerState, setPlayerState] = useState<PlayerStateSnapshot>({
     state: 'idle',
@@ -50,6 +56,29 @@ export const App: React.FC = () => {
   const showLabRef = useRef(showLab);
   showLabRef.current = showLab;
 
+  const isLowRam = capabilities?.isLowRamDevice ?? false;
+
+  const runWithWaveTransition = useCallback(
+    (action: () => void) => {
+      if (isLowRam) {
+        action();
+        return;
+      }
+      if (waveTimerRef.current) clearTimeout(waveTimerRef.current);
+      setWaveKey((k) => k + 1);
+      setWaveVisible(true);
+      setTimeout(() => action(), 260);
+      waveTimerRef.current = setTimeout(() => setWaveVisible(false), 780);
+    },
+    [isLowRam],
+  );
+
+  useEffect(() => {
+    return () => {
+      if (waveTimerRef.current) clearTimeout(waveTimerRef.current);
+    };
+  }, []);
+
   const allowlist = useMemo(() => buildApprovedOrigins(channels), [channels]);
   const categories = useMemo(() => extractCategories(channels), [channels]);
 
@@ -57,7 +86,8 @@ export const App: React.FC = () => {
     const q = searchQuery.trim().toLowerCase();
     return channels.filter((ch) => {
       const catOk = selectedCategory === 'Todos' || ch.category === selectedCategory;
-      const queryOk = !q || ch.title.toLowerCase().includes(q) || ch.category.toLowerCase().includes(q);
+      const queryOk =
+        !q || ch.title.toLowerCase().includes(q) || ch.category.toLowerCase().includes(q);
       return catOk && queryOk;
     });
   }, [channels, selectedCategory, searchQuery]);
@@ -134,8 +164,18 @@ export const App: React.FC = () => {
 
   const handleToggleManualTv = useCallback(() => {
     const nextEnabled = !(capabilities?.manualTvModeEnabled ?? false);
-    devicePort.setManualTvMode(nextEnabled).then((caps) => setCapabilities(caps));
-  }, [capabilities, devicePort]);
+    runWithWaveTransition(() => {
+      devicePort.setManualTvMode(nextEnabled).then((caps) => setCapabilities(caps));
+    });
+  }, [capabilities, devicePort, runWithWaveTransition]);
+
+  const handleOpenLab = useCallback(() => {
+    runWithWaveTransition(() => setShowLab(true));
+  }, [runWithWaveTransition]);
+
+  const handleCloseLab = useCallback(() => {
+    runWithWaveTransition(() => setShowLab(false));
+  }, [runWithWaveTransition]);
 
   const handleImportM3u = useCallback((rawText: string) => {
     const parsed = parseHttpsM3u(rawText, 'lab-m3u');
@@ -153,36 +193,7 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  if (showLab) {
-    return (
-      <div className="min-h-screen bg-vito-canvas p-4 md:p-8">
-        <SecurityLabPanel
-          capabilities={capabilities}
-          inputMode={inputMode}
-          allowlist={allowlist}
-          onToggleManualTv={handleToggleManualTv}
-          onImportM3u={handleImportM3u}
-          onClose={() => setShowLab(false)}
-        />
-      </div>
-    );
-  }
-
   const formFactor = capabilities?.formFactor ?? 'desktop';
-
-  if (formFactor === 'tv') {
-    return (
-      <Tv10FootShell
-        channels={filteredChannels}
-        categories={categories}
-        selectedCategory={selectedCategory}
-        activeChannelId={activeChannel?.channelId ?? null}
-        onSelectCategory={setSelectedCategory}
-        onPlayChannel={handlePlayChannel}
-        onOpenLab={() => setShowLab(true)}
-      />
-    );
-  }
 
   const videoStage = (
     <WebVideoStage
@@ -199,41 +210,65 @@ export const App: React.FC = () => {
     />
   );
 
-  if (formFactor === 'mobile') {
-    return (
-      <MobileShell
-        channels={filteredChannels}
-        categories={categories}
-        selectedCategory={selectedCategory}
-        searchQuery={searchQuery}
-        activeChannelId={activeChannel?.channelId ?? null}
-        favorites={favorites}
-        videoStage={videoStage}
-        onSelectCategory={setSelectedCategory}
-        onSearchChange={setSearchQuery}
-        onPlayChannel={handlePlayChannel}
-        onToggleFavorite={handleToggleFavorite}
-        onOpenLab={() => setShowLab(true)}
-        onSwitchToTv={handleToggleManualTv}
-      />
-    );
-  }
-
   return (
-    <DesktopShell
-      channels={filteredChannels}
-      categories={categories}
-      selectedCategory={selectedCategory}
-      searchQuery={searchQuery}
-      activeChannelId={activeChannel?.channelId ?? null}
-      favorites={favorites}
-      videoStage={videoStage}
-      onSelectCategory={setSelectedCategory}
-      onSearchChange={setSearchQuery}
-      onPlayChannel={handlePlayChannel}
-      onToggleFavorite={handleToggleFavorite}
-      onOpenLab={() => setShowLab(true)}
-      onSwitchToTv={handleToggleManualTv}
-    />
+    <div className={isLowRam ? 'vito-low-ram' : ''}>
+      <PersonaBackdrop lowRam={isLowRam} />
+      <WaveTransitionOverlay transitionKey={waveKey} visible={waveVisible} disabled={isLowRam} />
+
+      {showLab ? (
+        <div className="relative z-10 min-h-screen p-4 md:p-8">
+          <SecurityLabPanel
+            capabilities={capabilities}
+            inputMode={inputMode}
+            allowlist={allowlist}
+            onToggleManualTv={handleToggleManualTv}
+            onImportM3u={handleImportM3u}
+            onClose={handleCloseLab}
+          />
+        </div>
+      ) : formFactor === 'tv' ? (
+        <Tv10FootShell
+          channels={filteredChannels}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          activeChannelId={activeChannel?.channelId ?? null}
+          onSelectCategory={setSelectedCategory}
+          onPlayChannel={handlePlayChannel}
+          onOpenLab={handleOpenLab}
+        />
+      ) : formFactor === 'mobile' ? (
+        <MobileShell
+          channels={filteredChannels}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          searchQuery={searchQuery}
+          activeChannelId={activeChannel?.channelId ?? null}
+          favorites={favorites}
+          videoStage={videoStage}
+          onSelectCategory={setSelectedCategory}
+          onSearchChange={setSearchQuery}
+          onPlayChannel={handlePlayChannel}
+          onToggleFavorite={handleToggleFavorite}
+          onOpenLab={handleOpenLab}
+          onSwitchToTv={handleToggleManualTv}
+        />
+      ) : (
+        <DesktopShell
+          channels={filteredChannels}
+          categories={categories}
+          selectedCategory={selectedCategory}
+          searchQuery={searchQuery}
+          activeChannelId={activeChannel?.channelId ?? null}
+          favorites={favorites}
+          videoStage={videoStage}
+          onSelectCategory={setSelectedCategory}
+          onSearchChange={setSearchQuery}
+          onPlayChannel={handlePlayChannel}
+          onToggleFavorite={handleToggleFavorite}
+          onOpenLab={handleOpenLab}
+          onSwitchToTv={handleToggleManualTv}
+        />
+      )}
+    </div>
   );
 };

@@ -4,12 +4,356 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Safe-areas para iOS PWA */
-.vito-safe-bottom {
-  padding-bottom: env(safe-area-inset-bottom, 12px);
+* {
+  box-sizing: border-box;
 }
 
-/* Margem de segurança 5% overscan para TV 10-foot */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--vito-midnight);
+  color: var(--vito-ice);
+  font-family: var(--vito-font-sans);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Foco acessível compatível com WebView 60+ (sem backdrop-filter) */
+.vito-focus-ring:focus {
+  outline: 3px solid var(--vito-cyan);
+  outline-offset: 2px;
+}
+
+/* Overscan 5% para TV 10-foot */
 .vito-tv-overscan {
-  padding: var(--vito-tv-safe-y) var(--vito-tv-safe-x);
+  padding: var(--vito-tv-overscan-y) var(--vito-tv-overscan-x);
+}
+
+/* Safe-areas iOS PWA */
+.vito-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Marca inclinada estilo Persona */
+.vito-brand {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--vito-font-display);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+.vito-brand__badge {
+  display: inline-block;
+  background: var(--vito-white);
+  color: var(--vito-text-inverse);
+  padding: 0.14rem 0.55rem;
+  transform: skewX(-10deg);
+  box-shadow: 4px 4px 0px var(--vito-accent);
+  transition: transform var(--vito-duration-fast) var(--vito-ease-pop),
+    box-shadow var(--vito-duration-fast) var(--vito-ease-pop);
+}
+
+.vito-brand:hover .vito-brand__badge {
+  transform: skewX(-10deg) translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--vito-cyan);
+}
+
+.vito-brand__suffix {
+  margin-left: 0.45rem;
+  color: var(--vito-cyan);
+  font-size: 0.92em;
+  transform: skewX(-6deg);
+}
+
+/* Kicker diagonal estilo Persona */
+.vito-kicker {
+  display: inline-block;
+  font-family: var(--vito-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--vito-text-inverse);
+  background: var(--vito-cyan);
+  padding: 0.18rem 0.7rem 0.18rem 0.55rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 100%, 0 100%);
+  transform: skewX(-6deg);
+}
+
+.vito-kicker--accent {
+  background: var(--vito-accent);
+  color: var(--vito-white);
+}
+
+/* Títulos display e marca d'água vazada */
+.vito-display-title {
+  font-family: var(--vito-font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 0.96;
+  transform: skewX(-4deg);
+  transform-origin: left bottom;
+}
+
+.vito-watermark {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  font-family: var(--vito-font-display);
+  font-size: 5.5rem;
+  line-height: 0.85;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(60, 226, 255, 0.07);
+  transform: skewX(-8deg);
+  pointer-events: none;
+  user-select: none;
+  z-index: 0;
+}
+
+/* Linha de seção com corte diagonal vermelho */
+.vito-section-header {
+  position: relative;
+  border-bottom: 2px solid rgba(60, 226, 255, 0.2);
+  padding-bottom: 0.85rem;
+}
+
+.vito-section-header::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 96px;
+  height: 4px;
+  background: var(--vito-accent);
+  transform: skewX(-24deg);
+}
+
+/* Blocos de superfície com sombra dura */
+.vito-surface-block {
+  position: relative;
+  background: var(--vito-elevated);
+  border: 1px solid rgba(60, 226, 255, 0.24);
+  box-shadow: 6px 6px 0px rgba(10, 34, 70, 0.95);
+}
+
+/* Cards de canal Persona */
+.vito-card {
+  position: relative;
+  background: var(--vito-elevated);
+  border: 1px solid rgba(60, 226, 255, 0.24);
+  box-shadow: 5px 5px 0px rgba(10, 34, 70, 0.95);
+  transition: transform var(--vito-duration-fast) var(--vito-ease-pop),
+    border-color var(--vito-duration-fast) var(--vito-ease-snappy),
+    box-shadow var(--vito-duration-fast) var(--vito-ease-pop),
+    background-color var(--vito-duration-fast) var(--vito-ease-snappy);
+}
+
+.vito-card:hover {
+  transform: translate(-3px, -3px);
+  border-color: var(--vito-cyan);
+  box-shadow: 8px 8px 0px var(--vito-electric);
+}
+
+.vito-card--active {
+  background: #0d264f;
+  border: 2px solid var(--vito-cyan);
+  box-shadow: 7px 7px 0px var(--vito-accent);
+}
+
+.vito-card--active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 18px;
+  height: 18px;
+  background: linear-gradient(225deg, var(--vito-accent) 50%, transparent 50%);
+  pointer-events: none;
+}
+
+.vito-card--tv-focused {
+  background: #103266;
+  border: 2px solid var(--vito-cyan);
+  transform: scale(1.04) translate(-3px, -3px);
+  box-shadow: 9px 9px 0px var(--vito-accent);
+  z-index: 5;
+}
+
+/* Botões inclinados estilo Persona */
+.vito-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--vito-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: var(--vito-white);
+  color: var(--vito-text-inverse);
+  border: none;
+  cursor: pointer;
+  transform: skewX(-8deg);
+  box-shadow: 4px 4px 0px var(--vito-electric);
+  transition: transform var(--vito-duration-fast) var(--vito-ease-pop),
+    background-color var(--vito-duration-fast) var(--vito-ease-snappy),
+    box-shadow var(--vito-duration-fast) var(--vito-ease-pop);
+}
+
+.vito-btn-primary > span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+
+.vito-btn-primary:hover,
+.vito-btn-primary:focus {
+  background: var(--vito-cyan);
+  color: var(--vito-text-inverse);
+  transform: skewX(-8deg) translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--vito-accent);
+}
+
+.vito-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--vito-font-heading);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--vito-surface-deep);
+  color: var(--vito-ice);
+  border: 1px solid rgba(60, 226, 255, 0.42);
+  cursor: pointer;
+  transform: skewX(-8deg);
+  box-shadow: 4px 4px 0px rgba(4, 11, 22, 0.9);
+  transition: transform var(--vito-duration-fast) var(--vito-ease-pop),
+    background-color var(--vito-duration-fast) var(--vito-ease-snappy),
+    border-color var(--vito-duration-fast) var(--vito-ease-snappy);
+}
+
+.vito-btn-secondary > span {
+  display: inline-block;
+  transform: skewX(8deg);
+}
+
+.vito-btn-secondary:hover,
+.vito-btn-secondary:focus {
+  background: var(--vito-electric);
+  border-color: var(--vito-cyan);
+  color: var(--vito-white);
+  transform: skewX(-8deg) translate(-2px, -2px);
+}
+
+/* Item de navegação lateral Persona */
+.vito-nav-item {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-family: var(--vito-font-heading);
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  transform: skewX(-6deg);
+  border-left: 3px solid transparent;
+  transition: transform var(--vito-duration-fast) var(--vito-ease-pop),
+    background-color var(--vito-duration-fast) var(--vito-ease-snappy),
+    border-color var(--vito-duration-fast) var(--vito-ease-snappy),
+    color var(--vito-duration-fast) var(--vito-ease-snappy);
+}
+
+.vito-nav-item > span {
+  display: inline-block;
+  transform: skewX(6deg);
+}
+
+.vito-nav-item--active {
+  background: var(--vito-white);
+  color: var(--vito-text-inverse);
+  border-left-color: var(--vito-accent);
+  box-shadow: 4px 4px 0px var(--vito-electric);
+}
+
+.vito-nav-item--focused {
+  background: var(--vito-cyan);
+  color: var(--vito-text-inverse);
+  border-left-color: var(--vito-accent);
+  transform: skewX(-6deg) translateX(6px);
+  box-shadow: 5px 5px 0px var(--vito-accent);
+}
+
+/* Animações GPU-friendly (transform/opacity apenas) */
+@keyframes vitoSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.vito-animate-in {
+  animation: vitoSlideUp 320ms var(--vito-ease-snappy) both;
+}
+
+@keyframes vitoDriftA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(-4%, 5%, 0) scale(1.07); }
+}
+
+@keyframes vitoDriftB {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(5%, -4%, 0) scale(1.05); }
+}
+
+@keyframes vitoRise {
+  0% { transform: translate3d(0, 0, 0) scale(0.85); opacity: 0; }
+  18% { opacity: 0.42; }
+  80% { opacity: 0.18; }
+  100% { transform: translate3d(16px, -108vh, 0) scale(1.08); opacity: 0; }
+}
+
+@keyframes vitoWaveSweep {
+  0% { transform: translate3d(0, 108vh, 0); }
+  42% { transform: translate3d(0, -18vh, 0); }
+  100% { transform: translate3d(0, -166vh, 0); }
+}
+
+@keyframes vitoBubbleSweep {
+  0% { transform: translate3d(0, 0, 0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.95; }
+  75% { opacity: 0.85; }
+  100% { transform: translate3d(12px, -120vh, 0) scale(1.05); opacity: 0; }
+}
+
+.vito-wave-sheet {
+  animation: vitoWaveSweep 760ms var(--vito-ease-snappy) forwards;
+}
+
+.vito-wave-bubble {
+  animation: vitoBubbleSweep 720ms var(--vito-ease-fluid) forwards;
+}
+
+/* Modo econômico automático para TV Boxes de baixa RAM e acessibilidade */
+.vito-low-ram .vito-animate-in,
+.vito-low-ram .vito-backdrop-anim,
+.vito-low-ram .vito-wave-sheet,
+.vito-low-ram .vito-wave-bubble {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vito-animate-in,
+  .vito-backdrop-anim,
+  .vito-wave-sheet,
+  .vito-wave-bubble {
+    animation: none !important;
+    transition: none !important;
+  }
 }

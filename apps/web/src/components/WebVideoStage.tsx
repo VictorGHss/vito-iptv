@@ -12,10 +12,6 @@ interface WebVideoStageProps {
   readonly onStop: () => void;
 }
 
-/**
- * Palco de reprodução Web/PWA (Desktop e Mobile). No APK Android, a reprodução abre
- * automaticamente na Activity fullscreen nativa do Media3.
- */
 export const WebVideoStage: React.FC<WebVideoStageProps> = ({
   activeChannel,
   playerState,
@@ -32,65 +28,69 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
     return () => onAttachVideo(null);
   }, [onAttachVideo]);
 
-  if (!activeChannel) {
-    return (
-      <div className="mb-5 rounded-xl border border-slate-800 bg-vito-surface p-6 text-center text-slate-400">
-        Selecione um canal no catálogo para iniciar a transmissão ao vivo.
-      </div>
-    );
+  if (!activeChannel && !lastError) {
+    return null;
   }
 
   return (
-    <div className="mb-5 overflow-hidden rounded-xl border border-slate-700 bg-black">
-      {!isNativeMedia3 ? (
-        <video
-          ref={videoRef}
-          controls
-          playsInline
-          autoPlay
-          className="h-64 w-full bg-black object-contain md:h-96"
-        />
-      ) : (
-        <div className="flex h-40 items-center justify-center bg-vito-surface p-4 text-center text-sm text-sky-300">
-          Reprodução em execução no player nativo fullscreen (AndroidX Media3).
-        </div>
-      )}
-
-      <div className="flex flex-wrap items-center justify-between border-t border-slate-800 bg-vito-surface px-4 py-3">
+    <section className="vito-animate-in vito-surface-block mb-6 p-4">
+      <div className="mb-3 flex flex-wrap items-center justify-between border-b border-vito-cyan/20 pb-3">
         <div>
           <div className="flex items-center space-x-2">
-            <span className="inline-block rounded bg-red-600 px-2 py-0.5 text-xs font-bold text-white">
-              {activeChannel.isLive ? 'AO VIVO' : 'TESTE HLS'}
+            <span className="vito-kicker vito-kicker--accent">AO VIVO</span>
+            <span className="font-mono text-xs uppercase text-vito-cyan">
+              {playerState.state}
             </span>
-            <h2 className="text-base font-bold text-white">{activeChannel.title}</h2>
           </div>
-          <p className="mt-0.5 text-xs text-slate-400">
-            Estado: {playerState.state} • {activeChannel.category} • {activeChannel.quality}
-          </p>
-          {lastError && (
-            <p className="mt-1 text-xs font-semibold text-red-400">
-              [{lastError.code}] {lastError.message}
+          <h2 className="mt-2 font-heading text-xl font-bold text-white">
+            {activeChannel?.title ?? 'Nenhum canal ativo'}
+          </h2>
+          {activeChannel && (
+            <p className="font-mono text-xs text-slate-300">
+              {activeChannel.category} // {activeChannel.quality} // {activeChannel.region}
             </p>
           )}
         </div>
 
-        <div className="mt-2 flex items-center space-x-2 md:mt-0">
+        <div className="mt-2 flex items-center space-x-3">
           <button
             type="button"
             onClick={onToggleMute}
-            className="vito-focus-ring rounded-lg border border-slate-600 bg-vito-elevated px-3 py-1.5 text-xs font-semibold text-white hover:border-sky-400"
+            className="vito-focus-ring vito-btn-secondary px-3 py-1.5 text-xs"
           >
-            {playerState.isMuted ? 'Ativar Som' : 'Mudo'}
+            <span>{playerState.isMuted ? 'Ativar Som' : 'Silenciar'}</span>
           </button>
           <button
             type="button"
             onClick={onStop}
-            className="vito-focus-ring rounded-lg border border-red-700 bg-red-900 px-3 py-1.5 text-xs font-semibold text-white hover:bg-red-800"
+            className="vito-focus-ring vito-btn-primary px-3 py-1.5 text-xs"
           >
-            Encerrar
+            <span>Parar</span>
           </button>
         </div>
       </div>
-    </div>
+
+      {lastError && (
+        <div className="mb-3 border-l-4 border-vito-accent bg-red-950/90 px-3 py-2 font-mono text-xs text-red-100">
+          Erro [{lastError.code}]: {lastError.message}
+        </div>
+      )}
+
+      {isNativeMedia3 ? (
+        <div className="border border-vito-cyan/30 bg-vito-canvas px-4 py-6 text-center font-mono text-xs text-slate-200">
+          Reprodução delegada ao player nativo AndroidX Media3 (SurfaceView fullscreen).
+        </div>
+      ) : (
+        <div className="relative overflow-hidden border border-vito-cyan/30 bg-black">
+          <video
+            ref={videoRef}
+            controls
+            playsInline
+            autoPlay
+            className="aspect-video w-full bg-black"
+          />
+        </div>
+      )}
+    </section>
   );
 };

@@ -33,22 +33,20 @@ const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) =
       type="button"
       tabIndex={0}
       onClick={() => onSelect(channel)}
-      className={`flex flex-col justify-between rounded-xl border-2 p-4 text-left transition-transform ${
-        focused
-          ? 'scale-105 border-sky-400 bg-sky-950 text-white'
-          : isActive
-            ? 'border-sky-600 bg-vito-elevated text-white'
-            : 'border-slate-700 bg-vito-surface text-slate-100 hover:border-sky-400'
+      className={`vito-card flex flex-col justify-between p-5 text-left ${
+        focused ? 'vito-card--tv-focused' : isActive ? 'vito-card--active' : ''
       }`}
     >
       <div>
-        <span className="inline-block rounded bg-sky-700 px-2 py-0.5 text-xs font-bold text-white">
-          {channel.quality}
+        <span className={`vito-kicker ${focused || isActive ? 'vito-kicker--accent' : ''}`}>
+          {isActive ? 'NO AR' : channel.quality}
         </span>
-        <div className="mt-2 text-lg font-bold leading-snug">{channel.title}</div>
+        <div className="mt-3 font-heading text-xl font-bold leading-snug text-white">
+          {channel.title}
+        </div>
       </div>
-      <div className="mt-3 text-sm text-slate-300">
-        {channel.category} • {channel.region}
+      <div className="mt-4 font-mono text-sm text-vito-cyan">
+        {channel.category} // {channel.region}
       </div>
     </button>
   );
@@ -73,22 +71,23 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
       type="button"
       tabIndex={0}
       onClick={onSelect}
-      className={`mb-2 w-full rounded-lg border-2 px-4 py-3 text-left text-base font-semibold ${
+      className={`vito-nav-item mb-2.5 px-4 py-3 text-base ${
         focused
-          ? 'border-sky-400 bg-sky-600 text-white'
+          ? 'vito-nav-item--focused'
           : active
-            ? 'border-sky-700 bg-vito-elevated text-sky-300'
-            : 'border-transparent bg-transparent text-slate-300 hover:border-slate-600'
+            ? 'vito-nav-item--active'
+            : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
       }`}
     >
-      {label}
+      <span>{label}</span>
     </button>
   );
 };
 
 /**
- * Shell 10-Foot UI para Android TV, Google TV e TV Boxes (overscan 5%, Norigin Spatial Navigation,
- * suporte simultâneo a D-pad e air-mouse, sem backdrop-filter pesado).
+ * Shell 10-Foot UI com estética Persona para Android TV, Google TV e TV Boxes:
+ * overscan 5%, foco D-pad de alto contraste com Norigin Spatial Navigation,
+ * suporte simultâneo a air-mouse e sem backdrop-filter pesado.
  */
 export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   channels,
@@ -131,12 +130,18 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
 
   return (
     <FocusContext.Provider value={rootFocusKey}>
-      <div ref={rootRef} className="vito-tv-overscan flex min-h-screen bg-vito-canvas text-slate-50">
-        <aside className="mr-8 w-64 shrink-0 rounded-xl border border-slate-800 bg-vito-surface p-4">
-          <div className="mb-6 border-b border-slate-800 pb-3">
-            <div className="text-2xl font-extrabold tracking-tight text-sky-400">VITO IPTV</div>
-            <div className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-              Modo TV • Controle Remoto
+      <div
+        ref={rootRef}
+        className="vito-tv-overscan relative z-10 flex min-h-screen text-vito-ice"
+      >
+        <aside className="vito-surface-block mr-8 w-64 shrink-0 p-5">
+          <div className="mb-6 border-b border-vito-cyan/20 pb-4">
+            <div className="vito-brand text-2xl">
+              <span className="vito-brand__badge">VITO</span>
+              <span className="vito-brand__suffix">IPTV</span>
+            </div>
+            <div className="mt-3">
+              <span className="vito-kicker vito-kicker--accent">10-FOOT • TV</span>
             </div>
           </div>
 
@@ -150,7 +155,7 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
                 onSelect={() => onSelectCategory(cat)}
               />
             ))}
-            <div className="mt-4 border-t border-slate-800 pt-4">
+            <div className="mt-5 border-t border-vito-cyan/20 pt-4">
               <TvNavButton
                 label="Laboratório Técnico"
                 focusKey="tv-open-lab"
@@ -161,20 +166,23 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
           </nav>
         </aside>
 
-        <main className="flex-1">
-          <header className="mb-6 flex items-center justify-between">
+        <main className="relative flex-1 overflow-hidden">
+          <div className="vito-watermark" aria-hidden="true">
+            {selectedCategory}
+          </div>
+
+          <header className="vito-section-header relative z-10 mb-7 flex items-end justify-between">
             <div>
-              <h1 className="text-3xl font-bold text-white">{selectedCategory}</h1>
-              <p className="text-base text-slate-400">
-                Use as setas do controle remoto e OK para abrir o canal em tela cheia.
+              <span className="vito-kicker mb-2">D-PAD • CONTROLE REMOTO</span>
+              <h1 className="vito-display-title text-4xl text-vito-ice">{selectedCategory}</h1>
+              <p className="mt-2 font-mono text-sm text-slate-300">
+                Use as setas e OK para abrir o canal em tela cheia (Media3 nativo no Android).
               </p>
             </div>
-            <span className="rounded-lg border border-slate-700 bg-vito-surface px-3 py-1.5 text-sm text-sky-300">
-              {channels.length} canais HTTPS
-            </span>
+            <span className="vito-kicker">{channels.length} CANAIS HTTPS</span>
           </header>
 
-          <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+          <div className="relative z-10 grid grid-cols-2 gap-6 lg:grid-cols-3">
             {channels.map((ch) => (
               <TvChannelCard
                 key={ch.channelId}
