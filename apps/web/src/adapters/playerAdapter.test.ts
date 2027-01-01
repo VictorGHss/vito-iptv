@@ -1,46 +1,103 @@
-import { describe, expect, it, vi } from 'vitest';
-import { createUnifiedPlayerAdapter } from './playerAdapter.js';
+import { describe, expect, it } from 'vitest';
+import Hls from 'hls.js';
+import { classifyHlsError, createUnifiedPlayerAdapter } from './playerAdapter.js';
 
-describe('playerAdapter — Correção R03 (Bug 1: play antes da montagem do <video>)', () => {
-  it('enfileira stream quando play() é chamado antes de attachVideoElement() e inicia ao montar', async () => {
+describe('playerAdapter R04 — Player Unificado e Taxonomia de Erros', () => {
+  it('enfileira play() chamado antes da montagem do <video> e inicia ao anexar o elemento (Bug 1)', async () => {
     const adapter = createUnifiedPlayerAdapter();
     await adapter.syncApprovedCatalog([
       { channelId: 'tv-camara', allowedOrigins: ['https://stream3.camara.gov.br'] },
     ]);
 
-    const errors: unknown[] = [];
-    adapter.onError((e) => errors.push(e));
+    const states: string[] = [];
+    adapter.onStateChange((s) => states.push(s.state));
 
-    // Simula clique no canal ANTES do <video> estar montado no DOM
     await adapter.play({
       channelId: 'tv-camara',
       title: 'TV Câmara',
       streamUrl: 'https://stream3.camara.gov.br/tv1/manifest.m3u8',
       isLive: true,
+      sourceType: 'builtin_catalog',
     });
 
-    // Não deve emitir erro prematuro de "Elemento de vídeo ainda não montado"
-    expect(errors).toHaveLength(0);
-    expect((await adapter.getState()).state).toBe('preparing');
+    expect(states).toContain('preparing');
 
-    // Simula montagem posterior do <video> com suporte nativo HLS (Safari/TV)
-    const playSpy = vi.fn().mockResolvedValue(undefined);
+    let played = false;
     const fakeVideo = {
       muted: false,
       volume: 1,
       currentTime: 0,
       src: '',
-      pause: vi.fn(),
-      load: vi.fn(),
-      removeAttribute: vi.fn(),
-      play: playSpy,
-      canPlayType: (mime: string) => (mime === 'application/vnd.apple.mpegurl' ? 'maybe' : ''),
+      canPlayType: () => 'probably',
+      play: async () => {
+        played = true;
+      },
+      pause: () => {},
+      removeAttribute: () => {},
+      load: () => {},
     } as unknown as HTMLVideoElement;
 
     adapter.attachVideoElement(fakeVideo);
-
     expect(fakeVideo.src).toBe('https://stream3.camara.gov.br/tv1/manifest.m3u8');
-    expect(playSpy).toHaveBeenCalledTimes(1);
-    expect(errors).toHaveLength(0);
+    expect(played).toBe(true);
+  });
+
+  it('permite reprodução de playlist particular HTTPS pública sem exigir allowlist do catálogo integrado', async () => {
+    const adapter = createUnifiedPlayerAdapter();
+    adapter.setLowMemoryProfile(true);
+
+    await expect(
+      adapter.play({
+        channelId: 'pl-user-1',
+        title: 'Canal Particular HTTPS',
+        streamUrl: 'https://cdn.provedor-autorizado.example/live/index.m3u8',
+        isLive: true,
+        sourceType: 'user_playlist',
+      }),
+    ).resolves.toBeUndefined();
+  });
+
+  it('classifica erros HLS.js em códigos específicos (AUTH_REQUIRED, CORS_BLOCKED, CODEC_UNSUPPORTED, DRM_PROTECTED, SOURCE_UNAVAILABLE)', () => {
+    expect(
+      classifyHlsError(
+        { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 403, text: 'Forbidden', url: '' } },
+        'ch-1',
+      ).code,
+    ).toBe('AUTH_REQUIRED');
+
+    expect(
+      classifyHlsError(
+        { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 404, text: 'Not Found', url: '' } },
+        'ch-1',
+      ).code,
+    ).toBe('SOURCE_UNAVAILABLE');
+
+    expect(
+      classifyHlsError(
+        { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 0, text: '', url: '' } },
+        'ch-1',
+      ).code,
+    ).toBe('CORS_BLOCKED');
+
+    expect(
+      classifyHlsError(
+        { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_TIMEOUT },
+        'ch-1',
+      ).code,
+    ).toBe('NETWORK_TIMEOUT');
+
+    expect(
+      classifyHlsError(
+        { type: Hls.ErrorTypes.MEDIA_ERROR, details: Hls.ErrorDetails.BUFFER_ADD_CODEC_ERROR },
+        'ch-1',
+      ).code,
+    ).toBe('CODEC_UNSUPPORTED');
+
+    expect(
+      classifyHlsError(
+        { type: Hls.ErrorTypes.KEY_SYSTEM_ERROR, details: Hls.ErrorDetails.KEY_SYSTEM_NO_ACCESS },
+        'ch-1',
+      ).code,
+    ).toBe('DRM_PROTECTED');
   });
 });

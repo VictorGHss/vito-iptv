@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import Hls from 'hls.js';
+import Hls, { type ErrorData } from 'hls.js';
 import type {
   ApprovedChannelOrigin,
   MediaStreamRef,
@@ -14,6 +14,7 @@ import { VitoMedia3 } from './deviceAdapter.js';
 export interface UnifiedPlayerController extends PlayerPort {
   readonly isNativeMedia3: boolean;
   syncApprovedCatalog(origins: readonly ApprovedChannelOrigin[]): Promise<void>;
+  setLowMemoryProfile(enabled: boolean): void;
   attachVideoElement(video: HTMLVideoElement | null): void;
 }
 
@@ -27,16 +28,116 @@ const INITIAL_SNAPSHOT: PlayerStateSnapshot = {
 };
 
 /**
- * Adaptador unificado do PlayerPort:
- * - No APK Android: usa VitoMedia3Plugin (Media3 1.11.2 fullscreen nativo).
- * - No iOS Safari / Web / Navegadores de TV: usa HLS.js 1.7.5 ou HLS nativo com allowlist HTTPS.
- *
- * Correção R03 (Bug 1): se play() for invocado antes da montagem do <video> no DOM,
- * o stream fica enfileirado em pendingStream e inicia automaticamente ao montar o elemento.
+ * Classifica falhas do HLS.js na taxonomia unificada R04 (espelhada no Android Media3):
+ * rede, CORS, codecs, autenticação, DRM e indisponibilidade.
+ */
+export function classifyHlsError(
+  data: Pick<ErrorData, 'type' | 'details' | 'response'>,
+  channelId: string,
+): PlayerError {
+  const status = data.response?.code ?? null;
+  const details = String(data.details ?? '');
+
+  if (details.toLowerCase().includes('keysystem') || data.type === Hls.ErrorTypes.KEY_SYSTEM_ERROR) {
+    return {
+      code: 'DRM_PROTECTED',
+      message: 'Esta transmissão exige proteção DRM não disponível neste player.',
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion: 'O Vito IPTV não contorna DRM. Utilize o aplicativo ou portal oficial da emissora.',
+    };
+  }
+
+  if (status === 401 || status === 403) {
+    return {
+      code: 'AUTH_REQUIRED',
+      message: `Acesso negado pelo servidor (HTTP ${status}). Autenticação ou assinatura necessária.`,
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Verifique sua autorização no provedor ou acesse pelo serviço oficial.',
+    };
+  }
+
+  if (status === 404 || status === 410 || (status !== null && status >= 500)) {
+    return {
+      code: 'SOURCE_UNAVAILABLE',
+      message: `Transmissão indisponível no servidor de origem (HTTP ${status}).`,
+      recoverable: true,
+      channelId,
+      httpStatus: status,
+      suggestion: 'O sinal pode estar temporariamente fora do ar. Tente novamente em instantes.',
+    };
+  }
+
+  if (details.toLowerCase().includes('timeout')) {
+    return {
+      code: 'NETWORK_TIMEOUT',
+      message: 'Tempo limite esgotado ao aguardar resposta da transmissão.',
+      recoverable: true,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Verifique sua conexão de rede e tente reconectar.',
+    };
+  }
+
+  if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
+    if (status === 0 || status === null) {
+      return {
+        code: 'CORS_BLOCKED',
+        message: 'Falha de rede ou bloqueio de CORS pelo servidor da transmissão no navegador.',
+        recoverable: true,
+        channelId,
+        httpStatus: status,
+        suggestion:
+          'Servidores sem cabeçalho Access-Control-Allow-Origin são bloqueados no navegador, mas costumam funcionar no APK Android/TV Box (Media3).',
+      };
+    }
+    return {
+      code: 'NETWORK_ERROR',
+      message: `Erro de rede ao carregar a transmissão (${details}).`,
+      recoverable: true,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Verifique a conexão de internet e tente novamente.',
+    };
+  }
+
+  if (
+    data.type === Hls.ErrorTypes.MEDIA_ERROR ||
+    details.toLowerCase().includes('codec') ||
+    details.toLowerCase().includes('buffer')
+  ) {
+    return {
+      code: 'CODEC_UNSUPPORTED',
+      message: `Codec de áudio ou vídeo incompatível com este navegador/aparelho (${details}).`,
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Experimente reproduzir no app Android/TV Box com decodificação Media3.',
+    };
+  }
+
+  return {
+    code: 'UNKNOWN',
+    message: `Falha inesperada na reprodução (${details || 'erro desconhecido'}).`,
+    recoverable: true,
+    channelId,
+    httpStatus: status,
+    suggestion: 'Tente recarregar o canal ou escolher outra transmissão.',
+  };
+}
+
+/**
+ * Adaptador unificado R04 do PlayerPort:
+ * - Android APK / Android TV / TV Box: delega ao VitoMedia3Plugin (Media3 1.11.2 fullscreen).
+ * - Web / Mobile Browser / Smart TV: HLS.js com perfil low-RAM, troca rápida de canais e fallback HLS nativo.
  */
 export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
   const isNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
   let allowlist: readonly ApprovedChannelOrigin[] = [];
+  let lowMemoryProfile = false;
   let snapshot: PlayerStateSnapshot = { ...INITIAL_SNAPSHOT };
   let videoEl: HTMLVideoElement | null = null;
   let hlsInstance: Hls | null = null;
@@ -104,22 +205,19 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     if (Hls.isSupported()) {
       const hls = new Hls({
         lowLatencyMode: false,
-        backBufferLength: 30,
-        maxBufferLength: 25,
+        enableWorker: true,
+        capLevelToPlayerSize: lowMemoryProfile,
+        backBufferLength: lowMemoryProfile ? 10 : 30,
+        maxBufferLength: lowMemoryProfile ? 12 : 25,
+        maxMaxBufferLength: lowMemoryProfile ? 18 : 45,
+        manifestLoadingTimeOut: 12000,
+        fragLoadingTimeOut: 15000,
       });
       hlsInstance = hls;
       hls.on(Hls.Events.ERROR, (_evt, data) => {
         if (data.fatal) {
           emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
-          emitError({
-            code:
-              data.type === Hls.ErrorTypes.NETWORK_ERROR
-                ? 'SOURCE_UNAVAILABLE'
-                : 'DECODER_INIT_FAILED',
-            message: `Erro HLS.js (${data.details}).`,
-            recoverable: false,
-            channelId: stream.channelId,
-          });
+          emitError(classifyHlsError(data, stream.channelId));
         }
       });
       hls.loadSource(stream.streamUrl);
@@ -128,25 +226,37 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
         v.play().catch(() => {});
       });
     } else if (typeof v.canPlayType === 'function' && v.canPlayType('application/vnd.apple.mpegurl')) {
-      // Caminho nativo iOS Safari / WebKit
       v.onerror = () => {
+        const mediaErrCode = v.error?.code ?? 0;
+        const mapped: PlayerError =
+          mediaErrCode === 3 || mediaErrCode === 4
+            ? {
+                code: 'CODEC_UNSUPPORTED',
+                message: 'Formato ou codec de vídeo não suportado pelo player HLS nativo.',
+                recoverable: false,
+                channelId: stream.channelId,
+                suggestion: 'Teste no app Android/TV Box (Media3) ou em navegador compatível.',
+              }
+            : {
+                code: 'SOURCE_UNAVAILABLE',
+                message: 'Não foi possível carregar a transmissão no player HLS nativo.',
+                recoverable: true,
+                channelId: stream.channelId,
+                suggestion: 'Verifique a conexão de rede ou tente novamente.',
+              };
         emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
-        emitError({
-          code: 'SOURCE_UNAVAILABLE',
-          message: 'Falha ao carregar transmissão no player HLS nativo.',
-          recoverable: false,
-          channelId: stream.channelId,
-        });
+        emitError(mapped);
       };
       v.src = stream.streamUrl;
       v.play().catch(() => {});
     } else {
       emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
       emitError({
-        code: 'DECODER_INIT_FAILED',
-        message: 'Navegador sem suporte a MSE ou HLS nativo.',
+        code: 'CODEC_UNSUPPORTED',
+        message: 'Navegador sem suporte a MSE (HLS.js) ou HLS nativo.',
         recoverable: false,
         channelId: stream.channelId,
+        suggestion: 'Utilize um navegador moderno ou o APK Android/TV Box do Vito IPTV.',
       });
     }
   };
@@ -159,6 +269,10 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       if (isNative) {
         await VitoMedia3.setApprovedCatalog({ channels: origins });
       }
+    },
+
+    setLowMemoryProfile(enabled: boolean): void {
+      lowMemoryProfile = enabled;
     },
 
     attachVideoElement(video: HTMLVideoElement | null): void {
@@ -179,7 +293,8 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     },
 
     async play(stream: MediaStreamRef): Promise<void> {
-      const check = validateStreamUrl(stream.channelId, stream.streamUrl, allowlist);
+      const sourceType = stream.sourceType ?? 'builtin_catalog';
+      const check = validateStreamUrl(stream.channelId, stream.streamUrl, allowlist, sourceType);
       if (!check.ok) {
         pendingStream = null;
         emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
@@ -193,6 +308,8 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
           title: stream.title,
           streamUrl: stream.streamUrl,
           isLive: stream.isLive,
+          sourceType,
+          lowMemoryProfile,
         });
         return;
       }
@@ -206,7 +323,6 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       });
 
       if (!videoEl) {
-        // Aguarda a montagem do <video> pelo React e inicia automaticamente em attachVideoElement()
         pendingStream = stream;
         return;
       }

@@ -1,12 +1,34 @@
+import type { StreamSourceType } from '../../platform-ports/src/index.js';
+
 export type ChannelAccessStatus =
   | 'approved_direct'
   | 'approved_embed'
+  | 'user_playlist'
   | 'official_link'
   | 'subscription_required'
   | 'pending_review'
   | 'unavailable';
 
-export type ChannelModality = 'aberta' | 'cabo' | 'FAST' | 'indefinida';
+export type ChannelModality = 'aberta' | 'cabo' | 'FAST' | 'particular' | 'indefinida';
+
+export type TechnicalAvailabilityStatus =
+  | 'online'
+  | 'offline'
+  | 'cors_blocked'
+  | 'codec_unsupported'
+  | 'unknown';
+
+export type AuthenticationStatus =
+  | 'none'
+  | 'login_required'
+  | 'subscription_required'
+  | 'drm_protected';
+
+export type PlaybackAuthorizationStatus =
+  | 'authorized_public'
+  | 'user_provided'
+  | 'official_portal_only'
+  | 'restricted';
 
 export interface ChannelMetadataRecord {
   readonly channelId: string;
@@ -23,7 +45,7 @@ export interface ChannelMetadataRecord {
   readonly website?: string | null;
   readonly modality: ChannelModality;
   readonly epgId?: string | null;
-  readonly accessStatus: ChannelAccessStatus;
+  readonly accessStatus: Exclude<ChannelAccessStatus, 'user_playlist'>;
   readonly note?: string | null;
   readonly sources: readonly string[];
   readonly updatedAt: string;
@@ -71,8 +93,15 @@ export interface CatalogChannel {
   readonly languages: readonly string[];
   readonly modality: ChannelModality;
   readonly network?: string | null;
+  readonly logoUrl?: string | null;
   readonly isLive: boolean;
+  readonly sourceType: StreamSourceType;
+  readonly playlistId?: string | null;
+  readonly playlistName?: string | null;
   readonly accessStatus: ChannelAccessStatus;
+  readonly technicalStatus: TechnicalAvailabilityStatus;
+  readonly authStatus: AuthenticationStatus;
+  readonly authorizationStatus: PlaybackAuthorizationStatus;
   readonly streamUrl?: string | null;
   readonly embedUrl?: string | null;
   readonly officialWebsite?: string | null;
@@ -109,8 +138,8 @@ export interface EpgDocument {
 }
 
 /**
- * Compõe a visão de catálogo da interface a partir dos 4 arquivos separados do contrato R03.
- * Somente canais presentes em playback.approved.json recebem streamUrl ou embedUrl.
+ * Compõe o catálogo integrado a partir dos 4 arquivos separados.
+ * Diferencia explicitamente disponibilidade técnica, autenticação e autorização de reprodução.
  */
 export function composeCatalog(
   metaDoc: MetadataDocument,
@@ -134,12 +163,28 @@ export function composeCatalog(
     if (m.state) regionParts.push(m.state);
     if (m.city) regionParts.push(m.city);
 
+    const technicalStatus: TechnicalAvailabilityStatus = isDirect || isEmbed
+      ? 'online'
+      : m.accessStatus === 'unavailable'
+        ? 'offline'
+        : 'unknown';
+
+    const authStatus: AuthenticationStatus =
+      m.accessStatus === 'subscription_required' ? 'subscription_required' : 'none';
+
+    const authorizationStatus: PlaybackAuthorizationStatus =
+      isDirect || isEmbed
+        ? 'authorized_public'
+        : m.accessStatus === 'unavailable' || m.accessStatus === 'subscription_required'
+          ? 'restricted'
+          : 'official_portal_only';
+
     const fallbackEvidence =
       m.accessStatus === 'subscription_required'
-        ? 'Canal por assinatura. Autenticação e contratação ocorrem exclusivamente no serviço oficial.'
+        ? 'Canal por assinatura (TV paga). Assista no portal oficial ou importe sua própria playlist particular autorizada.'
         : m.accessStatus === 'pending_review'
-          ? 'Emissora em revisão de direitos/embed oficial; acesso atual pelo portal oficial.'
-          : 'Metadados catalogados via iptv-org; sem autorização de playback direto em terceiros.';
+          ? 'Emissora em revisão de sinal direto; disponível no portal oficial ou via playlist particular do usuário.'
+          : 'Metadados catalogados via iptv-org; acesso disponível pelo portal oficial da emissora.';
 
     return {
       channelId: m.channelId,
@@ -152,8 +197,15 @@ export function composeCatalog(
       languages: m.languages,
       modality: m.modality,
       network: m.network,
+      logoUrl: null,
       isLive: isDirect || isEmbed,
+      sourceType: 'builtin_catalog',
+      playlistId: null,
+      playlistName: null,
       accessStatus: m.accessStatus,
+      technicalStatus,
+      authStatus,
+      authorizationStatus,
       streamUrl: isDirect ? pb.validatedUrl : null,
       embedUrl: isEmbed ? pb.validatedUrl : null,
       officialWebsite: m.website ?? rs?.officialReference ?? null,
@@ -173,9 +225,38 @@ export function extractCategories(channels: readonly CatalogChannel[]): string[]
   const seen = new Set<string>();
   const ordered: string[] = ['Todos'];
   for (const ch of channels) {
-    if (!seen.has(ch.category)) {
-      seen.add(ch.category);
-      ordered.push(ch.category);
+    const val = ch.category?.trim() || 'Geral';
+    if (!seen.has(val)) {
+      seen.add(val);
+      ordered.push(val);
+    }
+  }
+  return ordered;
+}
+
+export function extractCountries(channels: readonly CatalogChannel[]): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = ['Todos'];
+  for (const ch of channels) {
+    const val = ch.country?.trim().toUpperCase();
+    if (val && !seen.has(val)) {
+      seen.add(val);
+      ordered.push(val);
+    }
+  }
+  return ordered;
+}
+
+export function extractLanguages(channels: readonly CatalogChannel[]): string[] {
+  const seen = new Set<string>();
+  const ordered: string[] = ['Todos'];
+  for (const ch of channels) {
+    for (const lang of ch.languages) {
+      const val = lang.trim().toLowerCase();
+      if (val && !seen.has(val)) {
+        seen.add(val);
+        ordered.push(val);
+      }
     }
   }
   return ordered;
@@ -184,6 +265,7 @@ export function extractCategories(channels: readonly CatalogChannel[]): string[]
 export function isPlayableInApp(channel: CatalogChannel): boolean {
   return (
     (channel.accessStatus === 'approved_direct' && Boolean(channel.streamUrl)) ||
-    (channel.accessStatus === 'approved_embed' && Boolean(channel.embedUrl))
+    (channel.accessStatus === 'approved_embed' && Boolean(channel.embedUrl)) ||
+    (channel.accessStatus === 'user_playlist' && Boolean(channel.streamUrl))
   );
 }
