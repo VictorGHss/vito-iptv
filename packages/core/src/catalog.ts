@@ -87,6 +87,7 @@ export interface CatalogChannel {
   readonly feedId: string;
   readonly iptvOrgId?: string | null;
   readonly title: string;
+  readonly aliases?: readonly string[];
   readonly category: string;
   readonly country: string;
   readonly region: string;
@@ -191,6 +192,7 @@ export function composeCatalog(
       feedId: m.feedId,
       iptvOrgId: m.iptvOrgId,
       title: m.name,
+      aliases: m.aliases,
       category: m.category,
       country: m.country,
       region: regionParts.join(' • '),

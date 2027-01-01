@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { isPlayableInApp, type CatalogChannel } from '../../../../packages/core/src/index.js';
+import { flushSync } from 'react-dom';
 import type { AccessFilter, WorkspaceTab } from '../App.js';
 
 interface MobileShellProps {
@@ -67,9 +68,34 @@ export const MobileShell: React.FC<MobileShellProps> = ({
 }) => {
   const [showSearch, setShowSearch] = useState<boolean>(false);
 
+  const [headerHidden, setHeaderHidden] = useState(false);
+  const searchInput = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    let anchor = Math.max(0, window.scrollY);
+    const onScroll = () => {
+      const next = Math.max(0, window.scrollY);
+      if (next < 32) setHeaderHidden(false);
+      if (Math.abs(next - anchor) < 12) return;
+      setHeaderHidden(next > 100 && next > anchor);
+      anchor = next;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const openSearch = () => {
+    flushSync(() => {
+      onSelectWorkspaceTab('catalog');
+      setHeaderHidden(false);
+      setShowSearch(true);
+    });
+    searchInput.current?.focus({ preventScroll: true });
+  };
+
   return (
-    <div className="relative z-10 min-h-screen pb-24 text-vito-ice">
-      <header className="sticky top-0 z-20 border-b-2 border-vito-electric/50 bg-vito-canvas/95 px-4 py-3">
+    <div className="vito-mobile relative z-10 text-vito-ice">
+      <header className="vito-mobile-header z-20 border-b-2 border-vito-electric/50 bg-vito-canvas/95" data-hidden={headerHidden && !showSearch}>
         <div className="flex items-center justify-between">
           <div className="vito-brand text-xl">
             <span className="vito-brand__badge">VITO</span>
@@ -78,7 +104,10 @@ export const MobileShell: React.FC<MobileShellProps> = ({
           <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => setShowSearch((v) => !v)}
+              onClick={() => {
+                if (showSearch) { setShowSearch(false); onSearchChange(''); }
+                else openSearch();
+              }}
               className="vito-btn-secondary px-2.5 py-1.5 text-xs"
             >
               <span>{showSearch ? 'Fechar Busca' : 'Buscar'}</span>
@@ -97,10 +126,12 @@ export const MobileShell: React.FC<MobileShellProps> = ({
           <div className="mt-3 space-y-2">
             <input
               type="search"
+              ref={searchInput}
+              aria-label="Buscar canal"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Buscar canal, rede ou região..."
-              className="w-full border border-vito-cyan/40 bg-vito-surface px-3 py-2 font-mono text-xs text-white placeholder-slate-400"
+              className="w-full border border-vito-cyan/40 bg-vito-surface px-3 py-2 font-mono text-base text-white placeholder-slate-400"
             />
             <div className="grid grid-cols-2 gap-2">
               <select
@@ -186,7 +217,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
               : 'Nenhum canal encontrado com os filtros atuais.'}
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="vito-mobile-grid grid gap-2">
             {channels.map((ch, idx) => {
               const isFav = favorites.has(ch.channelId);
               const isActive = ch.channelId === activeChannelId;
@@ -197,7 +228,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                 <div
                   key={ch.channelId}
                   style={{ animationDelay: `${Math.min(idx * 25, 180)}ms` }}
-                  className={`vito-animate-in vito-card p-4 ${isActive ? 'vito-card--active' : ''}`}
+                  className={`vito-animate-in vito-card min-w-0 p-2 ${isActive ? 'vito-card--active' : ''}`}
                 >
                   <div className="flex items-center justify-between">
                     <span className={`vito-kicker ${meta.accent || isActive ? 'vito-kicker--accent' : ''}`}>
@@ -206,20 +237,23 @@ export const MobileShell: React.FC<MobileShellProps> = ({
                     <button
                       type="button"
                       onClick={() => onToggleFavorite(ch.channelId)}
-                      className="min-h-[44px] px-2 font-mono text-xs font-bold text-vito-cyan"
+                      aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
+                      aria-pressed={isFav}
+                      className="min-h-[44px] min-w-[44px] px-1 font-mono text-xs font-bold text-vito-cyan"
                     >
-                      {isFav ? '★ FAV' : '☆ FAV'}
+                      {isFav ? '★' : '☆'}
                     </button>
                   </div>
-                  <h3 className="mt-1 font-heading text-base font-bold text-white">{ch.title}</h3>
-                  <p className="font-mono text-xs text-slate-300">
+                  <h3 className="mt-1 font-heading break-words text-sm font-bold text-white">{ch.title}</h3>
+                  <details className="mt-1 break-words font-mono text-xs text-slate-300">
+                    <summary className="cursor-pointer">Detalhes</summary>
                     {ch.modality.toUpperCase()} // {ch.region}{' '}
                     {ch.epg?.available ? `• EPG (${ch.epg.guidesCount})` : ''}
-                  </p>
+                  </details>
                   <button
                     type="button"
                     onClick={() => onPlayChannel(ch)}
-                    className={`mt-3 min-h-[44px] w-full text-xs ${
+                    className={`mt-1 min-h-[44px] w-full text-xs ${
                       playable ? 'vito-btn-primary' : 'vito-btn-secondary'
                     }`}
                   >
@@ -232,7 +266,7 @@ export const MobileShell: React.FC<MobileShellProps> = ({
         )}
       </main>
 
-      <nav className="vito-safe-bottom fixed bottom-0 left-0 right-0 z-20 flex border-t-2 border-vito-electric/50 bg-vito-canvas/95">
+      <nav className="vito-mobile-nav fixed bottom-0 left-0 right-0 z-20 flex border-t-2 border-vito-electric/50 bg-vito-canvas/95">
         <button
           type="button"
           onClick={() => onSelectWorkspaceTab('catalog')}
@@ -260,6 +294,8 @@ export const MobileShell: React.FC<MobileShellProps> = ({
         >
           Favoritos
         </button>
+        <button type="button" className="min-h-[52px] flex-1 text-xs text-vito-cyan" onClick={openSearch}>Buscar</button>
+        <button type="button" className="min-h-[52px] flex-1 text-xs text-vito-cyan" onClick={() => { setHeaderHidden(false); window.scrollTo(0, 0); }}>Topo</button>
       </nav>
     </div>
   );

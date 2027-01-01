@@ -40,6 +40,11 @@ import { DesktopShell } from './shells/DesktopShell.js';
 import { MobileShell } from './shells/MobileShell.js';
 import { Tv10FootShell } from './shells/Tv10FootShell.js';
 
+function normalizeSearch(value: string): string {
+  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+}
+
 export type WorkspaceTab = 'catalog' | 'playlists' | 'favorites';
 
 export type AccessFilter =
@@ -164,40 +169,34 @@ export const App: React.FC = () => {
   const countries = useMemo(() => extractCountries(sourceChannels), [sourceChannels]);
   const languages = useMemo(() => extractLanguages(sourceChannels), [sourceChannels]);
 
+  const searchIndex = useMemo(() => sourceChannels.map((channel) => ({
+    channel,
+    names: [channel.title, ...(channel.aliases ?? [])].map(normalizeSearch),
+    metadata: normalizeSearch([channel.network, channel.category, channel.country, channel.region].join(' ')),
+  })), [sourceChannels]);
+
   const filteredChannels = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return sourceChannels.filter((ch) => {
-      const catOk = selectedCategory === 'Todos' || ch.category === selectedCategory;
-      const countryOk = selectedCountry === 'Todos' || ch.country.toUpperCase() === selectedCountry;
-      const langOk =
-        selectedLanguage === 'Todos' ||
-        ch.languages.some((l) => l.toLowerCase() === selectedLanguage.toLowerCase());
-      const accessOk =
-        workspaceTab !== 'catalog' ||
-        accessFilter === 'all' ||
+    const query = normalizeSearch(searchQuery);
+    const terms = query ? query.split(' ') : [];
+    const matches = searchIndex.flatMap(({ channel: ch, names, metadata }) => {
+      if (selectedCategory !== 'Todos' && ch.category !== selectedCategory) return [];
+      if (selectedCountry !== 'Todos' && ch.country.toUpperCase() !== selectedCountry) return [];
+      if (selectedLanguage !== 'Todos' && !ch.languages.some((l) => l.toLowerCase() === selectedLanguage.toLowerCase())) return [];
+      const accessOk = workspaceTab !== 'catalog' || Boolean(query) || accessFilter === 'all' ||
         (accessFilter === 'playable' && isPlayableInApp(ch)) ||
-        (accessFilter === 'official_link' && ch.accessStatus === 'official_link') ||
-        (accessFilter === 'subscription_required' && ch.accessStatus === 'subscription_required') ||
+        accessFilter === ch.accessStatus ||
         (accessFilter === 'pending_or_unavailable' &&
           (ch.accessStatus === 'pending_review' || ch.accessStatus === 'unavailable'));
-      const queryOk =
-        !q ||
-        ch.title.toLowerCase().includes(q) ||
-        ch.category.toLowerCase().includes(q) ||
-        ch.country.toLowerCase().includes(q) ||
-        ch.region.toLowerCase().includes(q) ||
-        (ch.network ?? '').toLowerCase().includes(q);
-      return catOk && countryOk && langOk && accessOk && queryOk;
+      if (!accessOk) return [];
+      const text = [...names, metadata].join(' ');
+      if (!terms.every((term) => text.includes(term))) return [];
+      const score = !query ? 0 : names[0] === query ? 5 : names.includes(query) ? 4 :
+        names.some((name) => name.startsWith(query)) ? 3 :
+        names.some((name) => terms.every((term) => name.includes(term))) ? 2 : 1;
+      return [{ ch, score }];
     });
-  }, [
-    sourceChannels,
-    selectedCategory,
-    selectedCountry,
-    selectedLanguage,
-    workspaceTab,
-    accessFilter,
-    searchQuery,
-  ]);
+    return matches.sort((a, b) => b.score - a.score).map(({ ch }) => ch);
+  }, [searchIndex, selectedCategory, selectedCountry, selectedLanguage, workspaceTab, accessFilter, searchQuery]);
 
   useEffect(() => { setRenderLimit(80); }, [workspaceTab, selectedCategory, selectedCountry, selectedLanguage, accessFilter, searchQuery, selectedPlaylistId]);
   const displayedChannels = filteredChannels.slice(0, renderLimit);

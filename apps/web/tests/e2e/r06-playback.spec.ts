@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const fixtureDir = path.resolve('tests/fixtures/hls');
 const fixtureHost = 'https://vito-fixture.com';
-const r06Artifacts = path.resolve('../../artifacts/r06-final');
+const r06Artifacts = path.resolve('../../artifacts/r07');
 
 async function saveMeasurements(name: string, measurements: unknown): Promise<void> {
   await fs.mkdir(r06Artifacts, { recursive: true });
