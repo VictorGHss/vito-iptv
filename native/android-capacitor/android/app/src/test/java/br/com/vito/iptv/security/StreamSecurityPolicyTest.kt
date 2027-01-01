@@ -106,4 +106,28 @@ class StreamSecurityPolicyTest {
         assertEquals("https://cdn.oficial.gov.br/live/stream.m3u8", sanitized)
         assertFalse(sanitized.contains("segredo123"))
     }
+
+    @Test
+    fun aceitaPlaylistParticularHttpsPublicaEBloqueiaRedePrivada() {
+        val ok = prodPolicy.validateInitialUrl(
+            "pl-user-1",
+            "https://cdn.operadora-autorizada.example/live/index.m3u8",
+            "user_playlist",
+        )
+        assertTrue(ok is UrlValidationResult.Allowed)
+
+        val ssrf = prodPolicy.validateInitialUrl(
+            "pl-user-2",
+            "https://192.168.0.15/live/index.m3u8",
+            "user_playlist",
+        )
+        assertEquals(SecurityErrorCode.PRIVATE_NETWORK_BLOCKED, (ssrf as UrlValidationResult.Rejected).code)
+
+        val httpUser = prodPolicy.validateInitialUrl(
+            "pl-user-3",
+            "http://cdn.operadora-autorizada.example/live/index.m3u8",
+            "user_playlist",
+        )
+        assertEquals(SecurityErrorCode.CLEARTEXT_BLOCKED, (httpUser as UrlValidationResult.Rejected).code)
+    }
 }

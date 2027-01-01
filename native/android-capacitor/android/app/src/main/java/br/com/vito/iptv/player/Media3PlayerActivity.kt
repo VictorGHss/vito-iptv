@@ -24,6 +24,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DataSpec
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.datasource.HttpDataSource
 import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -37,8 +38,8 @@ import br.com.vito.iptv.security.UrlValidationResult
 import java.io.IOException
 
 /**
- * Activity dedicada de reprodução fullscreen com AndroidX Media3 (ExoPlayer + SurfaceView).
- * Isolada da WebView para reduzir consumo de RAM e garantir liberação determinística do MediaCodec.
+ * Activity dedicada de reprodução fullscreen com AndroidX Media3 (ExoPlayer + SurfaceView) — R04.
+ * Taxonomia de erros unificada com o player web HLS.js (rede, codecs, autenticação, DRM e indisponibilidade).
  */
 @UnstableApi
 class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
@@ -50,6 +51,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         private const val EXTRA_STREAM_URL = "extra_stream_url"
         private const val EXTRA_IS_LIVE = "extra_is_live"
         private const val EXTRA_LOW_MEMORY = "extra_low_memory"
+        private const val EXTRA_SOURCE_TYPE = "extra_source_type"
 
         fun createIntent(
             context: Context,
@@ -58,6 +60,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             streamUrl: String,
             isLive: Boolean,
             lowMemoryProfile: Boolean,
+            sourceType: String = "builtin_catalog",
         ): Intent {
             return Intent(context, Media3PlayerActivity::class.java).apply {
                 putExtra(EXTRA_CHANNEL_ID, channelId)
@@ -65,6 +68,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 putExtra(EXTRA_STREAM_URL, streamUrl)
                 putExtra(EXTRA_IS_LIVE, isLive)
                 putExtra(EXTRA_LOW_MEMORY, lowMemoryProfile)
+                putExtra(EXTRA_SOURCE_TYPE, sourceType)
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
         }
@@ -87,6 +91,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     private var streamUrl: String = ""
     private var isLive: Boolean = true
     private var forceLowMemory: Boolean = false
+    private var sourceType: String = "builtin_catalog"
     private var closeReasonEmitted: Boolean = false
     private var pendingCloseReason: String = "user-back"
 
@@ -107,6 +112,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         streamUrl = intent.getStringExtra(EXTRA_STREAM_URL).orEmpty()
         isLive = intent.getBooleanExtra(EXTRA_IS_LIVE, true)
         forceLowMemory = intent.getBooleanExtra(EXTRA_LOW_MEMORY, false)
+        sourceType = intent.getStringExtra(EXTRA_SOURCE_TYPE)?.takeIf { it.isNotBlank() } ?: "builtin_catalog"
 
         titleText.text = title.ifBlank { channelId }
 
@@ -122,7 +128,6 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             applyMute(nextMuted)
         }
 
-        // Predictive Back (API 36) + comportamento D-pad: 1º Back oculta controles, 2º Back encerra
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 if (playerView.isControllerFullyVisible) {
@@ -187,8 +192,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     private fun initializePlayer() {
         if (exoPlayer != null) return
 
-        // Valida novamente na entrada da Activity (defesa em profundidade)
-        val initialValidation = PlayerSessionBus.securityPolicy.validateInitialUrl(channelId, streamUrl)
+        val initialValidation = PlayerSessionBus.securityPolicy.validateInitialUrl(channelId, streamUrl, sourceType)
         if (initialValidation is UrlValidationResult.Rejected) {
             handleFatalError(initialValidation.code.name, initialValidation.reason)
             return
@@ -203,27 +207,24 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             val builder = buildUponParameters()
                 .setPreferredAudioLanguage("pt")
             if (bufferConfig.isLowRam) {
-                // Evita sobrecarga de resolução acima de 1080p em TV Boxes de 1-2 GB RAM
                 builder.setMaxVideoSize(1920, 1080)
             }
             setParameters(builder)
         }
         trackSelector = selector
 
-        // HTTP DataSource sem cookies/cabeçalhos arbitrários e sem downgrade HTTPS -> HTTP
         val baseHttpFactory = DefaultHttpDataSource.Factory()
-            .setUserAgent("VitoIPTV-Android/0.1")
+            .setUserAgent("VitoIPTV-Android/0.4")
             .setConnectTimeoutMs(10_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(false)
 
-        // Intercepta TODA requisição de manifesto subordinado, segmento HLS ou redirecionamento
         val secureDataSourceFactory = ResolvingDataSource.Factory(
             baseHttpFactory,
             object : ResolvingDataSource.Resolver {
                 override fun resolveDataSpec(dataSpec: DataSpec): DataSpec {
                     val target = dataSpec.uri.toString()
-                    when (val res = PlayerSessionBus.securityPolicy.validateRedirectOrSubordinateUrl(channelId, target)) {
+                    when (val res = PlayerSessionBus.securityPolicy.validateRedirectOrSubordinateUrl(channelId, target, sourceType)) {
                         is UrlValidationResult.Allowed -> return dataSpec
                         is UrlValidationResult.Rejected -> {
                             Log.w(TAG, "URL bloqueada [${res.code}]: ${StreamSecurityPolicy.sanitizeForLog(target)}")
@@ -271,7 +272,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         player.setMediaItem(mediaItem)
         player.prepare()
         player.playWhenReady = true
-        Log.i(TAG, "Iniciando reprodução autorizada: channel=$channelId url=${StreamSecurityPolicy.sanitizeForLog(streamUrl)} lowRam=${bufferConfig.isLowRam}")
+        Log.i(TAG, "Iniciando reprodução: channel=$channelId source=$sourceType url=${StreamSecurityPolicy.sanitizeForLog(streamUrl)} lowRam=${bufferConfig.isLowRam}")
     }
 
     private val playerListener = object : Player.Listener {
@@ -315,14 +316,42 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 return
             }
 
-            val isNetworkError = error.errorCode in listOf(
+            // Classificação específica para HTTP 401/403 (autenticação) vs 404/410/5xx (indisponibilidade)
+            val httpCause = error.cause as? HttpDataSource.InvalidResponseCodeException
+            if (httpCause != null) {
+                val status = httpCause.responseCode
+                if (status == 401 || status == 403) {
+                    handleFatalError(
+                        "AUTH_REQUIRED",
+                        "Acesso negado pelo servidor (HTTP $status). Autenticação ou assinatura necessária.",
+                    )
+                    return
+                }
+                if (status == 404 || status == 410 || status >= 500) {
+                    handleFatalError(
+                        "SOURCE_UNAVAILABLE",
+                        "Transmissão indisponível no servidor de origem (HTTP $status).",
+                    )
+                    return
+                }
+            }
+
+            // Classificação específica para DRM (Media3 6000..6999)
+            if (error.errorCode in 6000..6999) {
+                handleFatalError(
+                    "DRM_PROTECTED",
+                    "Transmissão protegida por DRM. O Vito IPTV não contorna mecanismos de proteção.",
+                )
+                return
+            }
+
+            val isTransientNetwork = error.errorCode in listOf(
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT,
-                PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
                 PlaybackException.ERROR_CODE_IO_UNSPECIFIED,
             )
 
-            if (isNetworkError) {
+            if (isTransientNetwork) {
                 val delayMs = PlayerSessionBus.stateMachine.nextReconnectDelayMs()
                 if (delayMs != null) {
                     statusBanner.text = "Reconectando transmissão..."
@@ -346,15 +375,22 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 }
             }
 
-            val code = when (error.errorCode) {
+            val (code, message) = when (error.errorCode) {
                 PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
-                PlaybackException.ERROR_CODE_DECODING_FAILED -> "DECODER_INIT_FAILED"
-                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> "NETWORK_TIMEOUT"
+                PlaybackException.ERROR_CODE_DECODING_FAILED,
+                PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ->
+                    "CODEC_UNSUPPORTED" to "Codec de áudio ou vídeo incompatível com este aparelho."
+                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT ->
+                    "NETWORK_TIMEOUT" to "Tempo limite esgotado ao conectar à transmissão."
+                PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED ->
+                    "NETWORK_ERROR" to "Falha de conexão de rede ao carregar a transmissão."
                 PlaybackException.ERROR_CODE_IO_BAD_HTTP_STATUS,
-                PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND -> "SOURCE_UNAVAILABLE"
-                else -> "UNKNOWN"
+                PlaybackException.ERROR_CODE_IO_FILE_NOT_FOUND ->
+                    "SOURCE_UNAVAILABLE" to "Transmissão indisponível no servidor de origem."
+                else ->
+                    "UNKNOWN" to "Falha na reprodução (${error.errorCodeName})."
             }
-            handleFatalError(code, "Falha na reprodução (${error.errorCodeName}).")
+            handleFatalError(code, message)
         }
     }
 

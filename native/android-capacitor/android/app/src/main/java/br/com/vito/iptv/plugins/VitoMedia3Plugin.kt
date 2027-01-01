@@ -17,8 +17,8 @@ import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
 
 /**
- * Ponte nativa Capacitor 8 <-> AndroidX Media3 (`VitoMedia3`).
- * Implementa integralmente o contrato definido em packages/platform-ports/src/vito-media3.bridge.ts.
+ * Ponte nativa Capacitor 8 <-> AndroidX Media3 (`VitoMedia3`) — R04.
+ * Suporta catálogo integrado autorizado e playlists particulares HTTPS locais do usuário.
  */
 @CapacitorPlugin(name = "VitoMedia3")
 class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
@@ -100,15 +100,15 @@ class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
         val streamUrl = call.getString("streamUrl").orEmpty().trim()
         val isLive = call.getBoolean("isLive") ?: true
         val lowMemoryProfile = call.getBoolean("lowMemoryProfile") ?: false
+        val sourceType = call.getString("sourceType")?.trim().takeUnless { it.isNullOrEmpty() } ?: "builtin_catalog"
 
-        when (val check = PlayerSessionBus.securityPolicy.validateInitialUrl(channelId, streamUrl)) {
+        when (val check = PlayerSessionBus.securityPolicy.validateInitialUrl(channelId, streamUrl, sourceType)) {
             is UrlValidationResult.Rejected -> {
                 onError(check.code.name, check.reason, false, channelId.ifBlank { null })
                 call.reject(check.reason, check.code.name)
                 return
             }
             is UrlValidationResult.Allowed -> {
-                // Encerra instância anterior caso exista (regra de instância única)
                 PlayerSessionBus.controller()?.stopPlayback("replaced")
 
                 val intent = Media3PlayerActivity.createIntent(
@@ -118,6 +118,7 @@ class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
                     streamUrl = check.normalizedUrl,
                     isLive = isLive,
                     lowMemoryProfile = lowMemoryProfile,
+                    sourceType = sourceType,
                 )
                 activity.runOnUiThread {
                     activity.startActivity(intent)

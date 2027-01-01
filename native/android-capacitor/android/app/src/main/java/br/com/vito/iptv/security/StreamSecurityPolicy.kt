@@ -13,11 +13,12 @@ data class ApprovedOriginRule(
 )
 
 /**
- * Códigos de erro alinhados ao contrato PlayerErrorCode de packages/platform-ports.
+ * Códigos de erro alinhados ao contrato PlayerErrorCode de packages/platform-ports (R04).
  */
 enum class SecurityErrorCode {
     INVALID_URL,
     CLEARTEXT_BLOCKED,
+    PRIVATE_NETWORK_BLOCKED,
     UNAUTHORIZED_ORIGIN,
     REDIRECT_BLOCKED,
 }
@@ -29,7 +30,7 @@ sealed class UrlValidationResult {
 
 /**
  * Política de segurança nativa para validação de URLs de mídia, origens aprovadas,
- * redirecionamentos, URLs subordinadas de manifesto HLS e sanitização de logs.
+ * playlists particulares HTTPS do usuário (anti-SSRF), redirecionamentos e sanitização de logs.
  */
 class StreamSecurityPolicy(
     private val allowDebugLoopback: Boolean = false,
@@ -59,19 +60,28 @@ class StreamSecurityPolicy(
     fun hasChannel(channelId: String): Boolean = approvedByChannel.containsKey(channelId.trim())
 
     @Synchronized
-    fun validateInitialUrl(channelId: String, rawUrl: String): UrlValidationResult {
-        return validateInternal(channelId, rawUrl, isSubordinateOrRedirect = false)
+    fun validateInitialUrl(
+        channelId: String,
+        rawUrl: String,
+        sourceType: String = "builtin_catalog",
+    ): UrlValidationResult {
+        return validateInternal(channelId, rawUrl, isSubordinateOrRedirect = false, sourceType = sourceType)
     }
 
     @Synchronized
-    fun validateRedirectOrSubordinateUrl(channelId: String, rawUrl: String): UrlValidationResult {
-        return validateInternal(channelId, rawUrl, isSubordinateOrRedirect = true)
+    fun validateRedirectOrSubordinateUrl(
+        channelId: String,
+        rawUrl: String,
+        sourceType: String = "builtin_catalog",
+    ): UrlValidationResult {
+        return validateInternal(channelId, rawUrl, isSubordinateOrRedirect = true, sourceType = sourceType)
     }
 
     private fun validateInternal(
         channelId: String,
         rawUrl: String,
         isSubordinateOrRedirect: Boolean,
+        sourceType: String,
     ): UrlValidationResult {
         val trimmedId = channelId.trim()
         val trimmedUrl = rawUrl.trim()
@@ -117,13 +127,24 @@ class StreamSecurityPolicy(
             }
         }
 
+        val origin = buildOrigin(scheme, host, uri.port)
+
+        if (sourceType == "user_playlist") {
+            if (isPrivateOrLoopbackHost(host) && !allowDebugLoopback) {
+                return UrlValidationResult.Rejected(
+                    SecurityErrorCode.PRIVATE_NETWORK_BLOCKED,
+                    "Endereço de rede privada ou loopback ($host) bloqueado por segurança.",
+                )
+            }
+            return UrlValidationResult.Allowed(trimmedUrl, origin)
+        }
+
         val rule = approvedByChannel[trimmedId]
             ?: return UrlValidationResult.Rejected(
                 SecurityErrorCode.UNAUTHORIZED_ORIGIN,
                 "Canal '$trimmedId' não consta na allowlist de origens aprovadas.",
             )
 
-        val origin = buildOrigin(scheme, host, uri.port)
         if (!rule.allowedOrigins.contains(origin)) {
             val errorCode = if (isSubordinateOrRedirect) {
                 SecurityErrorCode.REDIRECT_BLOCKED
@@ -156,6 +177,35 @@ class StreamSecurityPolicy(
     }
 
     companion object {
+        private val IPV4_REGEX = Regex("^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$")
+
+        fun isPrivateOrLoopbackHost(hostname: String): Boolean {
+            val host = hostname.lowercase(Locale.US).removePrefix("[").removeSuffix("]")
+            if (host.isBlank()) return true
+            if (
+                host == "localhost" ||
+                host == "0.0.0.0" ||
+                host == "::1" ||
+                host.endsWith(".local") ||
+                host.endsWith(".internal")
+            ) {
+                return true
+            }
+            val match = IPV4_REGEX.matchEntire(host)
+            if (match != null) {
+                val a = match.groupValues[1].toIntOrNull() ?: return true
+                val b = match.groupValues[2].toIntOrNull() ?: return true
+                if (a == 10 || a == 127 || a == 0) return true
+                if (a == 169 && b == 254) return true
+                if (a == 192 && b == 168) return true
+                if (a == 172 && b in 16..31) return true
+            }
+            if (host.startsWith("fe80:") || host.startsWith("fc") || host.startsWith("fd")) {
+                return true
+            }
+            return false
+        }
+
         fun normalizeOrigin(rawOrigin: String): String? {
             return try {
                 val uri = URI(rawOrigin.trim())
