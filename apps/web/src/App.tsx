@@ -9,10 +9,18 @@ import {
   buildApprovedOrigins,
   composeCatalog,
   extractCategories,
+  extractCountries,
+  extractLanguages,
+  isPlayableInApp,
+  loadFavorites,
+  loadPrivatePlaylists,
+  saveFavorites,
+  savePrivatePlaylists,
   type CatalogChannel,
   type EpgDocument,
   type MetadataDocument,
   type PlaybackApprovedDocument,
+  type PrivatePlaylistRecord,
   type RestrictedDocument,
 } from '../../../packages/core/src/index.js';
 import type {
@@ -22,14 +30,17 @@ import type {
   PlayerStateSnapshot,
 } from '../../../packages/platform-ports/src/index.js';
 import { SecurityLabPanel } from '../../lab/src/SecurityLabPanel.js';
-import { createDeviceAdapter } from './adapters/deviceAdapter.js';
+import { createDeviceAdapter, VitoMedia3 } from './adapters/deviceAdapter.js';
 import { createUnifiedPlayerAdapter } from './adapters/playerAdapter.js';
 import { PersonaBackdrop } from './components/PersonaBackdrop.js';
+import { PlaylistManagerPanel } from './components/PlaylistManagerPanel.js';
 import { WaveTransitionOverlay } from './components/WaveTransitionOverlay.js';
 import { WebVideoStage } from './components/WebVideoStage.js';
 import { DesktopShell } from './shells/DesktopShell.js';
 import { MobileShell } from './shells/MobileShell.js';
 import { Tv10FootShell } from './shells/Tv10FootShell.js';
+
+export type WorkspaceTab = 'catalog' | 'playlists' | 'favorites';
 
 export type AccessFilter =
   | 'all'
@@ -45,20 +56,33 @@ const composedCatalog: readonly CatalogChannel[] = composeCatalog(
   epgRaw as EpgDocument,
 );
 
+function isStandaloneLabRequested(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).get('lab') === '1';
+}
+
 export const App: React.FC = () => {
   const devicePort = useMemo(() => createDeviceAdapter(), []);
   const playerPort = useMemo(() => createUnifiedPlayerAdapter(), []);
 
-  const channels = composedCatalog;
+  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('catalog');
+  const [privatePlaylists, setPrivatePlaylists] = useState<PrivatePlaylistRecord[]>(() =>
+    loadPrivatePlaylists(),
+  );
+  const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | 'all'>('all');
+
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
+  const [selectedCountry, setSelectedCountry] = useState<string>('Todos');
+  const [selectedLanguage, setSelectedLanguage] = useState<string>('Todos');
   const [accessFilter, setAccessFilter] = useState<AccessFilter>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [favorites, setFavorites] = useState<Set<string>>(
-    () => new Set(['tv-camara', 'mux-qa-reference', 'rpc-tv-curitiba', 'sportv']),
+  const [favorites, setFavorites] = useState<Set<string>>(() =>
+    loadFavorites(['tv-camara', 'mux-qa-reference', 'rpc-tv-curitiba', 'sportv']),
   );
+
   const [capabilities, setCapabilities] = useState<DeviceCapabilities | null>(null);
   const [inputMode, setInputMode] = useState<InputMode>('pointer');
-  const [showLab, setShowLab] = useState<boolean>(false);
+  const [showLab, setShowLab] = useState<boolean>(() => isStandaloneLabRequested());
 
   const [waveVisible, setWaveVisible] = useState<boolean>(false);
   const [waveKey, setWaveKey] = useState<number>(0);
@@ -74,10 +98,12 @@ export const App: React.FC = () => {
     volume: 1,
   });
   const [lastError, setLastError] = useState<PlayerError | null>(null);
-  const showLabRef = useRef(showLab);
-  showLabRef.current = showLab;
 
   const isLowRam = capabilities?.isLowRamDevice ?? false;
+
+  useEffect(() => {
+    playerPort.setLowMemoryProfile(isLowRam);
+  }, [playerPort, isLowRam]);
 
   const runWithWaveTransition = useCallback(
     (action: () => void) => {
@@ -100,17 +126,42 @@ export const App: React.FC = () => {
     };
   }, []);
 
-  const allowlist = useMemo(() => buildApprovedOrigins(channels), [channels]);
-  const categories = useMemo(() => extractCategories(channels), [channels]);
+  const allowlist = useMemo(() => buildApprovedOrigins(composedCatalog), []);
+
+  const allPrivateChannels = useMemo(
+    () => privatePlaylists.flatMap((p) => p.channels),
+    [privatePlaylists],
+  );
+
+  const sourceChannels = useMemo<readonly CatalogChannel[]>(() => {
+    if (workspaceTab === 'playlists') {
+      if (selectedPlaylistId === 'all') return allPrivateChannels;
+      return privatePlaylists.find((p) => p.id === selectedPlaylistId)?.channels ?? [];
+    }
+    if (workspaceTab === 'favorites') {
+      return [...composedCatalog, ...allPrivateChannels].filter((ch) =>
+        favorites.has(ch.channelId),
+      );
+    }
+    return composedCatalog;
+  }, [workspaceTab, selectedPlaylistId, allPrivateChannels, privatePlaylists, favorites]);
+
+  const categories = useMemo(() => extractCategories(sourceChannels), [sourceChannels]);
+  const countries = useMemo(() => extractCountries(sourceChannels), [sourceChannels]);
+  const languages = useMemo(() => extractLanguages(sourceChannels), [sourceChannels]);
 
   const filteredChannels = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return channels.filter((ch) => {
+    return sourceChannels.filter((ch) => {
       const catOk = selectedCategory === 'Todos' || ch.category === selectedCategory;
+      const countryOk = selectedCountry === 'Todos' || ch.country.toUpperCase() === selectedCountry;
+      const langOk =
+        selectedLanguage === 'Todos' ||
+        ch.languages.some((l) => l.toLowerCase() === selectedLanguage.toLowerCase());
       const accessOk =
+        workspaceTab !== 'catalog' ||
         accessFilter === 'all' ||
-        (accessFilter === 'playable' &&
-          (ch.accessStatus === 'approved_direct' || ch.accessStatus === 'approved_embed')) ||
+        (accessFilter === 'playable' && isPlayableInApp(ch)) ||
         (accessFilter === 'official_link' && ch.accessStatus === 'official_link') ||
         (accessFilter === 'subscription_required' && ch.accessStatus === 'subscription_required') ||
         (accessFilter === 'pending_or_unavailable' &&
@@ -122,9 +173,22 @@ export const App: React.FC = () => {
         ch.country.toLowerCase().includes(q) ||
         ch.region.toLowerCase().includes(q) ||
         (ch.network ?? '').toLowerCase().includes(q);
-      return catOk && accessOk && queryOk;
+      return catOk && countryOk && langOk && accessOk && queryOk;
     });
-  }, [channels, selectedCategory, accessFilter, searchQuery]);
+  }, [
+    sourceChannels,
+    selectedCategory,
+    selectedCountry,
+    selectedLanguage,
+    workspaceTab,
+    accessFilter,
+    searchQuery,
+  ]);
+
+  const playableChannels = useMemo(
+    () => filteredChannels.filter((ch) => isPlayableInApp(ch) && Boolean(ch.streamUrl)),
+    [filteredChannels],
+  );
 
   useEffect(() => {
     let active = true;
@@ -157,36 +221,27 @@ export const App: React.FC = () => {
     };
   }, [playerPort]);
 
-  useEffect(() => {
-    if (!Capacitor.isNativePlatform()) return;
-    const handlePromise = CapApp.addListener('backButton', () => {
-      if (showLabRef.current) {
-        setShowLab(false);
-        return;
-      }
-      CapApp.exitApp();
-    });
-    return () => {
-      handlePromise.then((h) => h.remove()).catch(() => {});
-    };
-  }, []);
-
   const handleSelectChannel = useCallback(
     (ch: CatalogChannel) => {
       setLastError(null);
       setActiveChannel(ch);
 
-      if (ch.accessStatus === 'approved_direct' && ch.streamUrl) {
+      const canPlayDirect =
+        (ch.accessStatus === 'approved_direct' || ch.accessStatus === 'user_playlist') &&
+        Boolean(ch.streamUrl);
+
+      if (canPlayDirect && ch.streamUrl) {
         playerPort
           .play({
             channelId: ch.channelId,
             title: ch.title,
             streamUrl: ch.streamUrl,
             isLive: ch.isLive,
+            sourceType: ch.sourceType,
           })
           .catch((err: unknown) => {
             const message = err instanceof Error ? err.message : 'Falha ao iniciar canal.';
-            setLastError({ code: 'UNKNOWN', message, recoverable: false, channelId: ch.channelId });
+            setLastError({ code: 'UNKNOWN', message, recoverable: true, channelId: ch.channelId });
           });
       } else {
         playerPort.stop().catch(() => {});
@@ -196,13 +251,105 @@ export const App: React.FC = () => {
     [playerPort],
   );
 
+  const handleZapChannel = useCallback(
+    (delta: -1 | 1) => {
+      if (playableChannels.length === 0) return;
+      const currentIdx = activeChannel
+        ? playableChannels.findIndex((c) => c.channelId === activeChannel.channelId)
+        : -1;
+      const nextIdx =
+        currentIdx < 0
+          ? 0
+          : (currentIdx + delta + playableChannels.length) % playableChannels.length;
+      const next = playableChannels[nextIdx];
+      if (next) handleSelectChannel(next);
+    },
+    [playableChannels, activeChannel, handleSelectChannel],
+  );
+
+  // Atalhos de troca rápida de canal (teclado + controle remoto TV)
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement
+      ) {
+        return;
+      }
+      if (e.key === 'PageDown' || e.key === 'ChannelUp') {
+        e.preventDefault();
+        handleZapChannel(1);
+      } else if (e.key === 'PageUp' || e.key === 'ChannelDown') {
+        e.preventDefault();
+        handleZapChannel(-1);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [handleZapChannel]);
+
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const remotePromise = VitoMedia3.addListener('remoteAction', (evt) => {
+      if (evt.action === 'channelUp') handleZapChannel(1);
+      else if (evt.action === 'channelDown') handleZapChannel(-1);
+    });
+    const backPromise = CapApp.addListener('backButton', () => {
+      if (showLab) {
+        setShowLab(false);
+        return;
+      }
+      if (activeChannel) {
+        playerPort.stop().catch(() => {});
+        setActiveChannel(null);
+        return;
+      }
+      CapApp.exitApp();
+    });
+    return () => {
+      remotePromise.then((h) => h.remove()).catch(() => {});
+      backPromise.then((h) => h.remove()).catch(() => {});
+    };
+  }, [handleZapChannel, showLab, activeChannel, playerPort]);
+
   const handleToggleFavorite = useCallback((channelId: string) => {
     setFavorites((prev) => {
       const next = new Set(prev);
       if (next.has(channelId)) next.delete(channelId);
       else next.add(channelId);
+      saveFavorites(next);
       return next;
     });
+  }, []);
+
+  const handleImportPlaylist = useCallback((record: PrivatePlaylistRecord) => {
+    setPrivatePlaylists((prev) => {
+      const next = [record, ...prev];
+      savePrivatePlaylists(next);
+      return next;
+    });
+  }, []);
+
+  const handleDeletePlaylist = useCallback(
+    (playlistId: string) => {
+      setPrivatePlaylists((prev) => {
+        const next = prev.filter((p) => p.id !== playlistId);
+        savePrivatePlaylists(next);
+        return next;
+      });
+      if (selectedPlaylistId === playlistId) {
+        setSelectedPlaylistId('all');
+      }
+    },
+    [selectedPlaylistId],
+  );
+
+  const handleSelectWorkspaceTab = useCallback((tab: WorkspaceTab) => {
+    setWorkspaceTab(tab);
+    setSelectedCategory('Todos');
+    setSelectedCountry('Todos');
+    setSelectedLanguage('Todos');
   }, []);
 
   const handleToggleManualTv = useCallback(() => {
@@ -212,15 +359,17 @@ export const App: React.FC = () => {
     });
   }, [capabilities, devicePort, runWithWaveTransition]);
 
-  const handleOpenLab = useCallback(() => {
-    runWithWaveTransition(() => setShowLab(true));
-  }, [runWithWaveTransition]);
-
-  const handleCloseLab = useCallback(() => {
-    runWithWaveTransition(() => setShowLab(false));
-  }, [runWithWaveTransition]);
-
   const formFactor = capabilities?.formFactor ?? 'desktop';
+
+  const playlistPanel = (
+    <PlaylistManagerPanel
+      playlists={privatePlaylists}
+      selectedPlaylistId={selectedPlaylistId}
+      onSelectPlaylist={setSelectedPlaylistId}
+      onImportPlaylist={handleImportPlaylist}
+      onDeletePlaylist={handleDeletePlaylist}
+    />
+  );
 
   const videoStage = (
     <WebVideoStage
@@ -228,8 +377,14 @@ export const App: React.FC = () => {
       playerState={playerState}
       lastError={lastError}
       isNativeMedia3={playerPort.isNativeMedia3}
+      canZap={playableChannels.length > 1}
       onAttachVideo={(el) => playerPort.attachVideoElement(el)}
       onToggleMute={() => playerPort.setMuted(!playerState.isMuted)}
+      onRetry={() => {
+        if (activeChannel) handleSelectChannel(activeChannel);
+      }}
+      onPrevChannel={() => handleZapChannel(-1)}
+      onNextChannel={() => handleZapChannel(1)}
       onStop={() => {
         playerPort.stop().catch(() => {});
         setActiveChannel(null);
@@ -249,56 +404,80 @@ export const App: React.FC = () => {
             inputMode={inputMode}
             allowlist={allowlist}
             onToggleManualTv={handleToggleManualTv}
-            onClose={handleCloseLab}
+            onClose={() => setShowLab(false)}
           />
         </div>
       ) : formFactor === 'tv' ? (
         <Tv10FootShell
+          workspaceTab={workspaceTab}
+          privatePlaylistsCount={privatePlaylists.length}
+          favoritesCount={favorites.size}
           channels={filteredChannels}
           categories={categories}
           selectedCategory={selectedCategory}
           accessFilter={accessFilter}
           activeChannelId={activeChannel?.channelId ?? null}
+          playlistPanel={playlistPanel}
           videoStage={videoStage}
+          onSelectWorkspaceTab={handleSelectWorkspaceTab}
           onSelectCategory={setSelectedCategory}
           onSelectAccessFilter={setAccessFilter}
           onPlayChannel={handleSelectChannel}
-          onOpenLab={handleOpenLab}
+          onExitTvMode={handleToggleManualTv}
         />
       ) : formFactor === 'mobile' ? (
         <MobileShell
+          workspaceTab={workspaceTab}
+          privatePlaylistsCount={privatePlaylists.length}
           channels={filteredChannels}
           categories={categories}
+          countries={countries}
+          languages={languages}
           selectedCategory={selectedCategory}
+          selectedCountry={selectedCountry}
+          selectedLanguage={selectedLanguage}
           accessFilter={accessFilter}
           searchQuery={searchQuery}
           activeChannelId={activeChannel?.channelId ?? null}
           favorites={favorites}
+          playlistPanel={playlistPanel}
           videoStage={videoStage}
+          onSelectWorkspaceTab={handleSelectWorkspaceTab}
           onSelectCategory={setSelectedCategory}
+          onSelectCountry={setSelectedCountry}
+          onSelectLanguage={setSelectedLanguage}
           onSelectAccessFilter={setAccessFilter}
           onSearchChange={setSearchQuery}
           onPlayChannel={handleSelectChannel}
           onToggleFavorite={handleToggleFavorite}
-          onOpenLab={handleOpenLab}
           onSwitchToTv={handleToggleManualTv}
         />
       ) : (
         <DesktopShell
+          workspaceTab={workspaceTab}
+          privatePlaylistsCount={privatePlaylists.length}
+          favoritesCount={favorites.size}
           channels={filteredChannels}
           categories={categories}
+          countries={countries}
+          languages={languages}
           selectedCategory={selectedCategory}
+          selectedCountry={selectedCountry}
+          selectedLanguage={selectedLanguage}
           accessFilter={accessFilter}
           searchQuery={searchQuery}
           activeChannelId={activeChannel?.channelId ?? null}
           favorites={favorites}
+          playlistPanel={playlistPanel}
           videoStage={videoStage}
+          onSelectWorkspaceTab={handleSelectWorkspaceTab}
           onSelectCategory={setSelectedCategory}
+          onSelectCountry={setSelectedCountry}
+          onSelectLanguage={setSelectedLanguage}
           onSelectAccessFilter={setAccessFilter}
           onSearchChange={setSearchQuery}
           onPlayChannel={handleSelectChannel}
           onToggleFavorite={handleToggleFavorite}
-          onOpenLab={handleOpenLab}
           onSwitchToTv={handleToggleManualTv}
         />
       )}

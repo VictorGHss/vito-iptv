@@ -1,5 +1,6 @@
 /**
- * Contrato hexagonal de reprodução de mídia autorizada (R01.2 / R02).
+ * Contrato hexagonal de reprodução de mídia R04 (Web HLS.js <-> AndroidX Media3).
+ * Suporta catálogo integrado autorizado e playlists particulares M3U/M3U8 locais do usuário.
  * Não aceita cabeçalhos arbitrários, cookies injetados por JS ou bypass de DRM.
  */
 
@@ -14,15 +15,23 @@ export type PlaybackState =
 
 export type PlayerCloseReason = 'user-back' | 'ended' | 'error' | 'replaced' | 'stopped';
 
+export type StreamSourceType = 'builtin_catalog' | 'user_playlist';
+
 export type PlayerErrorCode =
   | 'INVALID_URL'
   | 'CLEARTEXT_BLOCKED'
+  | 'PRIVATE_NETWORK_BLOCKED'
   | 'UNAUTHORIZED_ORIGIN'
   | 'REDIRECT_BLOCKED'
+  | 'NETWORK_ERROR'
+  | 'NETWORK_TIMEOUT'
+  | 'CORS_BLOCKED'
+  | 'CODEC_UNSUPPORTED'
+  | 'AUTH_REQUIRED'
+  | 'DRM_PROTECTED'
   | 'SOURCE_UNAVAILABLE'
   | 'DECODER_INIT_FAILED'
   | 'AUDIO_FOCUS_DENIED'
-  | 'NETWORK_TIMEOUT'
   | 'UNKNOWN';
 
 export interface PlayerError {
@@ -30,26 +39,28 @@ export interface PlayerError {
   readonly message: string;
   readonly recoverable: boolean;
   readonly channelId?: string | null;
+  readonly httpStatus?: number | null;
+  readonly suggestion?: string | null;
 }
 
 /**
- * Política de origem aprovada associada a um channelId do catálogo oficial.
- * Aplicada no lado nativo para a URL inicial, redirecionamentos e URLs subordinadas do manifesto.
+ * Política de origem aprovada associada a um channelId do catálogo integrado.
  */
 export interface ApprovedChannelOrigin {
   readonly channelId: string;
-  /** Lista de origens HTTPS aprovadas (ex.: ["https://cdn.emissora.gov.br"]). */
+  /** Lista de origens HTTPS aprovadas (ex.: ["https://stream3.camara.gov.br"]). */
   readonly allowedOrigins: readonly string[];
   /** Prefixos de caminho opcionais permitidos na origem. */
   readonly allowedPathPrefixes?: readonly string[];
 }
 
-/** Referência enxuta ao stream autorizado vindo do contrato de catálogo do Codex. */
+/** Referência enxuta ao stream para reprodução unificada em Web (HLS.js) ou Android (Media3). */
 export interface MediaStreamRef {
   readonly channelId: string;
   readonly title: string;
   readonly streamUrl: string;
   readonly isLive: boolean;
+  readonly sourceType?: StreamSourceType;
   readonly mimeType?: 'application/x-mpegURL' | 'video/mp2t';
 }
 

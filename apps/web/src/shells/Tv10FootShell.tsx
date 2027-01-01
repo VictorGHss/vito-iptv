@@ -1,20 +1,25 @@
 import React, { useEffect } from 'react';
 import { init } from '@noriginmedia/norigin-spatial-navigation-core';
 import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
-import type { CatalogChannel } from '../../../../packages/core/src/index.js';
-import type { AccessFilter } from '../App.js';
+import { isPlayableInApp, type CatalogChannel } from '../../../../packages/core/src/index.js';
+import type { AccessFilter, WorkspaceTab } from '../App.js';
 
 interface Tv10FootShellProps {
+  readonly workspaceTab: WorkspaceTab;
+  readonly privatePlaylistsCount: number;
+  readonly favoritesCount: number;
   readonly channels: readonly CatalogChannel[];
   readonly categories: readonly string[];
   readonly selectedCategory: string;
   readonly accessFilter: AccessFilter;
   readonly activeChannelId: string | null;
+  readonly playlistPanel: React.ReactNode;
   readonly videoStage: React.ReactNode;
+  readonly onSelectWorkspaceTab: (tab: WorkspaceTab) => void;
   readonly onSelectCategory: (cat: string) => void;
   readonly onSelectAccessFilter: (filter: AccessFilter) => void;
   readonly onPlayChannel: (channel: CatalogChannel) => void;
-  readonly onOpenLab: () => void;
+  readonly onExitTvMode: () => void;
 }
 
 let noriginInitialized = false;
@@ -22,6 +27,7 @@ let noriginInitialized = false;
 const TV_STATUS_TAG: Record<CatalogChannel['accessStatus'], string> = {
   approved_direct: 'APROVADO • HLS',
   approved_embed: 'EMBED OFICIAL',
+  user_playlist: 'LISTA PARTICULAR',
   official_link: 'SITE OFICIAL',
   subscription_required: 'ASSINATURA',
   pending_review: 'EM REVISÃO',
@@ -40,8 +46,7 @@ const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) =
     onEnterPress: () => onSelect(channel),
   });
 
-  const playable =
-    channel.accessStatus === 'approved_direct' || channel.accessStatus === 'approved_embed';
+  const playable = isPlayableInApp(channel);
 
   return (
     <button
@@ -102,16 +107,21 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
 };
 
 export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
+  workspaceTab,
+  privatePlaylistsCount,
+  favoritesCount,
   channels,
   categories,
   selectedCategory,
   accessFilter,
   activeChannelId,
+  playlistPanel,
   videoStage,
+  onSelectWorkspaceTab,
   onSelectCategory,
   onSelectAccessFilter,
   onPlayChannel,
-  onOpenLab,
+  onExitTvMode,
 }) => {
   useEffect(() => {
     if (!noriginInitialized) {
@@ -143,6 +153,13 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
     focusSelf();
   }, [focusSelf]);
 
+  const headerTitle =
+    workspaceTab === 'playlists'
+      ? 'Minhas Listas'
+      : workspaceTab === 'favorites'
+        ? 'Favoritos'
+        : selectedCategory;
+
   return (
     <FocusContext.Provider value={rootFocusKey}>
       <div
@@ -156,19 +173,43 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
               <span className="vito-brand__suffix">IPTV</span>
             </div>
             <div className="mt-3">
-              <span className="vito-kicker vito-kicker--accent">10-FOOT • TV</span>
+              <span className="vito-kicker vito-kicker--accent">10-FOOT • TV BOX</span>
             </div>
           </div>
 
-          <nav aria-label="Filtros e Categorias TV">
+          <nav aria-label="Navegação TV">
             <TvNavButton
-              label={accessFilter === 'playable' ? 'Filtro: Só Aprovados' : 'Filtro: Todos'}
-              focusKey="tv-filter-toggle"
-              active={accessFilter === 'playable'}
-              onSelect={() =>
-                onSelectAccessFilter(accessFilter === 'playable' ? 'all' : 'playable')
-              }
+              label="Catálogo Integrado"
+              focusKey="tv-tab-catalog"
+              active={workspaceTab === 'catalog'}
+              onSelect={() => onSelectWorkspaceTab('catalog')}
             />
+            <TvNavButton
+              label={`Minhas Listas (${privatePlaylistsCount})`}
+              focusKey="tv-tab-playlists"
+              active={workspaceTab === 'playlists'}
+              onSelect={() => onSelectWorkspaceTab('playlists')}
+            />
+            <TvNavButton
+              label={`Favoritos (${favoritesCount})`}
+              focusKey="tv-tab-favorites"
+              active={workspaceTab === 'favorites'}
+              onSelect={() => onSelectWorkspaceTab('favorites')}
+            />
+
+            {workspaceTab === 'catalog' && (
+              <div className="my-3 border-t border-vito-cyan/20 pt-3">
+                <TvNavButton
+                  label={accessFilter === 'playable' ? 'Filtro: Só Reproduzíveis' : 'Filtro: Todos'}
+                  focusKey="tv-filter-toggle"
+                  active={accessFilter === 'playable'}
+                  onSelect={() =>
+                    onSelectAccessFilter(accessFilter === 'playable' ? 'all' : 'playable')
+                  }
+                />
+              </div>
+            )}
+
             <div className="my-3 border-t border-vito-cyan/20 pt-3">
               {categories.map((cat) => (
                 <TvNavButton
@@ -180,12 +221,13 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
                 />
               ))}
             </div>
+
             <div className="mt-4 border-t border-vito-cyan/20 pt-4">
               <TvNavButton
-                label="Laboratório Técnico"
-                focusKey="tv-open-lab"
+                label="Sair do Modo TV"
+                focusKey="tv-exit-mode"
                 active={false}
-                onSelect={onOpenLab}
+                onSelect={onExitTvMode}
               />
             </div>
           </nav>
@@ -193,19 +235,21 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
 
         <main className="relative flex-1 overflow-hidden">
           <div className="vito-watermark" aria-hidden="true">
-            {selectedCategory}
+            {headerTitle}
           </div>
 
           <header className="vito-section-header relative z-10 mb-6 flex items-end justify-between">
             <div>
-              <span className="vito-kicker mb-2">D-PAD • CONTROLE REMOTO</span>
-              <h1 className="vito-display-title text-4xl text-vito-ice">{selectedCategory}</h1>
+              <span className="vito-kicker mb-2">D-PAD • CH+ / CH- TROCA RÁPIDA</span>
+              <h1 className="vito-display-title text-4xl text-vito-ice">{headerTitle}</h1>
               <p className="mt-2 font-mono text-sm text-slate-300">
-                Use as setas e OK. Sinais aprovados reproduzem direto no palco TV ou Media3 nativo.
+                Use as setas e OK para escolher. PageUp/PageDown ou CH-/CH+ trocam o canal ativo.
               </p>
             </div>
             <span className="vito-kicker">{channels.length} CANAIS</span>
           </header>
+
+          {workspaceTab === 'playlists' && <div className="relative z-10">{playlistPanel}</div>}
 
           <div className="relative z-10">{videoStage}</div>
 
