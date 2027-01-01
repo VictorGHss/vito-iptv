@@ -72,3 +72,13 @@ O script `import-web-dist.sh` substitui o shell diagnóstico em `www-staging/` p
 - Removidas todas as referências institucionais/acadêmicas do `README.md`, do banner Android TV (`320×180`) e das splash screens (agora com identidade exclusiva **Vito IPTV**).
 - Mantidos intactos todos os contratos, controles de segurança, testes unitários (14/14 aprovados) e o histórico Git anterior (alterações aplicadas em novo commit na branch `agent/gemini/android-full-mvp`).
 - **SHA-256 atualizado do APK Debug (R02.1):** `bf092ce5e22590baae26c4ba9371811ec7cfc3158dad3bab616890f1eff39b66`
+
+## Integração Web/PWA + APK Unificado (Branch `agent/gemini/web-full-mvp`)
+
+- **Branch Web**: `agent/gemini/web-full-mvp` (SHA `69c503e57eb2a696af11c1cc0fb65b5a95705f0b`)
+- **Stack Web Empacotada**: React `18.3.1` + Vite `6.4.6` + `@vitejs/plugin-legacy@6.1.2` (`chrome61`) + Tailwind CSS `3.4.19` + HLS.js `1.7.5` + `@noriginmedia/norigin-spatial-navigation-react@3.3.0` + `@capacitor/core@8.7.2`
+- **Catálogo Público Curado**: 8 canais abertos brasileiros em HTTPS verificados com HTTP 200 (origem: `iptv-org/iptv`) + 1 stream público de referência Mux QA (`test-streams.mux.dev`), com importador M3U HTTPS-only e Laboratório Técnico de Segurança isolado (`apps/lab`).
+- **Testes Web**: Vitest `3/3` aprovados (`packages/core/test/core.test.ts`), `tsc --noEmit` com 0 erros.
+- **APK Unificado**: `app-debug.apk` (8.2 MB) compilado com o `dist/` real em `assets/public/` (chunks ESM modernos + SystemJS legacy) e testes unitários Kotlin `14/14` aprovados.
+- **SHA-256 do APK Unificado**: `9d00b93db95bcadf610d982110ead30f70108af9e792a2a949054c1b08dfdc9a`
+- **Matriz de Compatibilidade**: Documental, Compilado (Web + APK) e Testes Unitários (Vitest + JUnit) concluídos; validação em emulador Android TV / TV Box (GitHub Actions KVM manual) e hardware físico seguem pendentes por ausência de `/dev/kvm` neste sandbox.
