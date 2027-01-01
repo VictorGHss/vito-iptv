@@ -99,7 +99,10 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
       onAttachVideo(null);
     }
     return () => onAttachVideo(null);
-  }, [shouldMountVideo, activeChannel?.channelId, onAttachVideo]);
+  // Channel changes are handled by PlayerPort.play(). Detaching here on every
+  // channel switch races that call and destroys the newly started HLS session.
+  // This effect only follows the actual mount state of the <video> element.
+  }, [shouldMountVideo, onAttachVideo]);
 
   if (!activeChannel && !lastError) {
     return null;

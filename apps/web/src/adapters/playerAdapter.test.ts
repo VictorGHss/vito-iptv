@@ -42,6 +42,42 @@ describe('playerAdapter R04 — Player Unificado e Taxonomia de Erros', () => {
     expect(played).toBe(true);
   });
 
+  it('expõe rejeição de autoplay como estado pausado recuperável', async () => {
+    const adapter = createUnifiedPlayerAdapter();
+    await adapter.syncApprovedCatalog([
+      { channelId: 'tv-camara', allowedOrigins: ['https://stream3.camara.gov.br'] },
+    ]);
+    const errors: string[] = [];
+    const states: string[] = [];
+    adapter.onError((error) => errors.push(error.message));
+    adapter.onStateChange((state) => states.push(state.state));
+
+    const blockedVideo = {
+      muted: false,
+      volume: 1,
+      currentTime: 0,
+      src: '',
+      canPlayType: () => 'probably',
+      play: () => Promise.reject(new DOMException('gesture required', 'NotAllowedError')),
+      pause: () => {},
+      removeAttribute: () => {},
+      load: () => {},
+    } as unknown as HTMLVideoElement;
+    adapter.attachVideoElement(blockedVideo);
+    await adapter.play({
+      channelId: 'tv-camara',
+      title: 'TV Câmara',
+      streamUrl: 'https://stream3.camara.gov.br/tv1/manifest.m3u8',
+      isLive: true,
+      sourceType: 'builtin_catalog',
+    });
+    await Promise.resolve();
+
+    expect(states).toContain('paused');
+    expect(errors).toHaveLength(1);
+    expect(errors[0]).toContain('bloqueou');
+  });
+
   it('permite reprodução de playlist particular HTTPS pública sem exigir allowlist do catálogo integrado', async () => {
     const adapter = createUnifiedPlayerAdapter();
     adapter.setLowMemoryProfile(true);

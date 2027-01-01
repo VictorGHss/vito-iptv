@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import fs from 'node:fs';
 import path from 'node:path';
 
-const shots = path.resolve('../../artifacts/r05');
+const shots = path.resolve('../../artifacts/r06');
 
 test.beforeAll(() => fs.mkdirSync(shots, { recursive: true }));
 

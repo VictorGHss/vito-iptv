@@ -142,6 +142,8 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
   let videoEl: HTMLVideoElement | null = null;
   let hlsInstance: Hls | null = null;
   let pendingStream: MediaStreamRef | null = null;
+  let playbackGeneration = 0;
+  let playbackWatchdog: ReturnType<typeof setTimeout> | null = null;
 
   const stateListeners = new Set<(s: PlayerStateSnapshot) => void>();
   const errorListeners = new Set<(e: PlayerError) => void>();
@@ -165,10 +167,18 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     VitoMedia3.addListener('closed', (c) => emitClosed(c)).catch(() => {});
   }
 
+  const clearPlaybackWatchdog = () => {
+    if (playbackWatchdog) clearTimeout(playbackWatchdog);
+    playbackWatchdog = null;
+  };
+
   const destroyWebHls = () => {
-    if (hlsInstance) {
-      hlsInstance.destroy();
-      hlsInstance = null;
+    playbackGeneration += 1;
+    clearPlaybackWatchdog();
+    const previous = hlsInstance;
+    hlsInstance = null;
+    if (previous) {
+      previous.destroy();
     }
     if (videoEl) {
       videoEl.onplaying = null;
@@ -184,23 +194,64 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
   const startWebPlayback = (stream: MediaStreamRef, v: HTMLVideoElement) => {
     destroyWebHls();
+    const generation = playbackGeneration;
     v.muted = snapshot.isMuted;
     v.volume = snapshot.volume;
 
-    v.onplaying = () =>
+    const isCurrent = () => generation === playbackGeneration && videoEl === v;
+    const reportPlayFailure = (error: unknown) => {
+      if (!isCurrent()) return;
+      clearPlaybackWatchdog();
+      const blocked = error instanceof DOMException && error.name === 'NotAllowedError';
+      const message = blocked
+        ? 'O navegador bloqueou o início automático. Use Reproduzir no controle do vídeo para continuar.'
+        : `O navegador não conseguiu iniciar o vídeo${error instanceof Error ? ` (${error.message})` : ''}.`;
+      emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
+      emitError({
+        code: 'UNKNOWN',
+        message,
+        recoverable: true,
+        channelId: stream.channelId,
+        suggestion: 'A reprodução só começa após uma ação explícita quando o navegador exige interação.',
+      });
+    };
+    const requestPlayback = () => {
+      void v.play().catch(reportPlayFailure);
+    };
+
+    playbackWatchdog = setTimeout(() => {
+      if (!isCurrent() || snapshot.channelId !== stream.channelId || snapshot.state === 'playing') return;
+      emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+      emitError({
+        code: 'NETWORK_TIMEOUT',
+        message: 'A transmissão não começou dentro do tempo esperado.',
+        recoverable: true,
+        channelId: stream.channelId,
+        suggestion: 'Verifique a origem e tente novamente. O navegador pode bloquear CORS ou a origem pode estar indisponível.',
+      });
+    }, 20_000);
+
+    v.onplaying = () => {
+      if (!isCurrent()) return;
+      clearPlaybackWatchdog();
       emitState({
         ...snapshot,
         state: 'playing',
         channelId: stream.channelId,
         positionMs: Math.round((v.currentTime || 0) * 1000),
       });
-    v.onwaiting = () => emitState({ ...snapshot, state: 'buffering', channelId: stream.channelId });
+    };
+    v.onwaiting = () => {
+      if (isCurrent()) emitState({ ...snapshot, state: 'buffering', channelId: stream.channelId });
+    };
     v.onpause = () => {
-      if (snapshot.state === 'playing') {
+      if (isCurrent() && snapshot.state === 'playing') {
         emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
       }
     };
-    v.onended = () => emitState({ ...snapshot, state: 'ended', channelId: stream.channelId });
+    v.onended = () => {
+      if (isCurrent()) emitState({ ...snapshot, state: 'ended', channelId: stream.channelId });
+    };
 
     if (Hls.isSupported()) {
       const hls = new Hls({
@@ -215,18 +266,21 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       });
       hlsInstance = hls;
       hls.on(Hls.Events.ERROR, (_evt, data) => {
-        if (data.fatal) {
+        if (isCurrent() && hlsInstance === hls && data.fatal) {
+          clearPlaybackWatchdog();
           emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
           emitError(classifyHlsError(data, stream.channelId));
         }
       });
-      hls.loadSource(stream.streamUrl);
       hls.attachMedia(v);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        v.play().catch(() => {});
+        if (isCurrent() && hlsInstance === hls) requestPlayback();
       });
+      hls.loadSource(stream.streamUrl);
     } else if (typeof v.canPlayType === 'function' && v.canPlayType('application/vnd.apple.mpegurl')) {
       v.onerror = () => {
+        if (!isCurrent()) return;
+        clearPlaybackWatchdog();
         const mediaErrCode = v.error?.code ?? 0;
         const mapped: PlayerError =
           mediaErrCode === 3 || mediaErrCode === 4
@@ -248,7 +302,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
         emitError(mapped);
       };
       v.src = stream.streamUrl;
-      v.play().catch(() => {});
+      requestPlayback();
     } else {
       emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
       emitError({
@@ -277,7 +331,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
     attachVideoElement(video: HTMLVideoElement | null): void {
       if (video === videoEl) return;
-      if (!video && videoEl) {
+      if (videoEl) {
         destroyWebHls();
       }
       videoEl = video;
@@ -338,7 +392,25 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
     async resume(): Promise<void> {
       if (isNative) return VitoMedia3.resume();
-      await videoEl?.play().catch(() => {});
+      if (!videoEl) return;
+      try {
+        await videoEl.play();
+      } catch (error) {
+        const channelId = snapshot.channelId;
+        if (channelId) {
+          const blocked = error instanceof DOMException && error.name === 'NotAllowedError';
+          emitState({ ...snapshot, state: 'paused', channelId });
+          emitError({
+            code: 'UNKNOWN',
+            message: blocked
+              ? 'O navegador bloqueou a reprodução automática. Pressione Reproduzir no vídeo.'
+              : `Não foi possível retomar o vídeo${error instanceof Error ? ` (${error.message})` : ''}.`,
+            recoverable: true,
+            channelId,
+            suggestion: 'Use os controles do vídeo ou tente novamente.',
+          });
+        }
+      }
     },
 
     async stop(): Promise<void> {

@@ -24,6 +24,14 @@ interface Tv10FootShellProps {
 
 let noriginInitialized = false;
 
+function ensureNoriginInitialized(): void {
+  if (noriginInitialized) return;
+  // Run synchronously in this shell's render, before React mounts child
+  // useFocusable effects. A parent useEffect runs too late for those effects.
+  init({ debug: false, visualDebug: false, throttle: 80, throttleKeypresses: true });
+  noriginInitialized = true;
+}
+
 const TV_STATUS_TAG: Record<CatalogChannel['accessStatus'], string> = {
   approved_direct: 'APROVADO • HLS',
   approved_embed: 'EMBED OFICIAL',
@@ -123,17 +131,8 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   onPlayChannel,
   onExitTvMode,
 }) => {
+  ensureNoriginInitialized();
   useEffect(() => {
-    if (!noriginInitialized) {
-      init({
-        debug: false,
-        visualDebug: false,
-        throttle: 80,
-        throttleKeypresses: true,
-      });
-      noriginInitialized = true;
-    }
-
     const preventArrowScroll = (e: KeyboardEvent) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
         e.preventDefault();

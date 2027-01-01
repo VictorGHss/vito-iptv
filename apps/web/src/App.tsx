@@ -376,6 +376,13 @@ export const App: React.FC = () => {
     });
   }, [capabilities, devicePort, runWithWaveTransition]);
 
+  // Keep the DOM attachment callback stable: changing it would run the stage
+  // effect cleanup and tear down the active HLS session on every player render.
+  const handleAttachVideo = useCallback(
+    (element: HTMLVideoElement | null) => playerPort.attachVideoElement(element),
+    [playerPort],
+  );
+
   const formFactor = capabilities?.formFactor ?? 'desktop';
 
   const playlistPanel = (
@@ -395,7 +402,7 @@ export const App: React.FC = () => {
       lastError={lastError}
       isNativeMedia3={playerPort.isNativeMedia3}
       canZap={playableChannels.length > 1}
-      onAttachVideo={(el) => playerPort.attachVideoElement(el)}
+      onAttachVideo={handleAttachVideo}
       onToggleMute={() => playerPort.setMuted(!playerState.isMuted)}
       onRetry={() => {
         if (activeChannel) handleSelectChannel(activeChannel);
