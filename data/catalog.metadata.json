@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T22:50:00Z",
+  "generatedAt": "2027-01-01T23:55:00Z",
   "iptvOrgSnapshot": {
     "worldChannels": 32400,
     "brTotal": 833,
@@ -26,6 +26,2588 @@
     "with_epg": 48
   },
   "channels": [
+    {
+      "channelId": "baby-shark-tv",
+      "feedId": "BABY_SHARK_TV-HD",
+      "iptvOrgId": "BabySharkTV.us",
+      "name": "Baby Shark TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/baby-shark-tv",
+      "modality": "FAST",
+      "epgId": "BabySharkTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Canal infantil FAST validado em HLS 3 etapas (master + variant + segmento).",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "kartoon-channel",
+      "feedId": "KARTOON_CHANNEL-HD",
+      "iptvOrgId": "KartoonChannel.us",
+      "name": "Kartoon Channel!",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/kartoon-channel",
+      "modality": "FAST",
+      "epgId": "KartoonChannel.us",
+      "accessStatus": "approved_direct",
+      "note": "Desenhos animados e séries infantis FAST com entrega HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "toongoggles",
+      "feedId": "TOONGOGGLES-HD",
+      "iptvOrgId": "ToonGoggles.us",
+      "name": "ToonGoggles",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (ToonGoggles / CloudFront)",
+      "website": "https://www.toongoggles.com/",
+      "modality": "FAST",
+      "epgId": "ToonGoggles.us",
+      "accessStatus": "approved_direct",
+      "note": "Programação infantil e animações FAST com reprodução direta verificada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "ninja-kidz-tv",
+      "feedId": "NINJA_KIDZ_TV-HD",
+      "iptvOrgId": "NinjaKidzTV.us",
+      "name": "Ninja Kidz TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Ninja Kidz / CloudFront)",
+      "website": "https://www.ninja-kidz.com/",
+      "modality": "FAST",
+      "epgId": "NinjaKidzTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Entretenimento infantil e aventuras FAST validado ponta a ponta.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "pocket-watch",
+      "feedId": "POCKET_WATCH-HD",
+      "iptvOrgId": "pocketwatch.us",
+      "name": "pocket.watch",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (pocket.watch / CloudFront)",
+      "website": "https://pocket.watch/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Canal infantil FAST 1080p verificado com segmento HLS acessível.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "clan-rtve",
+      "feedId": "CLAN_RTVE-HD",
+      "iptvOrgId": "Clan.es",
+      "name": "Clan (RTVE)",
+      "aliases": [
+        "Clan"
+      ],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "spa"
+      ],
+      "network": "TVE",
+      "website": "http://www.rtve.es/infantil/",
+      "modality": "FAST",
+      "epgId": "Clan.es",
+      "accessStatus": "approved_direct",
+      "note": "Canal infantil da RTVE com desenhos em espanhol e stream HLS verificado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "kika-ard-zdf",
+      "feedId": "KIKA_ARD_ZDF-HD",
+      "iptvOrgId": "KiKA.de",
+      "name": "KiKA (ARD/ZDF)",
+      "aliases": [
+        "KiKA"
+      ],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "deu"
+      ],
+      "network": "Emissora pública infantil (ARD/ZDF / Akamai)",
+      "website": "https://www.kika.de/",
+      "modality": "aberta",
+      "epgId": "KiKA.de",
+      "accessStatus": "approved_direct",
+      "note": "Canal público infantil alemão com transmissão direta HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "brat-tv",
+      "feedId": "BRAT_TV-HD",
+      "iptvOrgId": "BratTV.us",
+      "name": "Brat TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Brat TV / Amagi)",
+      "website": "https://brat-samsung-us.amagi.tv",
+      "modality": "FAST",
+      "epgId": "BratTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Séries infantojuvenis FAST 1080p com entrega Amagi validada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "hasbro-legends",
+      "feedId": "HASBRO_LEGENDS-HD",
+      "iptvOrgId": "HasbroLegends.us",
+      "name": "Hasbro Legends",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Hasbro / Amagi)",
+      "website": "https://amg02713-amg02713c11-amgplt0852.playout.now3.amagi.tv",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Animações clássicas da Hasbro em canal FAST 1080p verificado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "animation",
+      "feedId": "ANIMATION-HD",
+      "iptvOrgId": "AnimationPlus.us",
+      "name": "Animation+",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Animation+ / Akamai)",
+      "website": "https://animationplus.com",
+      "modality": "FAST",
+      "epgId": "AnimationPlus.us",
+      "accessStatus": "approved_direct",
+      "note": "Animações variadas FAST 1080p com codecs H.264/AAC verificados.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "metv-toons",
+      "feedId": "METV_TOONS-HD",
+      "iptvOrgId": "MeTVToons.us",
+      "name": "MeTV Toons",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal aberto/FAST (Weigel Broadcasting / Akamai)",
+      "website": "https://metvtoons.com/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Desenhos animados clássicos com stream HLS Akamai verificado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "retrocrush",
+      "feedId": "RETROCRUSH-HD",
+      "iptvOrgId": "RetroCrush.us",
+      "name": "RetroCrush",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "eng",
+        "jpn"
+      ],
+      "network": "Canal FAST oficial (Cineverse / CloudFront)",
+      "website": "https://www.retrocrush.tv/",
+      "modality": "FAST",
+      "epgId": "RetroCrush.us",
+      "accessStatus": "approved_direct",
+      "note": "Animes clássicos FAST 1080p com validação completa de segmento.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "anime-x-hidive",
+      "feedId": "ANIME_X_HIDIVE-HD",
+      "iptvOrgId": "AnimexHIDIVE.us",
+      "name": "Anime x HIDIVE",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "eng",
+        "jpn"
+      ],
+      "network": "Canal FAST oficial (AMC / HIDIVE / CloudFront)",
+      "website": "https://welcome.hidive.com/",
+      "modality": "FAST",
+      "epgId": "AnimexHIDIVE.us",
+      "accessStatus": "approved_direct",
+      "note": "Catálogo linear FAST de animes HIDIVE com CORS aberto.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "filmrise-anime",
+      "feedId": "FILMRISE_ANIME-HD",
+      "iptvOrgId": "FilmRiseAnime.us",
+      "name": "FilmRise Anime",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "eng",
+        "jpn"
+      ],
+      "network": "FilmRise",
+      "website": "https://filmrise.com/",
+      "modality": "FAST",
+      "epgId": "FilmRiseAnime.us",
+      "accessStatus": "approved_direct",
+      "note": "Animes gratuitos suportados por anúncios com HLS validado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "adn-tv",
+      "feedId": "ADN_TV-HD",
+      "iptvOrgId": "ADNTVPlus.fr",
+      "name": "ADN TV+",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "fra",
+        "jpn"
+      ],
+      "network": "Canal FAST oficial (Animation Digital Network)",
+      "website": "https://animationdigitalnetwork.fr/live",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Canal linear FAST de animes (ADN) validado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "yu-gi-oh",
+      "feedId": "YU_GI_OH-HD",
+      "iptvOrgId": "YuGiOh.us",
+      "name": "Yu-Gi-Oh!",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/yu-gi-oh-ptv1",
+      "modality": "FAST",
+      "epgId": "YuGiOh.us",
+      "accessStatus": "approved_direct",
+      "note": "Maratona oficial FAST de Yu-Gi-Oh! em 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "yu-gi-oh-en-espa-ol",
+      "feedId": "YU_GI_OH_EN_ESPA_OL-HD",
+      "iptvOrgId": "YuGiOhenespanol.us",
+      "name": "Yu-Gi-Oh! en Español",
+      "aliases": [
+        "Yu-Gi-Oh! en espanol"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (Konami / Amagi)",
+      "website": "https://pluto.tv/en/live-tv/yu-gi-oh-en-espanol",
+      "modality": "FAST",
+      "epgId": "YuGiOhenespanol.us",
+      "accessStatus": "approved_direct",
+      "note": "Maratona oficial FAST de Yu-Gi-Oh! em espanhol 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "gong-anime",
+      "feedId": "GONG_ANIME-HD",
+      "iptvOrgId": "Gong.fr",
+      "name": "Gong Anime",
+      "aliases": [
+        "Gong"
+      ],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Anime",
+      "languages": [
+        "fra"
+      ],
+      "network": "Canal FAST oficial (Gong Networks / Amagi)",
+      "website": "http://www.gongnetworks.com/",
+      "modality": "FAST",
+      "epgId": "Gong.fr",
+      "accessStatus": "approved_direct",
+      "note": "Cultura pop asiática e anime FAST com entrega Amagi validada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "dust-sci-fi",
+      "feedId": "DUST_SCI_FI-HD",
+      "iptvOrgId": "DUST.us",
+      "name": "DUST (Sci-Fi)",
+      "aliases": [
+        "DUST"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Gunpowder & Sky / CloudFront)",
+      "website": "https://watchdust.com/",
+      "modality": "FAST",
+      "epgId": "DUST.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes e curtas de ficção científica FAST em 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "24-hour-free-movies",
+      "feedId": "24_HOUR_FREE_MOVIES-HD",
+      "iptvOrgId": "24HourFreeMovies.us",
+      "name": "24 Hour Free Movies",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (CloudFront)",
+      "website": "https://channelstore.roku.com/en-ca/details/9901df514a904063a91fd54fb1f2971c/24-hour-movie-channel",
+      "modality": "FAST",
+      "epgId": "24HourFreeMovies.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes gratuitos 24h em transmissão linear FAST verificada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "50-cent-action",
+      "feedId": "50_CENT_ACTION-HD",
+      "iptvOrgId": "50CentAction.us",
+      "name": "50 Cent Action",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Amagi)",
+      "website": "https://50centaction.com/",
+      "modality": "FAST",
+      "epgId": "50CentAction.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes e séries de ação FAST 1080p validados.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "gravitas-movies",
+      "feedId": "GRAVITAS_MOVIES-HD",
+      "iptvOrgId": "GravitasMovies.us",
+      "name": "Gravitas Movies",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Gravitas Ventures / CloudFront)",
+      "website": "https://d6dg3ebeih71x.cloudfront.net",
+      "modality": "FAST",
+      "epgId": "GravitasMovies.us",
+      "accessStatus": "approved_direct",
+      "note": "Cinema independente FAST em 1080p com H.264/AAC.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "hallmark-movies-more",
+      "feedId": "HALLMARK_MOVIES_MORE-HD",
+      "iptvOrgId": "HallmarkMoviesMore.us",
+      "name": "Hallmark Movies & More",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Hallmark / CloudFront)",
+      "website": "https://dbrb49pjoymg4.cloudfront.net",
+      "modality": "FAST",
+      "epgId": "HallmarkMoviesMore.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes familiares e dramas FAST com segmento verificado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "ebony-tv-by-lionsgate",
+      "feedId": "EBONY_TV_BY_LIONSGATE-HD",
+      "iptvOrgId": "EbonyTVbyLionsgate.us",
+      "name": "Ebony TV by Lionsgate",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Akamai)",
+      "website": "https://lionsgatechannels.com/ebonytv",
+      "modality": "FAST",
+      "epgId": "EbonyTVbyLionsgate.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes e programação de entretenimento Lionsgate FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "filmex",
+      "feedId": "FILMEX-HD",
+      "iptvOrgId": "Filmex.mx",
+      "name": "Filmex",
+      "aliases": [],
+      "country": "MX",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (Filmex / Amagi)",
+      "website": "https://www.xumo.tv/live-guide/filmex",
+      "modality": "FAST",
+      "epgId": "Filmex.mx",
+      "accessStatus": "approved_direct",
+      "note": "Filmes em espanhol FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "filmex-cl-sico",
+      "feedId": "FILMEX_CL_SICO-HD",
+      "iptvOrgId": "FilmexClasico.mx",
+      "name": "Filmex Clásico",
+      "aliases": [
+        "Filmex Clasico"
+      ],
+      "country": "MX",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (Filmex / Amagi)",
+      "website": "https://www.xumo.tv/live-guide/filmex-clasico",
+      "modality": "FAST",
+      "epgId": "FilmexClasico.mx",
+      "accessStatus": "approved_direct",
+      "note": "Clássicos do cinema em espanhol FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "cine-rom-ntico",
+      "feedId": "CINE_ROM_NTICO-HD",
+      "iptvOrgId": "CineRomantico.us",
+      "name": "Cine Romántico",
+      "aliases": [
+        "Cine Romantico"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (CloudFront)",
+      "website": "https://cineromantico.com/",
+      "modality": "FAST",
+      "epgId": "CineRomantico.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes românticos em espanhol FAST validados.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "cine-friki",
+      "feedId": "CINE_FRIKI-HD",
+      "iptvOrgId": "CineFriki.es",
+      "name": "Cine Friki",
+      "aliases": [],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (CloudFront)",
+      "website": "https://www.cinefriki.es/",
+      "modality": "FAST",
+      "epgId": "CineFriki.es",
+      "accessStatus": "approved_direct",
+      "note": "Cinema cult, terror e sci-fi em espanhol FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "cine-western",
+      "feedId": "CINE_WESTERN-HD",
+      "iptvOrgId": "CineWestern.es",
+      "name": "Cine Western",
+      "aliases": [],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (CloudFront)",
+      "website": "http://www.cinewestern.es/",
+      "modality": "FAST",
+      "epgId": "CineWestern.es",
+      "accessStatus": "approved_direct",
+      "note": "Clássicos de faroeste em espanhol FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "filmrise-western",
+      "feedId": "FILMRISE_WESTERN-HD",
+      "iptvOrgId": "FilmRiseWestern.us",
+      "name": "FilmRise Western",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (FilmRise / CloudFront)",
+      "website": "https://filmrise.com/",
+      "modality": "FAST",
+      "epgId": "FilmRiseWestern.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes e séries western FAST validados.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "artflix-movie-classics",
+      "feedId": "ARTFLIX_MOVIE_CLASSICS-HD",
+      "iptvOrgId": "ARTFLIXMovieClassics.us",
+      "name": "ARTFLIX Movie Classics",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Amogonetworx / Wurl)",
+      "website": "https://watch.plex.tv/live-tv/channel/artflix-movie-classics",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Clássicos do cinema mundial FAST com entrega Wurl validada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "grjngo-western-movies",
+      "feedId": "GRJNGO_WESTERN_MOVIES-HD",
+      "iptvOrgId": "GrjngoWesternMovies.de",
+      "name": "Grjngo Western Movies",
+      "aliases": [],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Amogonetworx / Wurl)",
+      "website": "https://www.grjngo.com/",
+      "modality": "FAST",
+      "epgId": "GrjngoWesternMovies.de",
+      "accessStatus": "approved_direct",
+      "note": "Filmes western FAST via Wurl com CORS aberto.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "baywatch",
+      "feedId": "BAYWATCH-HD",
+      "iptvOrgId": "Baywatch.us",
+      "name": "Baywatch",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/baywatch",
+      "modality": "FAST",
+      "epgId": "Baywatch.us",
+      "accessStatus": "approved_direct",
+      "note": "Maratona oficial FAST da série clássica em 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "designated-survivor",
+      "feedId": "DESIGNATED_SURVIVOR-HD",
+      "iptvOrgId": "DesignatedSurvivor.us",
+      "name": "Designated Survivor",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Amagi)",
+      "website": "https://lionsgatechannels.com/channel/designated-survivor",
+      "modality": "FAST",
+      "epgId": "DesignatedSurvivor.us",
+      "accessStatus": "approved_direct",
+      "note": "Série dramática FAST 1080p com segmento verificado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "cold-case-files",
+      "feedId": "COLD_CASE_FILES-HD",
+      "iptvOrgId": "ColdCaseFiles.us",
+      "name": "Cold Case Files",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/cold-case-files",
+      "modality": "FAST",
+      "epgId": "ColdCaseFiles.us",
+      "accessStatus": "approved_direct",
+      "note": "Séries investigativas FAST 1080p via Akamai.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "48-hours",
+      "feedId": "48_HOURS-HD",
+      "iptvOrgId": "48Hours.us",
+      "name": "48 Hours",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "CBS News",
+      "website": "https://www.cbsnews.com/live/48-hours/",
+      "modality": "FAST",
+      "epgId": "48Hours.us",
+      "accessStatus": "approved_direct",
+      "note": "Séries documentais e investigativas CBS FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "filmrise-classic-tv",
+      "feedId": "FILMRISE_CLASSIC_TV-HD",
+      "iptvOrgId": "FilmRiseClassicTV.us",
+      "name": "FilmRise Classic TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (FilmRise / CloudFront)",
+      "website": "https://filmrise.com/",
+      "modality": "FAST",
+      "epgId": "FilmRiseClassicTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Séries clássicas de TV FAST com stream validado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "filmrise-forensic-files",
+      "feedId": "FILMRISE_FORENSIC_FILES-HD",
+      "iptvOrgId": "FilmRiseForensicFiles.us",
+      "name": "FilmRise Forensic Files",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (FilmRise / Akamai)",
+      "website": "https://filmrise.com/tv/forensic-files",
+      "modality": "FAST",
+      "epgId": "FilmRiseForensicFiles.us",
+      "accessStatus": "approved_direct",
+      "note": "Série Forensic Files FAST com entrega Akamai validada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "degrassi",
+      "feedId": "DEGRASSI-HD",
+      "iptvOrgId": "Degrassi.us",
+      "name": "Degrassi",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/degrassi",
+      "modality": "FAST",
+      "epgId": "Degrassi.us",
+      "accessStatus": "approved_direct",
+      "note": "Série juvenil Degrassi FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "ghost-hunters",
+      "feedId": "GHOST_HUNTERS-HD",
+      "iptvOrgId": "GhostHunters.us",
+      "name": "Ghost Hunters",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Amagi)",
+      "website": "https://lionsgatechannels.com/channel/ghost-hunters",
+      "modality": "FAST",
+      "epgId": "GhostHunters.us",
+      "accessStatus": "approved_direct",
+      "note": "Série paranormal FAST 1080p validada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "dog-whisperer",
+      "feedId": "DOG_WHISPERER-HD",
+      "iptvOrgId": "DogWhisperer.us",
+      "name": "Dog Whisperer",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/dog-whisperer-gb",
+      "modality": "FAST",
+      "epgId": "DogWhisperer.us",
+      "accessStatus": "approved_direct",
+      "note": "Série comportamental com Cesar Millan FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "duck-dynasty",
+      "feedId": "DUCK_DYNASTY-HD",
+      "iptvOrgId": "DuckDynasty.us",
+      "name": "Duck Dynasty",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/duck-dynasty-gb",
+      "modality": "FAST",
+      "epgId": "DuckDynasty.us",
+      "accessStatus": "approved_direct",
+      "note": "Reality e série de entretenimento FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "fear-factor",
+      "feedId": "FEAR_FACTOR-HD",
+      "iptvOrgId": "FearFactor.us",
+      "name": "Fear Factor",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/fear-factor",
+      "modality": "FAST",
+      "epgId": "FearFactor.us",
+      "accessStatus": "approved_direct",
+      "note": "Competição e entretenimento FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "deal-or-no-deal",
+      "feedId": "DEAL_OR_NO_DEAL-HD",
+      "iptvOrgId": "DealorNoDeal.us",
+      "name": "Deal or No Deal",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/deal-or-no-deal",
+      "modality": "FAST",
+      "epgId": "DealorNoDeal.us",
+      "accessStatus": "approved_direct",
+      "note": "Game show internacional FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "pbs-retro",
+      "feedId": "PBS_RETRO-HD",
+      "iptvOrgId": "PBSRetro.us",
+      "name": "PBS Retro",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "PBS",
+      "website": "https://amg02333-pbs-amg02333c6-vizio-us-4416.playouts.now.amagi.tv",
+      "modality": "FAST",
+      "epgId": "PBSRetro.us",
+      "accessStatus": "approved_direct",
+      "note": "Programas clássicos da PBS em canal FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "the-conners",
+      "feedId": "THE_CONNERS-HD",
+      "iptvOrgId": "TheConners.us",
+      "name": "The Conners",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Amagi)",
+      "website": "https://lionsgatechannels.com/channel/the-conners",
+      "modality": "FAST",
+      "epgId": "TheConners.us",
+      "accessStatus": "approved_direct",
+      "note": "Sitcom FAST 1080p com entrega Amagi validada.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "mystery-science-theater-3000",
+      "feedId": "MYSTERY_SCIENCE_THEATER_3000-HD",
+      "iptvOrgId": "MysteryScienceTheater3000.us",
+      "name": "Mystery Science Theater 3000",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Shout! / CloudFront)",
+      "website": "https://d1c73nj8qxp55a.cloudfront.net",
+      "modality": "FAST",
+      "epgId": "MysteryScienceTheater3000.us",
+      "accessStatus": "approved_direct",
+      "note": "Série cult de comédia e cinema MST3K FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "cbs-sports-golazo-network",
+      "feedId": "CBS_SPORTS_GOLAZO_NETWORK-HD",
+      "iptvOrgId": "CBSSportsGolazoNetwork.us",
+      "name": "CBS Sports Golazo Network",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "CBS Sports",
+      "website": "https://www.cbssports.com/promotions/cbs-sports-golazo-network-how-to-watch-live-stream-a-24-hour-streaming-soccer-channel-online/",
+      "modality": "FAST",
+      "epgId": "CBSSportsGolazoNetwork.us",
+      "accessStatus": "approved_direct",
+      "note": "Futebol 24h (Champions, Serie A, análises) FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "nbc-sports-now",
+      "feedId": "NBC_SPORTS_NOW-HD",
+      "iptvOrgId": "NBCSportsNOW.us",
+      "name": "NBC Sports NOW",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "NBC",
+      "website": "https://www.nbcsports.com/now",
+      "modality": "FAST",
+      "epgId": "NBCSportsNOW.us",
+      "accessStatus": "approved_direct",
+      "note": "Cobertura esportiva linear FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "nfl-channel",
+      "feedId": "NFL_CHANNEL-HD",
+      "iptvOrgId": "NFLChannel.us",
+      "name": "NFL Channel",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/nfl-channel",
+      "modality": "FAST",
+      "epgId": "NFLChannel.us",
+      "accessStatus": "approved_direct",
+      "note": "Futebol americano, melhores momentos e programas NFL FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "nba-tv-fast",
+      "feedId": "NBA_TV_FAST-HD",
+      "iptvOrgId": "NBATV.us",
+      "name": "NBA TV (FAST)",
+      "aliases": [
+        "NBA TV"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (NBA / Amagi)",
+      "website": "http://www.nba.com/nba_tv/",
+      "modality": "FAST",
+      "epgId": "NBATV.us",
+      "accessStatus": "approved_direct",
+      "note": "Basquete e programação linear NBA FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "mlb-network-fast",
+      "feedId": "MLB_NETWORK_FAST-HD",
+      "iptvOrgId": "MLB.us",
+      "name": "MLB Network FAST",
+      "aliases": [
+        "MLB"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/mlb",
+      "modality": "FAST",
+      "epgId": "MLB.us",
+      "accessStatus": "approved_direct",
+      "note": "Beisebol oficial MLB FAST 1080p com segmento verificado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "bein-sports-xtra-en-espa-ol",
+      "feedId": "BEIN_SPORTS_XTRA_EN_ESPA_OL-HD",
+      "iptvOrgId": "beINSPORTSXTRAenEspanol.us",
+      "name": "beIN SPORTS XTRA en Español",
+      "aliases": [
+        "beIN SPORTS XTRA en Espanol"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (beIN SPORTS / CloudFront)",
+      "website": "https://beinxtraespanol.com/",
+      "modality": "FAST",
+      "epgId": "beINSPORTSXTRAenEspanol.us",
+      "accessStatus": "approved_direct",
+      "note": "Futebol e esportes ao vivo em espanhol FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "fuel-tv",
+      "feedId": "FUEL_TV-HD",
+      "iptvOrgId": "FUELTV.pt",
+      "name": "FUEL TV",
+      "aliases": [],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng",
+        "por"
+      ],
+      "network": "Canal FAST oficial (FUEL TV / Amagi)",
+      "website": "https://fuel.tv/",
+      "modality": "FAST",
+      "epgId": "FUELTV.pt",
+      "accessStatus": "approved_direct",
+      "note": "Esportes radicais (skate, surf, BMX, snowboard) FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "glory-kickboxing",
+      "feedId": "GLORY_KICKBOXING-HD",
+      "iptvOrgId": "GloryKickboxing.us",
+      "name": "Glory Kickboxing",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/glory-kickboxing",
+      "modality": "FAST",
+      "epgId": "GloryKickboxing.us",
+      "accessStatus": "approved_direct",
+      "note": "Lutas e eventos de kickboxing FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "trillertv-fite-24-7",
+      "feedId": "TRILLERTV_FITE_24_7-HD",
+      "iptvOrgId": "Fite.us",
+      "name": "TrillerTV / Fite 24/7",
+      "aliases": [
+        "Fite"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (TrillerTV / CloudFront)",
+      "website": "https://www.fite.tv/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Esportes de combate e lutas FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "floracing",
+      "feedId": "FLORACING-HD",
+      "iptvOrgId": "FloRacing.us",
+      "name": "FloRacing",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "FloSports",
+      "website": "https://flosports.tv/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Automobilismo e corridas FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "flohockey",
+      "feedId": "FLOHOCKEY-HD",
+      "iptvOrgId": "FloHockey.us",
+      "name": "FloHockey",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "FloSports",
+      "website": "https://flosports.tv/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Hóquei no gelo FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "acc-digital-network",
+      "feedId": "ACC_DIGITAL_NETWORK-HD",
+      "iptvOrgId": "ACCDigitalNetwork.us",
+      "name": "ACC Digital Network",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Raycom / Amagi)",
+      "website": "https://theacc.com/watch/",
+      "modality": "FAST",
+      "epgId": "ACCDigitalNetwork.us",
+      "accessStatus": "approved_direct",
+      "note": "Esportes universitários americanos FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "pac-12-insider",
+      "feedId": "PAC_12_INSIDER-HD",
+      "iptvOrgId": "Pac12Insider.us",
+      "name": "Pac-12 Insider",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Pac-12 / Amagi)",
+      "website": "https://pac-12.com/",
+      "modality": "FAST",
+      "epgId": "Pac12Insider.us",
+      "accessStatus": "approved_direct",
+      "note": "Competições esportivas Pac-12 FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "nhra-tv",
+      "feedId": "NHRA_TV-HD",
+      "iptvOrgId": "NHRATV.us",
+      "name": "NHRA TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (NHRA / CloudFront)",
+      "website": "https://www.nhra.tv/",
+      "modality": "FAST",
+      "epgId": "NHRATV.us",
+      "accessStatus": "approved_direct",
+      "note": "Arrancada e automobilismo NHRA FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "billiard-tv",
+      "feedId": "BILLIARD_TV-HD",
+      "iptvOrgId": "BilliardTV.us",
+      "name": "Billiard TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Billiard TV / Akamai)",
+      "website": "https://streamstak.com/billiardtv/",
+      "modality": "FAST",
+      "epgId": "BilliardTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Sinuca e bilhar profissional 24h FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "monster-jam",
+      "feedId": "MONSTER_JAM-HD",
+      "iptvOrgId": "MonsterJam.us",
+      "name": "Monster Jam",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Feld / Wurl)",
+      "website": "https://www.monsterjam.com/en-us/streaming/",
+      "modality": "FAST",
+      "epgId": "MonsterJam.us",
+      "accessStatus": "approved_direct",
+      "note": "Shows e competições Monster Jam FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "curiosity-now",
+      "feedId": "CURIOSITY_NOW-HD",
+      "iptvOrgId": "CuriosityNOW.de",
+      "name": "Curiosity NOW",
+      "aliases": [],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Curiosity Stream / Wurl)",
+      "website": "https://www.autentic.com/117/Channels.htm#curiosity_now",
+      "modality": "FAST",
+      "epgId": "CuriosityNOW.de",
+      "accessStatus": "approved_direct",
+      "note": "Documentários de ciência, história e natureza FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "documentary",
+      "feedId": "DOCUMENTARY-HD",
+      "iptvOrgId": "DocumentaryPlus.us",
+      "name": "Documentary+",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (XTR / CloudFront)",
+      "website": "https://docplus.com/live-channels",
+      "modality": "FAST",
+      "epgId": "DocumentaryPlus.us",
+      "accessStatus": "approved_direct",
+      "note": "Documentários premiados de longa-metragem FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "magellantv-now",
+      "feedId": "MAGELLANTV_NOW-HD",
+      "iptvOrgId": "MagellanTVNow.us",
+      "name": "MagellanTV Now",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (MagellanTV / Amagi)",
+      "website": "https://watch.plex.tv/live-tv/channel/magellantv-now",
+      "modality": "FAST",
+      "epgId": "MagellanTVNow.us",
+      "accessStatus": "approved_direct",
+      "note": "Documentários de história, espaço e ciência FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "naturetime-love-nature",
+      "feedId": "NATURETIME_LOVE_NATURE-HD",
+      "iptvOrgId": "NatureTime.ca",
+      "name": "NatureTime (Love Nature)",
+      "aliases": [
+        "NatureTime"
+      ],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Blue Ant Media / Amagi)",
+      "website": "https://naturetimetv.com/",
+      "modality": "FAST",
+      "epgId": "NatureTime.ca",
+      "accessStatus": "approved_direct",
+      "note": "Vida selvagem e natureza em alta definição FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "terra-mater-wild",
+      "feedId": "TERRA_MATER_WILD-HD",
+      "iptvOrgId": "TerraMaterWILD.de",
+      "name": "Terra Mater WILD",
+      "aliases": [],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Autentic",
+      "website": "https://www.autentic.com/117/Channels.htm#terra_mater",
+      "modality": "FAST",
+      "epgId": "TerraMaterWILD.de",
+      "accessStatus": "approved_direct",
+      "note": "Documentários de natureza e vida animal FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "adventure-earth",
+      "feedId": "ADVENTURE_EARTH-HD",
+      "iptvOrgId": "AdventureEarth.de",
+      "name": "Adventure Earth",
+      "aliases": [],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Autentic",
+      "website": "https://www.autentic.com/117/Channels.htm#adventure_earth",
+      "modality": "FAST",
+      "epgId": "AdventureEarth.de",
+      "accessStatus": "approved_direct",
+      "note": "Exploração, planeta e aventura FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "popular-science",
+      "feedId": "POPULAR_SCIENCE-HD",
+      "iptvOrgId": "PopularScience.us",
+      "name": "Popular Science",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Popular Science / Amagi)",
+      "website": "https://amg13231-actve-amg13231c5-vizio-us-6143.playouts.now.amagi.tv",
+      "modality": "FAST",
+      "epgId": "PopularScience.us",
+      "accessStatus": "approved_direct",
+      "note": "Ciência, engenharia e tecnologia FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "get-factual",
+      "feedId": "GET_FACTUAL-HD",
+      "iptvOrgId": "Getfactual.us",
+      "name": "Get.factual",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/get-factual-gb",
+      "modality": "FAST",
+      "epgId": "Getfactual.us",
+      "accessStatus": "approved_direct",
+      "note": "Documentários factuais e história FAST validados.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "britbox-mysteries",
+      "feedId": "BRITBOX_MYSTERIES-HD",
+      "iptvOrgId": "BritBoxMysteries.us",
+      "name": "BritBox Mysteries",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/britbox-mysteries",
+      "modality": "FAST",
+      "epgId": "BritBoxMysteries.us",
+      "accessStatus": "approved_direct",
+      "note": "Mistérios e séries investigativas britânicas FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "dateline-24-7",
+      "feedId": "DATELINE_24_7-HD",
+      "iptvOrgId": "Dateline247.us",
+      "name": "Dateline 24/7",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "NBC",
+      "website": "https://www.nbcnews.com/dateline",
+      "modality": "FAST",
+      "epgId": "Dateline247.us",
+      "accessStatus": "approved_direct",
+      "note": "Jornalismo investigativo e true crime FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "crime-360",
+      "feedId": "CRIME_360-HD",
+      "iptvOrgId": "Crime360.us",
+      "name": "Crime 360",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/crime-360",
+      "modality": "FAST",
+      "epgId": "Crime360.us",
+      "accessStatus": "approved_direct",
+      "note": "Documentários criminais e investigativos FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "movie-music-by-stingray",
+      "feedId": "MOVIE_MUSIC_BY_STINGRAY-HD",
+      "iptvOrgId": "MovieMusicbyStingray.ca",
+      "name": "Movie Music by Stingray",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Stingray)",
+      "website": "https://lotus.stingray.com",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Trilhas sonoras de cinema 24h FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "new-k-pop",
+      "feedId": "NEW_K_POP-HD",
+      "iptvOrgId": "NEWKPOP.us",
+      "name": "NEW K-POP",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "kor",
+        "eng"
+      ],
+      "network": "Canal FAST oficial (NEW ID)",
+      "website": "https://watch.plex.tv/live-tv/channel/new-k-id",
+      "modality": "FAST",
+      "epgId": "NEWKPOP.us",
+      "accessStatus": "approved_direct",
+      "note": "Clipes e shows de K-Pop FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "dasding-90-8-swr",
+      "feedId": "DASDING_90_8_SWR-HD",
+      "iptvOrgId": "DASDING908.de",
+      "name": "DASDING 90.8 (SWR)",
+      "aliases": [
+        "DASDING 90.8"
+      ],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "deu"
+      ],
+      "network": "Emissora pública musical (SWR/ARD / Akamai)",
+      "website": "https://www.dasding.de/index.html",
+      "modality": "aberta",
+      "epgId": "DASDING908.de",
+      "accessStatus": "approved_direct",
+      "note": "Música jovem e pop da rádio/TV pública alemã em 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "circle-country",
+      "feedId": "CIRCLE_COUNTRY-HD",
+      "iptvOrgId": "CircleCountry.us",
+      "name": "Circle Country",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Circle / Amagi)",
+      "website": "https://www.circlecountry.com",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Música country e shows ao vivo FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "lamore-rock-show-webtv",
+      "feedId": "LAMORE_ROCK_SHOW_WEBTV-HD",
+      "iptvOrgId": "LamoreRockShowWebTV.br",
+      "name": "Lamore Rock Show WebTV",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por"
+      ],
+      "network": "WebTV musical independente brasileira",
+      "website": "https://www.lamorerockshowwebtv.com.br/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Programação brasileira dedicada ao rock em HLS 720p validado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "kpoptv-play-brasil",
+      "feedId": "KPOPTV_PLAY_BRASIL-HD",
+      "iptvOrgId": "KpopTVPlay.br",
+      "name": "KpopTV Play Brasil",
+      "aliases": [
+        "KpopTV Play"
+      ],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por",
+        "kor"
+      ],
+      "network": "WebTV musical brasileira",
+      "website": "https://kpoptv.live/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Clipes e cultura K-Pop voltados ao público brasileiro em HLS validado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "failarmy",
+      "feedId": "FAILARMY-HD",
+      "iptvOrgId": "FailArmy.us",
+      "name": "FailArmy",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Jukin / Wurl)",
+      "website": "https://www.failarmy.com/pages/streaming",
+      "modality": "FAST",
+      "epgId": "FailArmy.us",
+      "accessStatus": "approved_direct",
+      "note": "Vídeos de humor e entretenimento leve FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "just-for-laughs-gags",
+      "feedId": "JUST_FOR_LAUGHS_GAGS-HD",
+      "iptvOrgId": "JustforLaughsGags.us",
+      "name": "Just for Laughs Gags",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Just for Laughs / Wurl)",
+      "website": "https://distributionsjustepourrire-justforlaughsgags-1-be.samsung.wurl.tv",
+      "modality": "FAST",
+      "epgId": "JustforLaughsGags.us",
+      "accessStatus": "approved_direct",
+      "note": "Pegadinhas clássicas sem diálogo (universal) FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "comedy-dynamics",
+      "feedId": "COMEDY_DYNAMICS-HD",
+      "iptvOrgId": "ComedyDynamics.us",
+      "name": "Comedy Dynamics",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Comedy Dynamics / CloudFront)",
+      "website": "https://www.comedydynamics.com/where-to-watch/",
+      "modality": "FAST",
+      "epgId": "ComedyDynamics.us",
+      "accessStatus": "approved_direct",
+      "note": "Stand-up e especiais de comédia FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "dry-bar-comedy",
+      "feedId": "DRY_BAR_COMEDY-HD",
+      "iptvOrgId": "DryBarComedyPlus.us",
+      "name": "Dry Bar Comedy+",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Dry Bar / Wurl)",
+      "website": "https://www.drybarcomedy.com/",
+      "modality": "FAST",
+      "epgId": "DryBarComedyPlus.us",
+      "accessStatus": "approved_direct",
+      "note": "Stand-up comedy familiar FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "kevin-hart-s-lol-network",
+      "feedId": "KEVIN_HART_S_LOL_NETWORK-HD",
+      "iptvOrgId": "KevinHartsLOLNetwork.us",
+      "name": "Kevin Hart's LOL! Network",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/laughoutloud",
+      "modality": "FAST",
+      "epgId": "KevinHartsLOLNetwork.us",
+      "accessStatus": "approved_direct",
+      "note": "Comédia e variedades FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "bbc-food",
+      "feedId": "BBC_FOOD-HD",
+      "iptvOrgId": "BBCFood.us",
+      "name": "BBC Food",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/bbc-food",
+      "modality": "FAST",
+      "epgId": "BBCFood.us",
+      "accessStatus": "approved_direct",
+      "note": "Gastronomia e culinária BBC FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "bbc-home-garden",
+      "feedId": "BBC_HOME_GARDEN-HD",
+      "iptvOrgId": "BBCHomeGarden.us",
+      "name": "BBC Home & Garden",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/bbc-home",
+      "modality": "FAST",
+      "epgId": "BBCHomeGarden.us",
+      "accessStatus": "approved_direct",
+      "note": "Casa, decoração e jardinagem BBC FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "bon-app-tit",
+      "feedId": "BON_APP_TIT-HD",
+      "iptvOrgId": "bonappetit.us",
+      "name": "bon appétit",
+      "aliases": [
+        "bon appetit"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Condé Nast / Amagi)",
+      "website": "https://bonappetit-samsung.amagi.tv",
+      "modality": "FAST",
+      "epgId": "bonappetit.us",
+      "accessStatus": "approved_direct",
+      "note": "Culinária e receitas FAST 1080p via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "gusto-tv",
+      "feedId": "GUSTO_TV-HD",
+      "iptvOrgId": "GustoTV.ca",
+      "name": "Gusto TV",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Gusto Worldwide / Wurl)",
+      "website": "https://gustotv.com/",
+      "modality": "FAST",
+      "epgId": "GustoTV.ca",
+      "accessStatus": "approved_direct",
+      "note": "Programas culinários internacionais FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "gotraveler",
+      "feedId": "GOTRAVELER-HD",
+      "iptvOrgId": "GoTraveler.us",
+      "name": "GoTraveler",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (GoTraveler / Amagi)",
+      "website": "https://www.gotraveler.com/",
+      "modality": "FAST",
+      "epgId": "GoTraveler.us",
+      "accessStatus": "approved_direct",
+      "note": "Viagens, turismo e destinos pelo mundo FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "azteca-internacional",
+      "feedId": "AZTECA_INTERNACIONAL-HD",
+      "iptvOrgId": "AztecaInternacional.mx",
+      "name": "Azteca Internacional",
+      "aliases": [],
+      "country": "MX",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (TV Azteca / Ottera)",
+      "website": "https://azt-mun.otteravision.com",
+      "modality": "FAST",
+      "epgId": "AztecaInternacional.mx",
+      "accessStatus": "approved_direct",
+      "note": "Variedades e entretenimento latino-americano FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "tv-guar-rede-massa-ponta-grossa",
+      "feedId": "TV_GUAR_REDE_MASSA_PONTA_GROSSA-HD",
+      "iptvOrgId": "TVGuara.br",
+      "name": "TV Guará — Rede Massa (Ponta Grossa)",
+      "aliases": [
+        "TV Guara"
+      ],
+      "country": "BR",
+      "state": "PR",
+      "city": "Ponta Grossa",
+      "category": "Paraná Regional",
+      "languages": [
+        "por"
+      ],
+      "network": "Sinal regional aberto (Rede Massa PR)",
+      "website": "https://www.redemassa.com.br/",
+      "modality": "aberta",
+      "epgId": "TVGuara.br",
+      "accessStatus": "approved_direct",
+      "note": "Emissora regional de Ponta Grossa/PR com sinal HLS 720p validado ponta a ponta.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "rede-brasil-de-televis-o",
+      "feedId": "REDE_BRASIL_DE_TELEVIS_O-HD",
+      "iptvOrgId": "RedeBrasil.br",
+      "name": "Rede Brasil de Televisão",
+      "aliases": [
+        "Rede Brasil"
+      ],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora aberta brasileira (rbtv.com.br)",
+      "website": "https://rbtv.com.br/",
+      "modality": "aberta",
+      "epgId": "RedeBrasil.br",
+      "accessStatus": "approved_direct",
+      "note": "Séries clássicas, filmes e variedades na TV aberta brasileira em HLS validado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "rede-ngt-sp-rj",
+      "feedId": "REDE_NGT_SP_RJ-HD",
+      "iptvOrgId": "RedeNGT.br",
+      "name": "Rede NGT (SP/RJ)",
+      "aliases": [
+        "Rede NGT"
+      ],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora aberta brasileira (redengt.com.br)",
+      "website": "https://redengt.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Variedades e entretenimento na TV aberta brasileira em 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "rba-tv-pa",
+      "feedId": "RBA_TV_PA-HD",
+      "iptvOrgId": "RBATV.br",
+      "name": "RBA TV (PA)",
+      "aliases": [
+        "RBATV"
+      ],
+      "country": "BR",
+      "state": "PA",
+      "city": "Belém",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Band",
+      "website": "https://rbatv.dol.com.br/",
+      "modality": "aberta",
+      "epgId": "RBATV.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto do Pará em 720p validado em 3 etapas.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "tv-clube-pe",
+      "feedId": "TV_CLUBE_PE-HD",
+      "iptvOrgId": "TVClube.br",
+      "name": "TV Clube (PE)",
+      "aliases": [
+        "TV Clube"
+      ],
+      "country": "BR",
+      "state": "PE",
+      "city": "Recife",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (tvclubepe.op9.com.br)",
+      "website": "https://tvclubepe.op9.com.br/",
+      "modality": "aberta",
+      "epgId": "TVClube.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de Pernambuco em 720p com HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "o-dia-tv-pi",
+      "feedId": "O_DIA_TV_PI-HD",
+      "iptvOrgId": "ODiaTV.br",
+      "name": "O Dia TV (PI)",
+      "aliases": [
+        "O Dia TV"
+      ],
+      "country": "BR",
+      "state": "PI",
+      "city": "Teresina",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "RedeTV!",
+      "website": "https://portalodia.com/odiatv",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto do Piauí validado em HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "amazon-sat-am",
+      "feedId": "AMAZON_SAT_AM-HD",
+      "iptvOrgId": "AmazonSat.br",
+      "name": "Amazon Sat (AM)",
+      "aliases": [
+        "Amazon Sat"
+      ],
+      "country": "BR",
+      "state": "AM",
+      "city": "Manaus",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional amazônica (amazonsat)",
+      "website": "https://amazonsat.brasilstream.com.br",
+      "modality": "aberta",
+      "epgId": "AmazonSat.br",
+      "accessStatus": "approved_direct",
+      "note": "Programação cultural e regional da Amazônia em HLS validado.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "tv-cidade-verde-mt",
+      "feedId": "TV_CIDADE_VERDE_MT-HD",
+      "iptvOrgId": "TVCidadeVerdeCuiaba.br",
+      "name": "TV Cidade Verde (MT)",
+      "aliases": [
+        "TV Cidade Verde Cuiaba"
+      ],
+      "country": "BR",
+      "state": "MT",
+      "city": "Cuiabá",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (Mato Grosso)",
+      "website": "https://televisaocidadeverde.brasilstream.com.br",
+      "modality": "aberta",
+      "epgId": "TVCidadeVerdeCuiaba.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de Cuiabá/MT validado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "tv-alian-a-catarinense-sc",
+      "feedId": "TV_ALIAN_A_CATARINENSE_SC-HD",
+      "iptvOrgId": "TVAliancaCatarinense.br",
+      "name": "TV Aliança Catarinense (SC)",
+      "aliases": [
+        "TV Alianca Catarinense"
+      ],
+      "country": "BR",
+      "state": "SC",
+      "city": "Florianópolis",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional catarinense (tvaliancasc.com.br)",
+      "website": "https://tvaliancasc.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional de Santa Catarina validado em HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "petlovers-tv-br",
+      "feedId": "PETLOVERS_TV_BR-HD",
+      "iptvOrgId": "PetloversTV.br",
+      "name": "Petlovers TV (BR)",
+      "aliases": [
+        "Petlovers TV"
+      ],
+      "country": "BR",
+      "state": "SP",
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": "Canal temático brasileiro (petloverstv.com.br)",
+      "website": "https://petloverstv.com.br/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Entretenimento brasileiro dedicado a animais de estimação em 720p.",
+      "sources": [
+        "iptv-org/api",
+        "r07-deep-hls-segment-probe"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
     {
       "channelId": "aratu-on",
       "feedId": "ARATU-ON-HD",
@@ -1285,6 +3867,356 @@
       "updatedAt": "2027-01-01T22:50:00Z"
     },
     {
+      "channelId": "cartoon-network",
+      "feedId": "CARTOON_NETWORK-BR",
+      "iptvOrgId": "CartoonNetworkLive.br",
+      "name": "Cartoon Network",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": null,
+      "accessStatus": "subscription_required",
+      "note": "Canal infantil por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras de TV por assinatura.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "tooncast",
+      "feedId": "TOONCAST-BR",
+      "iptvOrgId": "TooncastBrasil.br",
+      "name": "Tooncast",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": null,
+      "accessStatus": "subscription_required",
+      "note": "Canal de desenhos clássicos por assinatura (Warner Bros. Discovery). Disponível em operadoras de TV por assinatura autorizadas.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "cartoonito",
+      "feedId": "CARTOONITO-BR",
+      "iptvOrgId": "CartoonitoLive.br",
+      "name": "Cartoonito",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": null,
+      "accessStatus": "subscription_required",
+      "note": "Canal pré-escolar por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "nickelodeon",
+      "feedId": "NICKELODEON-BR",
+      "iptvOrgId": "Nickelodeon.br",
+      "name": "Nickelodeon",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "por"
+      ],
+      "network": "Paramount Global",
+      "website": "https://www.paramountplus.com/",
+      "modality": "cabo",
+      "epgId": "Nickelodeon.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal infantil por assinatura (Paramount). Acesso oficial via Paramount+ e operadoras de TV por assinatura.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "hbo",
+      "feedId": "HBO-BR",
+      "iptvOrgId": "HBO.br",
+      "name": "HBO",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": "HBO.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal premium de filmes e séries por assinatura (HBO / WBD). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "hbo-family",
+      "feedId": "HBO_FAMILY-BR",
+      "iptvOrgId": "HBOFamily.br",
+      "name": "HBO Family",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": "HBOFamily.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal premium familiar de filmes por assinatura (HBO / WBD). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "telecine-premium",
+      "feedId": "TELECINE_PREMIUM-BR",
+      "iptvOrgId": "TelecinePremium.br",
+      "name": "Telecine",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "por"
+      ],
+      "network": "Globo / Telecine",
+      "website": "https://globoplay.globo.com/telecine/",
+      "modality": "cabo",
+      "epgId": "TelecinePremium.br",
+      "accessStatus": "subscription_required",
+      "note": "Rede brasileira de filmes por assinatura (Telecine). Acesso oficial via Globoplay + Telecine e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "tnt",
+      "feedId": "TNT-BR",
+      "iptvOrgId": "TNT.us",
+      "name": "TNT",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": "TNT.us",
+      "accessStatus": "subscription_required",
+      "note": "Canal de filmes, séries e premiações por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "warner-channel",
+      "feedId": "WARNER_CHANNEL-BR",
+      "iptvOrgId": "WarnerChannel.us",
+      "name": "Warner Channel",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": "WarnerChannel.us",
+      "accessStatus": "subscription_required",
+      "note": "Canal de séries e filmes por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "axn",
+      "feedId": "AXN-BR",
+      "iptvOrgId": "AXN.br",
+      "name": "AXN",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "por"
+      ],
+      "network": "Sony Pictures Entertainment",
+      "website": "https://br.axn.com/",
+      "modality": "cabo",
+      "epgId": "AXN.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal de séries policiais e ação por assinatura (Sony Pictures). Acesso oficial via operadoras de TV por assinatura.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "sony-channel",
+      "feedId": "SONY_CHANNEL-BR",
+      "iptvOrgId": "SonyChannel.br",
+      "name": "Sony Channel",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": "Sony Pictures Entertainment",
+      "website": "https://br.sonychannel.com/",
+      "modality": "cabo",
+      "epgId": "SonyChannel.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal de séries e entretenimento por assinatura (Sony Pictures). Acesso oficial via operadoras de TV por assinatura.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "discovery-channel",
+      "feedId": "DISCOVERY_CHANNEL-BR",
+      "iptvOrgId": "DiscoveryTheater.br",
+      "name": "Discovery",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": "DiscoveryTheater.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal de documentários e ciência por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "animal-planet",
+      "feedId": "ANIMAL_PLANET-BR",
+      "iptvOrgId": "AnimalPlanet.br",
+      "name": "Animal Planet",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "por"
+      ],
+      "network": "Warner Bros. Discovery",
+      "website": "https://www.max.com/",
+      "modality": "cabo",
+      "epgId": "AnimalPlanet.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal de documentários sobre natureza e vida selvagem por assinatura (WBD). Acesso oficial via Max e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
+      "channelId": "national-geographic",
+      "feedId": "NATIONAL_GEOGRAPHIC-BR",
+      "iptvOrgId": "NationalGeographic.br",
+      "name": "National Geographic",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "por"
+      ],
+      "network": "The Walt Disney Company",
+      "website": "https://www.disneyplus.com/",
+      "modality": "cabo",
+      "epgId": "NationalGeographic.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal de documentários e exploração por assinatura (Disney). Acesso oficial via Disney+ e operadoras.",
+      "sources": [
+        "iptv-org/api",
+        "r07-commercial-brand-audit"
+      ],
+      "updatedAt": "2027-01-01T23:55:00Z"
+    },
+    {
       "channelId": "aula-parana",
       "feedId": "BR-PR",
       "iptvOrgId": "AulaParana.br",
@@ -2078,5 +5010,6 @@
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     }
-  ]
+  ],
+  "version": "2027.01.01-r07-catalog-expansion"
 }
