@@ -488,6 +488,107 @@
         "tvtv.us"
       ],
       "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "tv-ufop",
+      "epgId": "TVUFOP.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "app.tvufop.com.br",
+      "sites": [
+        "app.tvufop.com.br"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "tv-a-critica",
+      "epgId": "TVACritica.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "tv-aparecida",
+      "epgId": "TVAparecida.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "mytime-movie-network",
+      "epgId": "MyTimeMovieNetwork.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "plex.tv",
+      "sites": [
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "rede-meio-norte",
+      "epgId": "RedeMeioNorte.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 1,
+      "primarySite": "mi.tv",
+      "sites": [
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "arirang-tv",
+      "epgId": "ArirangTV.kr",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 15,
+      "primarySite": "arirang.com",
+      "sites": [
+        "arirang.com",
+        "chaines-tv.orange.fr",
+        "cubmu.com",
+        "maxstream.tv",
+        "meo.pt"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "trt-world",
+      "epgId": "TRTWorld.tr",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 18,
+      "primarySite": "chaines-tv.orange.fr",
+      "sites": [
+        "chaines-tv.orange.fr",
+        "dens.tv",
+        "digiturk.com.tr",
+        "horizon.tv",
+        "i.mjh.nz"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "cgtn",
+      "epgId": "CGTN.cn",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 31,
+      "primarySite": "content.astro.com.my",
+      "sites": [
+        "content.astro.com.my",
+        "cubmu.com",
+        "digiturk.com.tr",
+        "distro.tv",
+        "epg.iptvx.one"
+      ],
+      "brazilTvEpgEligible": false
     }
   ]
 }

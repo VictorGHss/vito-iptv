@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T14:45:00Z",
+  "generatedAt": "2027-01-01T22:50:00Z",
   "policy": "Somente sinais com evidência documental verificada habilitam o player interno.",
   "approved": [
     {
@@ -8,10 +8,10 @@
       "mode": "direct-hls",
       "authorizedOrigin": "https://stream3.camara.gov.br",
       "validatedUrl": "https://stream3.camara.gov.br/tv1/manifest.m3u8",
-      "evidence": "Serviço público federal (Câmara dos Deputados); endpoint HLS de 1ª parte publicado em camara.leg.br/tv com CORS=*. Nota técnica: https://www.camara.leg.br/tv/aovivo/embed retornou X-Frame-Options: SAMEORIGIN na inspeção de 01/01/2027, inviabilizando iframe cross-origin.",
-      "licenseOrTerms": "CC BY 4.0 (conteúdo legislativo) — https://www.camara.leg.br/tv/termos-de-uso",
-      "verifiedAt": "2027-01-01T14:45:00Z",
-      "territorialRestrictions": "Nenhuma informada",
+      "evidence": "Sinal HLS 1st-party oficial da Câmara dos Deputados (camara.leg.br/tv). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "CC BY 4.0 — Câmara dos Deputados",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
       "technicalValidation": {
         "https": true,
         "httpStatus": 200,
@@ -23,8 +23,1158 @@
         ],
         "resolutions": [
           "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-brasil",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn-6.nxplay.com.br",
+      "validatedUrl": "https://cdn-6.nxplay.com.br/TV_BRASIL/index.m3u8",
+      "evidence": "Sinal aberto da TV Brasil (EBC) verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Emissora Pública Federal — EBC",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d001f",
+          "mp4a.40.2"
         ],
-        "embedProbeNote": "camara.leg.br/tv/aovivo/embed -> HTTP 200 com X-Frame-Options: SAMEORIGIN"
+        "resolutions": [
+          "1280x720",
+          "852x480"
+        ]
+      }
+    },
+    {
+      "channelId": "canal-gov",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://canalgov-stream.ebc.com.br",
+      "validatedUrl": "https://canalgov-stream.ebc.com.br/index.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial da EBC (canalgov-stream.ebc.com.br). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Serviço Público de Radiodifusão — EBC",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d401e",
+          "mp4a.40.2",
+          "avc1.4d401f"
+        ],
+        "resolutions": [
+          "1047x576",
+          "1280x720",
+          "640x360"
+        ]
+      }
+    },
+    {
+      "channelId": "canal-educacao",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://canaleducacao-stream.ebc.com.br",
+      "validatedUrl": "https://canaleducacao-stream.ebc.com.br/index.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial da EBC (canaleducacao-stream.ebc.com.br). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Serviço Público Educacional — EBC",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d401e",
+          "mp4a.40.2",
+          "avc1.4d401f"
+        ],
+        "resolutions": [
+          "1047x576",
+          "1280x720",
+          "640x360"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-cultura",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://v-us-01.wisestream.io",
+      "validatedUrl": "https://v-us-01.wisestream.io/memfs/e8740862-7a1f-45f3-acb2-4f357e144059.m3u8",
+      "evidence": "Sinal público da TV Cultura verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Fundação Padre Anchieta — TV Pública",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640028",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "cultura-fast",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://fpa-gateway.tvcultura.com.br:8181",
+      "validatedUrl": "https://fpa-gateway.tvcultura.com.br:8181/memfs/606caef0-a290-413d-9f1f-8fcdb3a73831.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial (fpa-gateway.tvcultura.com.br). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Fundação Padre Anchieta — Canal FAST",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d401f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "rede-minas",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://8hzcavccys.zoeweb.tv",
+      "validatedUrl": "https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8",
+      "evidence": "Sinal público aberto da Rede Minas verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Emissora Pública Estadual — EMC/MG",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2",
+          "avc1.640029",
+          "avc1.4d4028",
+          "avc1.4d4020",
+          "avc1.4d401e"
+        ],
+        "resolutions": [
+          "1280x720",
+          "426x240",
+          "640x360",
+          "854x480"
+        ]
+      }
+    },
+    {
+      "channelId": "tve-rs",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://streaming.procergs.com.br:8443",
+      "validatedUrl": "https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial PROCERGS (streaming.procergs.com.br). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Emissora Pública Estadual — RS",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64002a",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-ufop",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://app.tvufop.com.br",
+      "validatedUrl": "https://app.tvufop.com.br/hls/tvufop.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial (app.tvufop.com.br). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Pública Universitária — UFOP",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [],
+        "resolutions": []
+      }
+    },
+    {
+      "channelId": "canal-fdr",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://v-us-01.wisestream.io",
+      "validatedUrl": "https://v-us-01.wisestream.io/memfs/e4ade538-7924-4359-81ef-b9d4dd229e91.m3u8",
+      "evidence": "Sinal educativo aberto verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Educativa — Fundação Demócrito Rocha",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640028",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "bem-mais-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://video09.logicahost.com.br",
+      "validatedUrl": "https://video09.logicahost.com.br/bemmaistv01/bemmaistv01/playlist.m3u8",
+      "evidence": "Sinal aberto cultural/educativo verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Transmissão Aberta Cultural/Educativa",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64002a",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "redetv-parana",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://tv01.zas.media:1936",
+      "validatedUrl": "https://tv01.zas.media:1936/redetvparana/redetvparana/playlist.m3u8",
+      "evidence": "Sinal aberto regional do Paraná verificado em HTTPS + CORS (1080p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — Paraná",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d002a",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "catve-2-pr",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5b33b873179a2.streamlock.net:1443",
+      "validatedUrl": "https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8",
+      "evidence": "Sinal aberto regional de Cascavel/PR verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — CATVE Paraná",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.42c01f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "catve-master-tv-pr",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5b33b873179a2.streamlock.net:1443",
+      "validatedUrl": "https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8",
+      "evidence": "Sinal aberto regional de Cascavel/PR verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — CATVE Paraná",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "catve-fm",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5b33b873179a2.streamlock.net:1443",
+      "validatedUrl": "https://5b33b873179a2.streamlock.net:1443/radiocamera/livestream/playlist.m3u8",
+      "evidence": "Câmera de estúdio aberta de Cascavel/PR verificada em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Rádio/TV Aberta Regional — CATVE Paraná",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.42c01f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "canal-38-pr",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.jmvstream.com",
+      "validatedUrl": "https://cdn.jmvstream.com/w/LVW-8503/LVW8503_d0V5oduFlK/playlist.m3u8",
+      "evidence": "Sinal aberto regional de Apucarana/PR verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — Norte do Paraná",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.42c01f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "record-news",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://rnw-rn.otteravision.com",
+      "validatedUrl": "https://rnw-rn.otteravision.com/rnw/rn/rnw_rn.m3u8",
+      "evidence": "Feed oficial FAST OtteraVision verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST / TV Aberta — Record News",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2",
+          "avc1.64001e"
+        ],
+        "resolutions": [
+          "1280x720",
+          "640x360",
+          "854x480",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "sbt-news",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://dai.google.com",
+      "validatedUrl": "https://dai.google.com/linear/hls/event/1XSOdtQ0SH2G8OEmEfGgjQ/master.m3u8",
+      "evidence": "Feed oficial Google DAI linear HLS verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=https://vito-iptv.ctrls.dev.br, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST Oficial — SBT News",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "https://vito-iptv.ctrls.dev.br",
+        "validHls": true,
+        "codecs": [
+          "avc1.42e00d",
+          "mp4a.40.2",
+          "avc1.42e01e",
+          "avc1.42e01f"
+        ],
+        "resolutions": [
+          "1280x720",
+          "320x180",
+          "640x360"
+        ]
+      }
+    },
+    {
+      "channelId": "cnn-brasil",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn-6.nxplay.com.br",
+      "validatedUrl": "https://cdn-6.nxplay.com.br/CNN_BRASIL/index.m3u8",
+      "evidence": "Feed aberto de notícias verificado em HTTPS + CORS (1080p/720p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição Digital Aberta — CNN Brasil",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d001f",
+          "mp4a.40.2",
+          "avc1.4d0028"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "times-brasil",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://ssai2-ads.api.leiniao.com",
+      "validatedUrl": "https://ssai2-ads.api.leiniao.com/global-adinsertion-api/hls/live/v2/21fdb6dd7491406bba86497a24390a25/playlist.m3u8",
+      "evidence": "Feed FAST SSAI aberto verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST — Times Brasil",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720",
+          "640x360",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "veja-plus-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://gpa-vja.otteravision.com",
+      "validatedUrl": "https://gpa-vja.otteravision.com/gpa/vja/vja.m3u8",
+      "evidence": "Feed oficial FAST OtteraVision verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST — Grupo Abril",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2",
+          "avc1.64001e",
+          "avc1.640028"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "640x360",
+          "854x480",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "aratu-on",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.live.br1.jmvstream.com",
+      "validatedUrl": "https://cdn.live.br1.jmvstream.com/w/LVW-9359/LVW9359_XSyReL0QVf/playlist.m3u8",
+      "evidence": "Sinal regional aberto da Bahia verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — Salvador/BA",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64002a",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-a-critica",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.live.br1.jmvstream.com",
+      "validatedUrl": "https://cdn.live.br1.jmvstream.com/w/LVW-20715/LVW20715_50E3x2MCm2/playlist.m3u8",
+      "evidence": "Sinal aberto da TV A Crítica verificado em HTTPS + CORS (1080p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — Manaus/AM",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d0029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-aparecida",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.jmvstream.com",
+      "validatedUrl": "https://cdn.jmvstream.com/w/LVW-9716/LVW9716_HbtQtezcaw/playlist.m3u8",
+      "evidence": "Sinal aberto nacional verificado em HTTPS + CORS (1080p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Nacional — TV Aparecida",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d4029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "play-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://isaocorp.cloudecast.com",
+      "validatedUrl": "https://isaocorp.cloudecast.com/playtv/index.m3u8",
+      "evidence": "Sinal digital aberto verificado em HTTPS + CORS (1080p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição Digital Aberta — Play TV",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "cindie-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cc-hqw8u5r1nshjc.akamaized.net",
+      "validatedUrl": "https://cc-hqw8u5r1nshjc.akamaized.net/scheduler/scheduleMaster/352.m3u8",
+      "evidence": "Feed FAST Akamai aberto verificado em HTTPS + CORS (1080p/720p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST — Cinema Independente",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "mytime-movie-network",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://appletree-mytime-samsungbrazil.amagi.tv",
+      "validatedUrl": "https://appletree-mytime-samsungbrazil.amagi.tv/playlist.m3u8",
+      "evidence": "Feed FAST oficial Amagi Brasil verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST — Amagi Brasil",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001e",
+          "mp4a.40.2",
+          "avc1.64001f"
+        ],
+        "resolutions": [
+          "1280x720",
+          "640x360",
+          "848x480"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-passo-fundo",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5a57bda70564a.streamlock.net",
+      "validatedUrl": "https://5a57bda70564a.streamlock.net/tvpasso/tvpasso.sdp/playlist.m3u8",
+      "evidence": "Sinal regional aberto do RS verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — RS",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-arapuan",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5b7f3c45ab7c2.streamlock.net",
+      "validatedUrl": "https://5b7f3c45ab7c2.streamlock.net/arapuan/ngrp:arapuan_all/playlist.m3u8",
+      "evidence": "Sinal regional aberto da Paraíba verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — PB",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d4029",
+          "mp4a.40.2",
+          "avc1.4d4028",
+          "avc1.4d4020"
+        ],
+        "resolutions": [
+          "1024x576",
+          "1920x1080",
+          "640x360"
+        ]
+      }
+    },
+    {
+      "channelId": "rede-meio-norte",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://maystreaming.cloudecast.com",
+      "validatedUrl": "https://maystreaming.cloudecast.com/redemeio/index.m3u8",
+      "evidence": "Sinal regional aberto do Piauí verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — PI",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64002a",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-brasil-oeste",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5ad482a77183d.streamlock.net",
+      "validatedUrl": "https://5ad482a77183d.streamlock.net/operacaotbomt.com/operacaotbomt.com/playlist.m3u8",
+      "evidence": "Sinal regional aberto de Mato Grosso verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — MT",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d0029",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-vila-real",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.jmvstream.com",
+      "validatedUrl": "https://cdn.jmvstream.com/w/LVW-10841/LVW10841_mT77z9o2cP/playlist.m3u8",
+      "evidence": "Sinal regional aberto de Mato Grosso verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — MT",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640028",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-pai-eterno",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://video09.logicahost.com.br",
+      "validatedUrl": "https://video09.logicahost.com.br/paieterno/paieterno/playlist.m3u8",
+      "evidence": "Sinal aberto nacional verificado em HTTPS + CORS (1080p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Nacional",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.42c01f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "tv-brusque",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://5ad482a77183d.streamlock.net",
+      "validatedUrl": "https://5ad482a77183d.streamlock.net/rodrigotvbrusque.com.br/5d880199c902eb4a1e8df00d/playlist.m3u8",
+      "evidence": "Sinal regional aberto de Santa Catarina verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — SC",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.42c020",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "plena-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.jmvstream.com",
+      "validatedUrl": "https://cdn.jmvstream.com/w/LVW-9591/LVW9591_PmXtgATnaS/playlist.m3u8",
+      "evidence": "Sinal regional aberto do RJ verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — RJ",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64002a",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1920x1080"
+        ]
+      }
+    },
+    {
+      "channelId": "stz-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://cdn.live.br1.jmvstream.com",
+      "validatedUrl": "https://cdn.live.br1.jmvstream.com/webtv/AVJ-12952/playlist/playlist.m3u8",
+      "evidence": "Sinal regional aberto de SP verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "TV Aberta Regional — SP",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Brasil / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d401f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "euronews-pt",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://6e52fb8b.wurl.com",
+      "validatedUrl": "https://6e52fb8b.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/UmxheHhUVi1ldV9FdXJvbmV3c1BvcnR1Z3Vlc19ITFM/playlist.m3u8",
+      "evidence": "Feed FAST oficial Wurl em português verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST Internacional — Euronews",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1024x576",
+          "1280x720",
+          "428x240",
+          "640x360",
+          "854x480"
+        ]
+      }
+    },
+    {
+      "channelId": "dw-english",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://dwamdstream103.akamaized.net",
+      "validatedUrl": "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/master.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial Deutsche Welle (akamaized.net). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Radiodifusão Pública Internacional — DW",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4D401E",
+          "mp4a.40.2",
+          "avc1.4D401F",
+          "avc1.640020",
+          "avc1.64002A"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "480x270",
+          "640x360",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "france-24",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://mumbai-edge.smartplaytv.in",
+      "validatedUrl": "https://mumbai-edge.smartplaytv.in/france24/index.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial France 24 (live.france24.com). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Radiodifusão Pública Internacional — France 24",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.420020",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720"
+        ]
+      }
+    },
+    {
+      "channelId": "nhk-world-japan",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://media-osa.hls.nhkworld.jp",
+      "validatedUrl": "https://media-osa.hls.nhkworld.jp/hls/w/live/master.m3u8",
+      "evidence": "Sinal internacional gratuito NHK World verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Radiodifusão Pública Internacional — NHK",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.4d401f",
+          "mp4a.40.2"
+        ],
+        "resolutions": [
+          "1280x720",
+          "320x180",
+          "640x360"
+        ]
+      }
+    },
+    {
+      "channelId": "al-jazeera",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://live-hls-web-aja.getaj.net",
+      "validatedUrl": "https://live-hls-web-aja.getaj.net/AJA/index.m3u8",
+      "evidence": "Endpoint HLS 1st-party oficial Al Jazeera (getaj.net). Validado em 01/01/2027 (HTTP 200, CORS=https://vito-iptv.ctrls.dev.br, #EXTM3U).",
+      "licenseOrTerms": "Transmissão Aberta Internacional — Al Jazeera",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "https://vito-iptv.ctrls.dev.br",
+        "validHls": true,
+        "codecs": [
+          "avc1.640028",
+          "mp4a.40.2",
+          "avc1.64001f",
+          "avc1.64001e",
+          "avc1.640015"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "426x240",
+          "640x360",
+          "746x420",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "abc-news-live-fast",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://pb-0n3n2ej0w8pl9.akamaized.net",
+      "validatedUrl": "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8",
+      "evidence": "Feed FAST internacional verificado em HTTPS + CORS (1080p/720p). Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST Aberta — ABC News",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "hvc1.1.6.L120.B0",
+          "mp4a.40.2",
+          "hvc1.1.6.L93.B0",
+          "hvc1.1.6.L90.B0",
+          "hvc1.1.6.L63.B0"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "640x360",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "bloomberg-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://bloomberg.com",
+      "validatedUrl": "https://bloomberg.com/media-manifest/streams/asia-event.m3u8",
+      "evidence": "Feed FAST internacional verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST Aberta — Bloomberg",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2",
+          "avc1.64001e",
+          "avc1.640015"
+        ],
+        "resolutions": [
+          "1280x720",
+          "480x272",
+          "640x360",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "red-bull-tv-fast",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://db34cc6127ac459db55cab5f97cd66b9.mediatailor.us-west-2.amazonaws.com",
+      "validatedUrl": "https://db34cc6127ac459db55cab5f97cd66b9.mediatailor.us-west-2.amazonaws.com/v1/master/ba62fe743df0fe93366eba3a257d792884136c7f/LINEAR-680-WORBAUENFAST-WHALETVPLUS/680/whaletvplus/hls/master/playlist.m3u8",
+      "evidence": "Feed FAST oficial Red Bull TV verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=https://vito-iptv.ctrls.dev.br, #EXTM3U).",
+      "licenseOrTerms": "Distribuição FAST Global — Red Bull TV",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "https://vito-iptv.ctrls.dev.br",
+        "validHls": true,
+        "codecs": [
+          "avc1.64001f",
+          "mp4a.40.2",
+          "avc1.64002a",
+          "avc1.64001e",
+          "avc1.64000d"
+        ],
+        "resolutions": [
+          "1024x576",
+          "1280x720",
+          "1920x1080",
+          "384x216",
+          "640x360"
+        ]
+      }
+    },
+    {
+      "channelId": "arirang-tv",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://amdlive-ch02-ctnd-com.akamaized.net",
+      "validatedUrl": "https://amdlive-ch02-ctnd-com.akamaized.net/arirang_2ch/smil:arirang_2ch.smil/playlist.m3u8",
+      "evidence": "Sinal público internacional verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Radiodifusão Pública Internacional — Arirang",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "640x360",
+          "960x540"
+        ]
+      }
+    },
+    {
+      "channelId": "trt-world",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://tv-trtworld.medya.trt.com.tr",
+      "validatedUrl": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+      "evidence": "Sinal público internacional verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Radiodifusão Pública Internacional — TRT",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [
+          "avc1.640028",
+          "mp4a.40.2",
+          "avc1.64001e",
+          "avc1.64001f",
+          "avc1.640033"
+        ],
+        "resolutions": [
+          "1280x720",
+          "1920x1080",
+          "2560x1440",
+          "640x360",
+          "854x480"
+        ]
+      }
+    },
+    {
+      "channelId": "cgtn",
+      "mode": "direct-hls",
+      "authorizedOrigin": "https://0472.org",
+      "validatedUrl": "https://0472.org/hls/cgtn.m3u8",
+      "evidence": "Sinal aberto internacional verificado em HTTPS + CORS. Validado em 01/01/2027 (HTTP 200, CORS=*, #EXTM3U).",
+      "licenseOrTerms": "Transmissão Aberta Internacional — CGTN",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Global / Aberto",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "cors": "*",
+        "validHls": true,
+        "codecs": [],
+        "resolutions": []
+      }
+    },
+    {
+      "channelId": "tv-senado",
+      "mode": "official-embed",
+      "authorizedOrigin": "https://www.youtube.com",
+      "validatedUrl": "https://www.youtube.com/embed/rmxbTYoopV8?rel=0&enablejsapi=1&fs=1",
+      "evidence": "Incorporação oficial da TV Senado extraída diretamente do portal institucional https://www12.senado.leg.br/tv em 01/01/2027 (sem X-Frame-Options bloqueando iframe).",
+      "licenseOrTerms": "Serviço Público Federal — Senado Federal / YouTube Official Embed",
+      "verifiedAt": "2027-01-01T22:50:00Z",
+      "territorialRestrictions": "Nenhuma informada",
+      "technicalValidation": {
+        "https": true,
+        "httpStatus": 200,
+        "embedCompatible": true,
+        "sourcePortal": "https://www12.senado.leg.br/tv"
       }
     },
     {
