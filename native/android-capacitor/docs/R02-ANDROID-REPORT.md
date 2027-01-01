@@ -97,3 +97,9 @@ O script `import-web-dist.sh` substitui o shell diagnóstico em `www-staging/` p
 - **Correções integradas**: enfileiramento de `play()` até montagem do `<video>` (`playerAdapter.ts`), palco de reprodução integrado em `Tv10FootShell.tsx` e isolamento completo do validador M3U em `apps/lab`.
 - **Testes**: Vitest `5/5`, `tsc --noEmit` 0 erros, JUnit Kotlin `14/14`, Gradle `assembleDebug` `BUILD SUCCESSFUL`.
 - **SHA-256 do APK R03**: `577555c0c7c4bf5cabf4c1a5fadaa8b32c11e5d0f8884ed04418f9b6d61b8da2` (9.6 MB).
+
+## Atualização R03-FONTES-BR (Contrato em 4 Arquivos)
+- **Branch web integrada**: `agent/gemini/r03-catalog-playback` (`af9ddf0c67ff47e35073eb47bf7f2bf128daad1b`)
+- **Contrato de catálogo**: 4 arquivos separados (`catalog.metadata.json`, `playback.approved.json`, `catalog.restricted.json`, `epg.br.json`) e 6 estados canônicos (`approved_direct`, `approved_embed`, `official_link`, `subscription_required`, `pending_review`, `unavailable`).
+- **APK debug R03**: `app-debug.apk` (10.042.773 bytes) — SHA-256 `261fd6c7d295546fbe688059eee4582f097d5d8de0e9f9264ace4e33e3142c90`.
+- **Verificação**: `testDebugUnitTest` + `assembleDebug` aprovados sem erros; reprodução audiovisual em dispositivo físico/emulador depende de hardware externo (sem `/dev/kvm` no ambiente de nuvem).
