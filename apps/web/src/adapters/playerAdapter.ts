@@ -85,13 +85,13 @@ export function classifyHlsError(
   if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
     if (status === 0 || status === null) {
       return {
-        code: 'CORS_BLOCKED',
-        message: 'Falha de rede ou bloqueio de CORS pelo servidor da transmissão no navegador.',
+        code: 'NETWORK_ERROR',
+        message: 'Falha ao conectar à origem. O navegador não informou se houve bloqueio de CORS.',
         recoverable: true,
         channelId,
         httpStatus: status,
         suggestion:
-          'Servidores sem cabeçalho Access-Control-Allow-Origin são bloqueados no navegador, mas costumam funcionar no APK Android/TV Box (Media3).',
+          'Verifique a conexão. Para confirmar CORS, consulte o diagnóstico de rede do navegador.',
       };
     }
     return {

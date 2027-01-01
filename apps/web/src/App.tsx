@@ -88,7 +88,7 @@ export const App: React.FC = () => {
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [selectedCountry, setSelectedCountry] = useState<string>('Todos');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('Todos');
-  const [accessFilter, setAccessFilter] = useState<AccessFilter>('all');
+  const [accessFilter, setAccessFilter] = useState<AccessFilter>('playable');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [favorites, setFavorites] = useState<Set<string>>(() =>
     loadFavorites(['tv-camara', 'mux-qa-reference', 'rpc-tv-curitiba', 'sportv']),

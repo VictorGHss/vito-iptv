@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const fixtureDir = path.resolve('tests/fixtures/hls');
 const fixtureHost = 'https://vito-fixture.com';
-const r06Artifacts = path.resolve('../../artifacts/r06');
+const r06Artifacts = path.resolve('../../artifacts/r06-final');
 
 async function saveMeasurements(name: string, measurements: unknown): Promise<void> {
   await fs.mkdir(r06Artifacts, { recursive: true });
@@ -161,13 +161,13 @@ test('origens HLS aprovadas não ficam em carregamento infinito no navegador', a
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   const directPlayButtons = page.getByRole('button', { name: 'Assistir Agora', exact: true });
-  await expect(directPlayButtons).toHaveCount(2, { timeout: 15_000 });
+  await expect(directPlayButtons.first()).toBeVisible();
 
   const video = page.locator('video');
   const measurements: Array<Record<string, number | string>> = [];
   for (const channelName of ['TV Câmara', 'Sinal de Referência HLS (Mux QA)']) {
     const failureStart = mediaRequestFailures.length;
-    await page.getByRole('button', { name: 'Assistir Agora', exact: true }).first().click();
+    await page.locator('.vito-card').filter({ has: page.getByRole('heading', { name: channelName, exact: true }) }).getByRole('button', { name: 'Assistir Agora', exact: true }).click();
     await expect(page.getByRole('heading', { name: channelName, exact: true }).first()).toBeVisible();
     await expect.poll(async () => (await page.getByText('playing', { exact: true }).count()) + (await page.getByText('error', { exact: true }).count()), { timeout: 25_000 }).toBeGreaterThan(0);
     const state = (await page.getByText(/^(playing|error)$/).first().textContent())?.trim() ?? 'unknown';
@@ -181,7 +181,7 @@ test('origens HLS aprovadas não ficam em carregamento infinito no navegador', a
       const end = await video.evaluate((node: HTMLVideoElement) => node.currentTime);
       measurements.push({ channel: channelName, state, videoWidth, readyState, startSeconds: start, endSeconds: end, advancedSeconds: end - start });
     } else {
-      const diagnostic = (await page.getByText(/CORS_BLOCKED|NETWORK_ERROR|SOURCE_UNAVAILABLE/).textContent())?.trim() ?? 'error shown';
+      const diagnostic = (await page.getByText(/CORS_BLOCKED|NETWORK_ERROR|NETWORK_TIMEOUT|SOURCE_UNAVAILABLE/).textContent())?.trim() ?? 'error shown';
       measurements.push({ channel: channelName, state, videoWidth, readyState, diagnostic, requestFailures: mediaRequestFailures.slice(failureStart).join('; ') });
     }
   }

@@ -93,7 +93,7 @@ describe('playerAdapter R04 — Player Unificado e Taxonomia de Erros', () => {
     ).resolves.toBeUndefined();
   });
 
-  it('classifica erros HLS.js em códigos específicos (AUTH_REQUIRED, CORS_BLOCKED, CODEC_UNSUPPORTED, DRM_PROTECTED, SOURCE_UNAVAILABLE)', () => {
+  it('classifica erros HLS.js em códigos específicos (AUTH_REQUIRED, NETWORK_ERROR, CODEC_UNSUPPORTED, DRM_PROTECTED, SOURCE_UNAVAILABLE)', () => {
     expect(
       classifyHlsError(
         { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 403, text: 'Forbidden', url: '' } },
@@ -113,7 +113,7 @@ describe('playerAdapter R04 — Player Unificado e Taxonomia de Erros', () => {
         { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 0, text: '', url: '' } },
         'ch-1',
       ).code,
-    ).toBe('CORS_BLOCKED');
+    ).toBe('NETWORK_ERROR');
 
     expect(
       classifyHlsError(
