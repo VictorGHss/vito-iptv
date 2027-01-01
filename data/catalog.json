@@ -1,0 +1,105 @@
+{
+  "version": "1.0.0",
+  "source": "iptv-org/iptv (curadoria HTTPS pública BR) + referência técnica HLS",
+  "channels": [
+    {
+      "channelId": "rede-minas",
+      "title": "Rede Minas",
+      "category": "Educação & Cultura",
+      "region": "BR-MG",
+      "quality": "720p",
+      "streamUrl": "https://8hzcavccys.zoeweb.tv/redeminas/ngrp:redeminas_all/playlist.m3u8",
+      "allowedOrigins": ["https://8hzcavccys.zoeweb.tv"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "tve-rs",
+      "title": "TVE RS",
+      "category": "Educação & Cultura",
+      "region": "BR-RS",
+      "quality": "1080p",
+      "streamUrl": "https://streaming.procergs.com.br:8443/tve/stve/playlist.m3u8",
+      "allowedOrigins": ["https://streaming.procergs.com.br:8443"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "redetv-parana",
+      "title": "RedeTV! Paraná",
+      "category": "TV Aberta",
+      "region": "BR-PR",
+      "quality": "1080p",
+      "streamUrl": "https://tv01.zas.media:1936/redetvparana/redetvparana/playlist.m3u8",
+      "allowedOrigins": ["https://tv01.zas.media:1936"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "catve-2",
+      "title": "Catve 2",
+      "category": "Regional PR",
+      "region": "BR-PR",
+      "quality": "720p",
+      "streamUrl": "https://5b33b873179a2.streamlock.net:1443/catve2/catve2/playlist.m3u8",
+      "allowedOrigins": ["https://5b33b873179a2.streamlock.net:1443"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "catve-master",
+      "title": "Catve Master TV",
+      "category": "Regional PR",
+      "region": "BR-PR",
+      "quality": "720p",
+      "streamUrl": "https://5b33b873179a2.streamlock.net:1443/mastertv/livestream/playlist.m3u8",
+      "allowedOrigins": ["https://5b33b873179a2.streamlock.net:1443"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "sbt-nacional",
+      "title": "SBT Nacional",
+      "category": "TV Aberta",
+      "region": "BR",
+      "quality": "1080p",
+      "streamUrl": "https://cdn.live.br1.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/chunklist.m3u8",
+      "allowedOrigins": ["https://cdn.live.br1.jmvstream.com", "https://cdn.jmvstream.com"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "sbt-interior",
+      "title": "SBT Interior",
+      "category": "TV Aberta",
+      "region": "BR-SP",
+      "quality": "720p",
+      "streamUrl": "https://cdn.jmvstream.com/w/LVW-10801/LVW10801_Xvg4R0u57n/playlist.m3u8",
+      "allowedOrigins": ["https://cdn.jmvstream.com", "https://cdn.live.br1.jmvstream.com"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "conectv-brasil",
+      "title": "ConecTV Brasil",
+      "category": "Variedades",
+      "region": "BR",
+      "quality": "720p",
+      "streamUrl": "https://stream01.msolutionbrasil.com.br/hls/conectv/live.m3u8",
+      "allowedOrigins": ["https://stream01.msolutionbrasil.com.br"],
+      "isLive": true,
+      "sourceRepo": "iptv-org/iptv"
+    },
+    {
+      "channelId": "vito-test-mux",
+      "title": "Vito Referência HLS (Mux)",
+      "category": "Referência Técnica",
+      "region": "GLOBAL",
+      "quality": "1080p",
+      "streamUrl": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+      "allowedOrigins": ["https://test-streams.mux.dev"],
+      "isLive": false,
+      "sourceRepo": "mux/public-test"
+    }
+  ]
+}

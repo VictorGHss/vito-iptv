@@ -1,0 +1,15 @@
+@import '../../../packages/ui-tokens/src/tokens.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Safe-areas para iOS PWA */
+.vito-safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 12px);
+}
+
+/* Margem de segurança 5% overscan para TV 10-foot */
+.vito-tv-overscan {
+  padding: var(--vito-tv-safe-y) var(--vito-tv-safe-x);
+}

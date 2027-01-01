@@ -1,0 +1,10 @@
+{
+  "name": "Vito IPTV",
+  "short_name": "Vito IPTV",
+  "description": "Plataforma IPTV multiplataforma para Web, Mobile e TV.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#0b1120",
+  "orientation": "any"
+}

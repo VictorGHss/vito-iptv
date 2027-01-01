@@ -1,0 +1,20 @@
+/* Tokens visuais únicos do Vito IPTV — compatível com Chrome/WebView 60–83 (sem oklch nem backdrop-filter) */
+:root {
+  --vito-bg-canvas: #0b1120;
+  --vito-bg-surface: #111827;
+  --vito-bg-elevated: #1e293b;
+  --vito-border: #334155;
+  --vito-text-primary: #f8fafc;
+  --vito-text-secondary: #94a3b8;
+  --vito-accent: #0ea5e9;
+  --vito-accent-focus: #38bdf8;
+  --vito-danger: #ef4444;
+  --vito-success: #22c55e;
+  --vito-tv-safe-x: 48px;
+  --vito-tv-safe-y: 28px;
+}
+
+.vito-focus-ring:focus {
+  outline: 3px solid var(--vito-accent-focus);
+  outline-offset: 2px;
+}
