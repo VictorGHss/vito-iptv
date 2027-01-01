@@ -82,3 +82,9 @@ O script `import-web-dist.sh` substitui o shell diagnóstico em `www-staging/` p
 - **APK Unificado**: `app-debug.apk` (8.2 MB) compilado com o `dist/` real em `assets/public/` (chunks ESM modernos + SystemJS legacy) e testes unitários Kotlin `14/14` aprovados.
 - **SHA-256 do APK Unificado**: `9d00b93db95bcadf610d982110ead30f70108af9e792a2a949054c1b08dfdc9a`
 - **Matriz de Compatibilidade**: Documental, Compilado (Web + APK) e Testes Unitários (Vitest + JUnit) concluídos; validação em emulador Android TV / TV Box (GitHub Actions KVM manual) e hardware físico seguem pendentes por ausência de `/dev/kvm` neste sandbox.
+
+### Atualização Visual Persona (`Victor-Portfolio`)
+
+- **Branch Web**: `agent/gemini/web-full-mvp` (SHA `3804289b25e3dbec5bc9118483db074fcad3aba8`)
+- **Identidade Aplicada**: paleta midnight/electric-blue/cyan/crimson (`#040b16`, `#0e7cff`, `#3ce2ff`, `#ff2e54`), tipografia `Anton` / `Space Grotesk` / `DM Sans` / `JetBrains Mono` com fallback nativo offline, `PersonaBackdrop` (halftone diagonal, slash, brilhos sutis), `WaveTransitionOverlay` em CSS puro na troca de modos/Lab e modo econômico automático em `isLowRamDevice`.
+- **SHA-256 do APK Unificado (Persona)**: `1dd9cd292211e112327b69bbe3549e10ecac366c276af64d2cfc39653db54418` (8.5 MB).
