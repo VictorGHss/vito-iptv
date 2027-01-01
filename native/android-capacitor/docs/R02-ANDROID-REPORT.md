@@ -66,3 +66,9 @@ O script `import-web-dist.sh` substitui o shell diagnóstico em `www-staging/` p
    ```
 2. **Emulação Android TV / Low-RAM em nuvem:** mover `native/android-capacitor/docs/workflow-candidate-android-manual.yml` para `.github/workflows/` somente após aprovação da Central e disparar manualmente via `workflow_dispatch`.
 3. **Homologação física:** instalar `vito-iptv-debug.apk` via `adb install` ou sideload em celular Android, Android TV/Google TV e TV Box de 1–2 GB RAM (em rede isolada) para validar `MediaCodec` H.264/H.265, controle IR genérico e estabilidade de 30–60 min.
+
+## 7. Adendo R02.1 — Identidade Independente Vito IPTV
+
+- Removidas todas as referências institucionais/acadêmicas do `README.md`, do banner Android TV (`320×180`) e das splash screens (agora com identidade exclusiva **Vito IPTV**).
+- Mantidos intactos todos os contratos, controles de segurança, testes unitários (14/14 aprovados) e o histórico Git anterior (alterações aplicadas em novo commit na branch `agent/gemini/android-full-mvp`).
+- **SHA-256 atualizado do APK Debug (R02.1):** `bf092ce5e22590baae26c4ba9371811ec7cfc3158dad3bab616890f1eff39b66`
