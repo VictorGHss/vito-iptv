@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T21:35:00Z",
+  "generatedAt": "2027-01-01T22:50:00Z",
   "iptvOrgSnapshot": {
     "worldChannels": 32400,
     "brTotal": 833,
@@ -11,16 +11,757 @@
     "importedMetadataOnly": 9786
   },
   "summary": {
-    "cataloged": 9841,
-    "approved_direct": 2,
-    "approved_embed": 0,
-    "official_link": 9815,
+    "cataloged": 9851,
+    "curated": 80,
+    "extended": 9771,
+    "playable_total": 49,
+    "approved_direct": 48,
+    "approved_embed": 1,
+    "playable_br": 37,
+    "playable_intl": 12,
+    "official_link": 9783,
     "subscription_required": 10,
-    "pending_review": 8,
+    "pending_review": 3,
     "unavailable": 6,
-    "with_epg": 40
+    "with_epg": 48
   },
   "channels": [
+    {
+      "channelId": "aratu-on",
+      "feedId": "ARATU-ON-HD",
+      "iptvOrgId": "AratuOn.br",
+      "name": "Aratu On (BA)",
+      "aliases": [],
+      "country": "BR",
+      "state": "BA",
+      "city": "Salvador",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "Grupo Aratu",
+      "website": "https://aratuon.com.br/aovivo/aratuon",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto da Bahia verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "bem-mais-tv",
+      "feedId": "BEM-MAIS-TV-HD",
+      "iptvOrgId": "BemMaisTV.br",
+      "name": "Bem Mais TV",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "Bem Mais TV",
+      "website": "https://bemmaistv.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto cultural/educativo verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "canal-38-pr",
+      "feedId": "CANAL-38-PR-HD",
+      "iptvOrgId": "Canal38.br",
+      "name": "Canal 38 (Apucarana/PR)",
+      "aliases": [],
+      "country": "BR",
+      "state": "PR",
+      "city": "Apucarana",
+      "category": "Paraná Regional",
+      "languages": [
+        "por"
+      ],
+      "network": "Canal 38",
+      "website": "https://www.canal38.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto regional de Apucarana/PR verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "canal-educacao",
+      "feedId": "BR-DF",
+      "iptvOrgId": "CanalEducacao.br",
+      "name": "Canal Educação",
+      "aliases": [],
+      "country": "BR",
+      "state": "DF",
+      "city": "Brasília",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "MEC / EBC",
+      "website": "https://www.gov.br/mec/pt-br/canal-educacao",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial da EBC (canaleducacao-stream.ebc.com.br).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "canal-fdr",
+      "feedId": "CANAL-FDR-HD",
+      "iptvOrgId": "CanalFDR.br",
+      "name": "Canal FDR",
+      "aliases": [],
+      "country": "BR",
+      "state": "CE",
+      "city": "Fortaleza",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "Fundação Demócrito Rocha",
+      "website": "https://fdr.org.br/canalfdr/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal educativo aberto verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "canal-gov",
+      "feedId": "BR-DF",
+      "iptvOrgId": "CanalGov.br",
+      "name": "Canal Gov (EBC)",
+      "aliases": [],
+      "country": "BR",
+      "state": "DF",
+      "city": "Brasília",
+      "category": "Legislativo & Público",
+      "languages": [
+        "por"
+      ],
+      "network": "EBC",
+      "website": "https://agenciagov.ebc.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial da EBC (canalgov-stream.ebc.com.br).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "catve-2-pr",
+      "feedId": "BR-PR",
+      "iptvOrgId": "Catve2.br",
+      "name": "Catve 2",
+      "aliases": [],
+      "country": "BR",
+      "state": "PR",
+      "city": "Cascavel",
+      "category": "Paraná Regional",
+      "languages": [
+        "por"
+      ],
+      "network": "Catve",
+      "website": "https://catve.com/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto regional de Cascavel/PR verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "MCom SCR / Curadoria Regional PR",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "catve-fm",
+      "feedId": "CATVE-FM-HD",
+      "iptvOrgId": "CatveFM.br",
+      "name": "CATVE FM (PR)",
+      "aliases": [],
+      "country": "BR",
+      "state": "PR",
+      "city": "Cascavel",
+      "category": "Paraná Regional",
+      "languages": [
+        "por"
+      ],
+      "network": "CATVE",
+      "website": null,
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Câmera de estúdio aberta de Cascavel/PR verificada em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "catve-master-tv-pr",
+      "feedId": "BR-PR",
+      "iptvOrgId": "CatveMasterTV.br",
+      "name": "Catve Master TV",
+      "aliases": [],
+      "country": "BR",
+      "state": "PR",
+      "city": "Cascavel",
+      "category": "Paraná Regional",
+      "languages": [
+        "por"
+      ],
+      "network": "Catve",
+      "website": "https://catve.com/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto regional de Cascavel/PR verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "MCom SCR / Curadoria Regional PR",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "cindie-tv",
+      "feedId": "CINDIE-TV-HD",
+      "iptvOrgId": "CINDIETV.br",
+      "name": "CINDIE TV (FAST Filmes)",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento & FAST",
+      "languages": [
+        "por"
+      ],
+      "network": "CINDIE",
+      "website": "https://www.cindie.com/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST Akamai aberto verificado em HTTPS + CORS (1080p/720p).",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "cnn-brasil",
+      "feedId": "BR-SP",
+      "iptvOrgId": "CNNBrasil.br",
+      "name": "CNN Brasil",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "CNN Brasil",
+      "website": "https://www.cnnbrasil.com.br/ao-vivo/",
+      "modality": "FAST",
+      "epgId": "CNNBrasil.br",
+      "accessStatus": "approved_direct",
+      "note": "Feed aberto de notícias verificado em HTTPS + CORS (1080p/720p).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "cultura-fast",
+      "feedId": "BR-SP",
+      "iptvOrgId": "CulturaFast.br",
+      "name": "Cultura Fast",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "TV Cultura",
+      "website": "https://culturaplay.tvcultura.com.br/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial (fpa-gateway.tvcultura.com.br).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "mytime-movie-network",
+      "feedId": "MYTIME-MOVIE-NETWORK-HD",
+      "iptvOrgId": "MyTimeMovieNetwork.br",
+      "name": "MyTime Movie Network (FAST)",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento & FAST",
+      "languages": [
+        "por"
+      ],
+      "network": "MyTime / Amagi",
+      "website": "https://mytimemovienetwork.com/",
+      "modality": "FAST",
+      "epgId": "MyTimeMovieNetwork.br",
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST oficial Amagi Brasil verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "play-tv",
+      "feedId": "PLAY-TV-HD",
+      "iptvOrgId": "PlayTV.br",
+      "name": "Play TV",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Entretenimento & FAST",
+      "languages": [
+        "por"
+      ],
+      "network": "Play TV",
+      "website": "http://playtv.com.br/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal digital aberto verificado em HTTPS + CORS (1080p).",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "plena-tv",
+      "feedId": "PLENA-TV-HD",
+      "iptvOrgId": "PlenaTV.br",
+      "name": "Plena TV (RJ)",
+      "aliases": [],
+      "country": "BR",
+      "state": "RJ",
+      "city": "Campos dos Goytacazes",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "Plena TV",
+      "website": "http://www.folha1.com.br/plena_tv",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto do RJ verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "record-news",
+      "feedId": "BR-SP",
+      "iptvOrgId": "RecordNews.br",
+      "name": "Record News",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "Record",
+      "website": "https://noticias.r7.com/record-news/",
+      "modality": "FAST",
+      "epgId": "RecordNews.br",
+      "accessStatus": "approved_direct",
+      "note": "Feed oficial FAST OtteraVision verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "rede-meio-norte",
+      "feedId": "REDE-MEIO-NORTE-HD",
+      "iptvOrgId": "RedeMeioNorte.br",
+      "name": "Rede Meio Norte (PI)",
+      "aliases": [],
+      "country": "BR",
+      "state": "PI",
+      "city": "Teresina",
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Grupo Meio Norte",
+      "website": "https://www.meionorte.com/tv-meionorte",
+      "modality": "aberta",
+      "epgId": "RedeMeioNorte.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto do Piauí verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "rede-minas",
+      "feedId": "BR-MG",
+      "iptvOrgId": "RedeMinas.br",
+      "name": "Rede Minas",
+      "aliases": [],
+      "country": "BR",
+      "state": "MG",
+      "city": "Belo Horizonte",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "EMC / Rede Minas",
+      "website": "https://redeminas.tv/",
+      "modality": "aberta",
+      "epgId": "RedeMinas.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal público aberto da Rede Minas verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "redetv-parana",
+      "feedId": "BR-PR",
+      "iptvOrgId": "RedeTVParana.br",
+      "name": "RedeTV! Paraná",
+      "aliases": [],
+      "country": "BR",
+      "state": "PR",
+      "city": "Curitiba",
+      "category": "Paraná Regional",
+      "languages": [
+        "por"
+      ],
+      "network": "RedeTV!",
+      "website": "https://www.redetvparana.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto regional do Paraná verificado em HTTPS + CORS (1080p).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "MCom SCR / Curadoria Regional PR",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "sbt-news",
+      "feedId": "BR-SP",
+      "iptvOrgId": "SBTNews.br",
+      "name": "SBT News",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "SBT",
+      "website": "https://sbtnews.sbt.com.br/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Feed oficial Google DAI linear HLS verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "stz-tv",
+      "feedId": "STZ-TV-HD",
+      "iptvOrgId": "STZTV.br",
+      "name": "STZ TV (SP)",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "Sertãozinho",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "STZ TV",
+      "website": "https://stztv.org.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de SP verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "times-brasil",
+      "feedId": "TIMES-BRASIL-HD",
+      "iptvOrgId": "TimesBrasil.br",
+      "name": "Times Brasil (CNBC)",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "Times Brasil",
+      "website": "https://timesbrasil.com.br/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST SSAI aberto verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-a-critica",
+      "feedId": "TV-A-CRITICA-HD",
+      "iptvOrgId": "TVACritica.br",
+      "name": "TV A Crítica (AM)",
+      "aliases": [],
+      "country": "BR",
+      "state": "AM",
+      "city": "Manaus",
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Rede Calderaro",
+      "website": "https://www.acritica.com/",
+      "modality": "aberta",
+      "epgId": "TVACritica.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto da TV A Crítica verificado em HTTPS + CORS (1080p).",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-aparecida",
+      "feedId": "TV-APARECIDA-HD",
+      "iptvOrgId": "TVAparecida.br",
+      "name": "TV Aparecida",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "Aparecida",
+      "category": "Variedades & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "Rede Aparecida",
+      "website": "https://www.a12.com/tv",
+      "modality": "aberta",
+      "epgId": "TVAparecida.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto nacional verificado em HTTPS + CORS (1080p).",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-arapuan",
+      "feedId": "TV-ARAPUAN-HD",
+      "iptvOrgId": "TVArapuan.br",
+      "name": "TV Arapuan (PB)",
+      "aliases": [],
+      "country": "BR",
+      "state": "PB",
+      "city": "João Pessoa",
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Sistema Arapuan",
+      "website": "https://www.tvarapuan.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto da Paraíba verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-brasil",
+      "feedId": "BR-DF",
+      "iptvOrgId": "TVBrasil.br",
+      "name": "TV Brasil (EBC)",
+      "aliases": [],
+      "country": "BR",
+      "state": "DF",
+      "city": "Brasília",
+      "category": "Legislativo & Público",
+      "languages": [
+        "por"
+      ],
+      "network": "EBC",
+      "website": "https://tvbrasil.ebc.com.br/webtv",
+      "modality": "aberta",
+      "epgId": "TVBrasil.br",
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto da TV Brasil (EBC) verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-brasil-oeste",
+      "feedId": "TV-BRASIL-OESTE-HD",
+      "iptvOrgId": "TVBrasilOeste.br",
+      "name": "TV Brasil Oeste (MT)",
+      "aliases": [],
+      "country": "BR",
+      "state": "MT",
+      "city": "Cuiabá",
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Grupo Futurista",
+      "website": "http://www.tbomt.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de Mato Grosso verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-brusque",
+      "feedId": "TV-BRUSQUE-HD",
+      "iptvOrgId": "TVBrusque.br",
+      "name": "TV Brusque (SC)",
+      "aliases": [],
+      "country": "BR",
+      "state": "SC",
+      "city": "Brusque",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "TV Brusque",
+      "website": "https://www.tvbrusque.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de Santa Catarina verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-cultura",
+      "feedId": "BR-SP",
+      "iptvOrgId": "TVCultura.br",
+      "name": "TV Cultura",
+      "aliases": [
+        "TV Cultura Nacional",
+        "Cultura"
+      ],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "Fundação Padre Anchieta",
+      "website": "https://culturaplay.tvcultura.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal público da TV Cultura verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
     {
       "channelId": "tv-camara",
       "feedId": "BR-DF-HD",
@@ -39,12 +780,460 @@
       "modality": "aberta",
       "epgId": "TVCamara.br",
       "accessStatus": "approved_direct",
-      "note": null,
+      "note": "Sinal HLS 1st-party oficial da Câmara dos Deputados (camara.leg.br/tv).",
       "sources": [
         "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-pai-eterno",
+      "feedId": "TV-PAI-ETERNO-HD",
+      "iptvOrgId": "TVPaiEterno.br",
+      "name": "TV Pai Eterno",
+      "aliases": [],
+      "country": "BR",
+      "state": "GO",
+      "city": "Trindade",
+      "category": "Variedades & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "TV Pai Eterno",
+      "website": "https://www.paieterno.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto nacional verificado em HTTPS + CORS (1080p).",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-passo-fundo",
+      "feedId": "TV-PASSO-FUNDO-HD",
+      "iptvOrgId": "TVPassoFundo.br",
+      "name": "TV Passo Fundo (RS)",
+      "aliases": [],
+      "country": "BR",
+      "state": "RS",
+      "city": "Passo Fundo",
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "TV Passo Fundo",
+      "website": "https://tvpassofundo.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto do RS verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-senado",
+      "feedId": "BR-DF",
+      "iptvOrgId": "TVSenado.br",
+      "name": "TV Senado",
+      "aliases": [],
+      "country": "BR",
+      "state": "DF",
+      "city": "Brasília",
+      "category": "Legislativo & Público",
+      "languages": [
+        "por"
+      ],
+      "network": "Senado Federal",
+      "website": "https://www12.senado.leg.br/tv",
+      "modality": "aberta",
+      "epgId": "TVSenado.br",
+      "accessStatus": "approved_embed",
+      "note": "Player embed oficial do Senado Federal (YouTube embed publicado diretamente em www12.senado.leg.br/tv).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "senado-official-embed-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-ufop",
+      "feedId": "TV-UFOP-HD",
+      "iptvOrgId": "TVUFOP.br",
+      "name": "TV UFOP",
+      "aliases": [],
+      "country": "BR",
+      "state": "MG",
+      "city": "Ouro Preto",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "UFOP",
+      "website": "https://tv.ufop.br/",
+      "modality": "aberta",
+      "epgId": "TVUFOP.br",
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial (app.tvufop.com.br).",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tv-vila-real",
+      "feedId": "TV-VILA-REAL-HD",
+      "iptvOrgId": "TVVilaReal.br",
+      "name": "TV Vila Real (MT)",
+      "aliases": [],
+      "country": "BR",
+      "state": "MT",
+      "city": "Cuiabá",
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Grupo Gazeta de Comunicação",
+      "website": "https://www.gazetadigital.com.br/",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de Mato Grosso verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "tve-rs",
+      "feedId": "BR-RS",
+      "iptvOrgId": "TVERS.br",
+      "name": "TVE RS",
+      "aliases": [],
+      "country": "BR",
+      "state": "RS",
+      "city": "Porto Alegre",
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "TVE RS",
+      "website": "https://www.tve.com.br/",
+      "modality": "aberta",
+      "epgId": "TVERS.br",
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial PROCERGS (streaming.procergs.com.br).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "veja-plus-tv",
+      "feedId": "VEJA-PLUS-TV-HD",
+      "iptvOrgId": "VEJAPlusTV.br",
+      "name": "VEJA+ TV",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "Grupo Abril",
+      "website": "https://veja.abril.com.br/veja-mais-tv/",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Feed oficial FAST OtteraVision verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "abc-news-live-fast",
+      "feedId": "US-NAT",
+      "iptvOrgId": "ABCNewsLive.us",
+      "name": "ABC News Live (FAST)",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "ABC News",
+      "website": "https://abcnews.go.com/Live",
+      "modality": "FAST",
+      "epgId": "ABCNewsLive.us",
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST internacional verificado em HTTPS + CORS (1080p/720p).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "al-jazeera",
+      "feedId": "QA-NAT",
+      "iptvOrgId": "AlJazeera.qa",
+      "name": "Al Jazeera",
+      "aliases": [],
+      "country": "QA",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "ara",
+        "eng"
+      ],
+      "network": "Al Jazeera Media Network",
+      "website": "https://www.aljazeera.com/live",
+      "modality": "aberta",
+      "epgId": "AlJazeera.qa",
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial Al Jazeera (getaj.net).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "arirang-tv",
+      "feedId": "ARIRANG-TV-HD",
+      "iptvOrgId": "ArirangTV.kr",
+      "name": "Arirang TV",
+      "aliases": [],
+      "country": "KR",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "Korea International Broadcasting Foundation",
+      "website": "https://www.arirang.com/",
+      "modality": "aberta",
+      "epgId": "ArirangTV.kr",
+      "accessStatus": "approved_direct",
+      "note": "Sinal público internacional verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "bloomberg-tv",
+      "feedId": "US-NAT",
+      "iptvOrgId": "BloombergTV.us",
+      "name": "Bloomberg TV",
+      "aliases": [
+        "Bloomberg Business Television"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "Bloomberg",
+      "website": "https://www.bloomberg.com/live/us/btv",
+      "modality": "FAST",
+      "epgId": "BloombergTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST internacional verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "cgtn",
+      "feedId": "CGTN-HD",
+      "iptvOrgId": "CGTN.cn",
+      "name": "CGTN",
+      "aliases": [],
+      "country": "CN",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "CGTN",
+      "website": "https://www.cgtn.com/tv",
+      "modality": "aberta",
+      "epgId": "CGTN.cn",
+      "accessStatus": "approved_direct",
+      "note": "Sinal aberto internacional verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "dw-english",
+      "feedId": "DE-NAT",
+      "iptvOrgId": "DW.de",
+      "name": "DW (Deutsche Welle)",
+      "aliases": [
+        "Deutsche Welle"
+      ],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng",
+        "deu"
+      ],
+      "network": "DW",
+      "website": "https://www.dw.com/en/live-tv/channel-english",
+      "modality": "aberta",
+      "epgId": "DW.de",
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial Deutsche Welle (akamaized.net).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "euronews-pt",
+      "feedId": "FR-NAT",
+      "iptvOrgId": "EuronewsPortuguese.fr",
+      "name": "Euronews Português",
+      "aliases": [
+        "Euronews PT"
+      ],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "por"
+      ],
+      "network": "Euronews",
+      "website": "https://pt.euronews.com/live",
+      "modality": "FAST",
+      "epgId": "EuronewsPortuguese.fr",
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST oficial Wurl em português verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "france-24",
+      "feedId": "FR-NAT",
+      "iptvOrgId": "France24.fr",
+      "name": "France 24",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "fra",
+        "eng"
+      ],
+      "network": "France Médias Monde",
+      "website": "https://www.france24.com/en/live",
+      "modality": "aberta",
+      "epgId": "France24.fr",
+      "accessStatus": "approved_direct",
+      "note": "Endpoint HLS 1st-party oficial France 24 (live.france24.com).",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "nhk-world-japan",
+      "feedId": "JP-NAT",
+      "iptvOrgId": "NHKWorldJapan.jp",
+      "name": "NHK World-Japan",
+      "aliases": [
+        "NHK World"
+      ],
+      "country": "JP",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng",
+        "jpn"
+      ],
+      "network": "NHK",
+      "website": "https://www3.nhk.or.jp/nhkworld/en/live/",
+      "modality": "aberta",
+      "epgId": "NHKWorldJapan.jp",
+      "accessStatus": "approved_direct",
+      "note": "Sinal internacional gratuito NHK World verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "red-bull-tv-fast",
+      "feedId": "AT-NAT",
+      "iptvOrgId": "RedBullTV.at",
+      "name": "Red Bull TV (FAST)",
+      "aliases": [],
+      "country": "AT",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "Red Bull",
+      "website": "https://www.redbull.com/int-en/live-events",
+      "modality": "FAST",
+      "epgId": "RedBullTV.at",
+      "accessStatus": "approved_direct",
+      "note": "Feed FAST oficial Red Bull TV verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
     },
     {
       "channelId": "mux-qa-reference",
@@ -71,100 +1260,129 @@
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "tv-senado",
-      "feedId": "BR-DF",
-      "iptvOrgId": "TVSenado.br",
-      "name": "TV Senado",
+      "channelId": "trt-world",
+      "feedId": "TRT-WORLD-HD",
+      "iptvOrgId": "TRTWorld.tr",
+      "name": "TRT World",
+      "aliases": [],
+      "country": "TR",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "TRT",
+      "website": "https://www.trtworld.com/",
+      "modality": "aberta",
+      "epgId": "TRTWorld.tr",
+      "accessStatus": "approved_direct",
+      "note": "Sinal público internacional verificado em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r06-live-https-cors-probe"
+      ],
+      "updatedAt": "2027-01-01T22:50:00Z"
+    },
+    {
+      "channelId": "aula-parana",
+      "feedId": "BR-PR",
+      "iptvOrgId": "AulaParana.br",
+      "name": "Aula Paraná",
       "aliases": [],
       "country": "BR",
-      "state": "DF",
-      "city": "Brasília",
-      "category": "Legislativo & Público",
+      "state": "PR",
+      "city": "Curitiba",
+      "category": "Paraná (Regional)",
       "languages": [
         "por"
       ],
-      "network": "Senado Federal",
-      "website": "https://www12.senado.leg.br/tv",
+      "network": "SEED-PR",
+      "website": "https://www.educacao.pr.gov.br/",
       "modality": "aberta",
-      "epgId": "TVSenado.br",
-      "accessStatus": "pending_review",
-      "note": "Identificar embed autorizado ou cessão explícita antes de habilitar reprodução interna (streams iptv-org são HTTP-only).",
+      "epgId": null,
+      "accessStatus": "unavailable",
+      "note": "Catalogado na base iptv-org sem stream ativo (streams=0).",
       "sources": [
         "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
+        "MCom SCR / Curadoria Regional PR"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "tv-brasil",
-      "feedId": "BR-DF",
-      "iptvOrgId": "TVBrasil.br",
-      "name": "TV Brasil (EBC)",
+      "channelId": "band-curitiba",
+      "feedId": "BR-PR",
+      "iptvOrgId": "BandCuritiba.br",
+      "name": "Band Curitiba",
       "aliases": [],
       "country": "BR",
-      "state": "DF",
-      "city": "Brasília",
+      "state": "PR",
+      "city": "Curitiba",
+      "category": "Paraná (Regional)",
+      "languages": [
+        "por"
+      ],
+      "network": "Band",
+      "website": "https://www.band.uol.com.br/ao-vivo",
+      "modality": "aberta",
+      "epgId": "BandCuritiba.br",
+      "accessStatus": "official_link",
+      "note": null,
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "MCom SCR / Curadoria Regional PR"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "bandsports",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "BandSports.br",
+      "name": "BandSports",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Band",
+      "website": "https://bandsports.band.uol.com.br/",
+      "modality": "cabo",
+      "epgId": "BandSports.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal esportivo por assinatura (operadoras / Bandplay). Acesso exclusivamente no serviço oficial.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "canal-futura",
+      "feedId": "BR-RJ",
+      "iptvOrgId": "CanalFutura.br",
+      "name": "Canal Futura",
+      "aliases": [],
+      "country": "BR",
+      "state": "RJ",
+      "city": "Rio de Janeiro",
       "category": "Cultura & Educação",
       "languages": [
         "por"
       ],
-      "network": "EBC",
-      "website": "https://tvbrasil.ebc.com.br/webtv",
+      "network": "Fundação Roberto Marinho",
+      "website": "https://www.futura.org.br/",
       "modality": "aberta",
-      "epgId": "TVBrasil.br",
-      "accessStatus": "pending_review",
-      "note": "Disponibilidade aberta oficial confirmada; integração interna condicionada à permissão específica de player.",
+      "epgId": "CanalFutura.br",
+      "accessStatus": "official_link",
+      "note": null,
       "sources": [
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "canal-gov",
-      "feedId": "BR-DF",
-      "iptvOrgId": "CanalGov.br",
-      "name": "Canal Gov (EBC)",
-      "aliases": [],
-      "country": "BR",
-      "state": "DF",
-      "city": "Brasília",
-      "category": "Legislativo & Público",
-      "languages": [
-        "por"
-      ],
-      "network": "EBC",
-      "website": "https://agenciagov.ebc.com.br/",
-      "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "pending_review",
-      "note": "Rede pública EBC; validar política oficial de embed/reprodução antes de ativar player.",
-      "sources": [
-        "iptv-org/api (channels.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "canal-educacao",
-      "feedId": "BR-DF",
-      "iptvOrgId": "CanalEducacao.br",
-      "name": "Canal Educação",
-      "aliases": [],
-      "country": "BR",
-      "state": "DF",
-      "city": "Brasília",
-      "category": "Cultura & Educação",
-      "languages": [
-        "por"
-      ],
-      "network": "MEC / EBC",
-      "website": "https://www.gov.br/mec/pt-br/canal-educacao",
-      "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "pending_review",
-      "note": "Rede pública MEC/EBC; aguardando confirmação de player/embed autorizado.",
-      "sources": [
-        "iptv-org/api (channels.json)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
@@ -193,80 +1411,291 @@
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "tv-assembleia-pr",
-      "feedId": "BR-PR",
-      "iptvOrgId": "TVAssembleiaParana.br",
-      "name": "TV Assembleia Paraná",
+      "channelId": "cazetv",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "CazeTV.br",
+      "name": "CazéTV",
       "aliases": [],
       "country": "BR",
-      "state": "PR",
-      "city": "Curitiba",
-      "category": "Paraná (Regional)",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
       "languages": [
         "por"
       ],
-      "network": "ALEP",
-      "website": "https://www.assembleia.pr.leg.br/comunicacao/tv-assembleia",
-      "modality": "aberta",
+      "network": "LiveMode",
+      "website": "https://www.livemode.com/cazetv",
+      "modality": "FAST",
       "epgId": null,
-      "accessStatus": "pending_review",
-      "note": "Emissora legislativa do Paraná; validar embed oficial quando disponibilizado.",
+      "accessStatus": "unavailable",
+      "note": "Listado na blocklist oficial do iptv-org (motivo: dmca). Reprodução bloqueada.",
       "sources": [
-        "iptv-org/api (channels.json)",
-        "MCom SCR / Curadoria Regional PR"
+        "iptv-org/api (channels.json)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "tv-parana-turismo",
-      "feedId": "BR-PR",
-      "iptvOrgId": "TVParanaTurismo.br",
-      "name": "TV Paraná Turismo",
+      "channelId": "combate",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "Combate.br",
+      "name": "Combate",
       "aliases": [],
       "country": "BR",
-      "state": "PR",
-      "city": "Curitiba",
-      "category": "Paraná (Regional)",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
       "languages": [
         "por"
       ],
-      "network": "Governo do Paraná",
-      "website": "https://www.parana.pr.gov.br/",
-      "modality": "aberta",
-      "epgId": "TVParanaTurismo.br",
-      "accessStatus": "pending_review",
-      "note": "Emissora estadual do Paraná com distribuição digital oficial; validar integração autorizada.",
+      "network": "Globo / Combate",
+      "website": "https://combate.globo.com/",
+      "modality": "cabo",
+      "epgId": "Combate.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal pay-per-view por assinatura (Combate). Acesso exclusivamente no serviço oficial.",
       "sources": [
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)",
-        "MCom SCR / Curadoria Regional PR"
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "tv-cultura",
-      "feedId": "BR-SP",
-      "iptvOrgId": "TVCultura.br",
-      "name": "TV Cultura",
+      "channelId": "espn-brasil",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "ESPN.br",
+      "name": "ESPN Brasil",
       "aliases": [
-        "TV Cultura Nacional",
-        "Cultura"
+        "ESPN Brasil"
+      ],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Disney / ESPN",
+      "website": "https://www.espn.com.br/",
+      "modality": "cabo",
+      "epgId": "ESPN.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal esportivo por assinatura (Disney+ / operadoras). Acesso exclusivamente no serviço oficial.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "globonews",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "GloboNews.br",
+      "name": "GloboNews",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Globo",
+      "website": "https://globoplay.globo.com/globonews/",
+      "modality": "cabo",
+      "epgId": "GloboNews.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal por assinatura (Globoplay + Canais / operadoras). Autenticação e contratação ocorrem no serviço oficial.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "gloob",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "Gloob.br",
+      "name": "Gloob",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Globo",
+      "website": "https://globoplay.globo.com/gloob/",
+      "modality": "cabo",
+      "epgId": "Gloob.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal infantil por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "gnt",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "GNT.br",
+      "name": "GNT",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Globo",
+      "website": "https://globoplay.globo.com/gnt/",
+      "modality": "cabo",
+      "epgId": "GNT.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "jovem-pan-news",
+      "feedId": "BR-SP",
+      "iptvOrgId": "JovemPanNews.br",
+      "name": "Jovem Pan News",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": "Jovem Pan",
+      "website": "https://jovempan.com.br/",
+      "modality": "cabo",
+      "epgId": "JovemPanNews.br",
+      "accessStatus": "official_link",
+      "note": null,
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "multishow",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "Multishow.br",
+      "name": "Multishow",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Globo",
+      "website": "https://globoplay.globo.com/multishow/",
+      "modality": "cabo",
+      "epgId": "Multishow.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "premiere-clubes",
+      "feedId": "BR-NAT",
+      "iptvOrgId": "PremiereClubes.br",
+      "name": "Premiere Clubes",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV por Assinatura",
+      "languages": [
+        "por"
+      ],
+      "network": "Globo / Premiere",
+      "website": "https://premiere.globo.com/",
+      "modality": "cabo",
+      "epgId": "PremiereClubes.br",
+      "accessStatus": "subscription_required",
+      "note": "Canal pay-per-view por assinatura (Premiere). Sem reprodução direta no Vito IPTV.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "record-tv",
+      "feedId": "BR-SP",
+      "iptvOrgId": "Record.br",
+      "name": "Record",
+      "aliases": [
+        "RecordTV",
+        "Rede Record",
+        "TV Record"
       ],
       "country": "BR",
       "state": "SP",
       "city": "São Paulo",
-      "category": "Cultura & Educação",
+      "category": "Abertas & Regionais",
       "languages": [
         "por"
       ],
-      "network": "Fundação Padre Anchieta",
-      "website": "https://culturaplay.tvcultura.com.br/",
+      "network": "Record",
+      "website": "https://www.playplus.com/",
       "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "pending_review",
-      "note": "Link oficial Cultura Play; direitos de conteúdos licenciados variam por programa.",
+      "epgId": "Record.br",
+      "accessStatus": "official_link",
+      "note": null,
       "sources": [
-        "iptv-org/api (channels.json)"
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "rede-massa-pr",
+      "feedId": "BR-PR",
+      "iptvOrgId": "RedeMassa.br",
+      "name": "Rede Massa (SBT PR)",
+      "aliases": [],
+      "country": "BR",
+      "state": "PR",
+      "city": "Curitiba",
+      "category": "Paraná (Regional)",
+      "languages": [
+        "por"
+      ],
+      "network": "SBT / Rede Massa",
+      "website": "https://redemassa.com.br/",
+      "modality": "aberta",
+      "epgId": "RedeMassa.br",
+      "accessStatus": "official_link",
+      "note": null,
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
+        "MCom SCR / Curadoria Regional PR"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
@@ -287,32 +1716,6 @@
       "website": "https://globoplay.globo.com/agora-na-tv/",
       "modality": "aberta",
       "epgId": "RPCTVCuritiba.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "MCom SCR / Curadoria Regional PR"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "rpc-tv-maringa",
-      "feedId": "BR-PR",
-      "iptvOrgId": "RPCTVMaringa.br",
-      "name": "RPC TV Maringá",
-      "aliases": [],
-      "country": "BR",
-      "state": "PR",
-      "city": "Maringá",
-      "category": "Paraná (Regional)",
-      "languages": [
-        "por"
-      ],
-      "network": "Globo / RPC",
-      "website": "https://globoplay.globo.com/agora-na-tv/",
-      "modality": "aberta",
-      "epgId": "RPCTVMaringa.br",
       "accessStatus": "official_link",
       "note": null,
       "sources": [
@@ -349,277 +1752,28 @@
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "band-curitiba",
+      "channelId": "rpc-tv-maringa",
       "feedId": "BR-PR",
-      "iptvOrgId": "BandCuritiba.br",
-      "name": "Band Curitiba",
+      "iptvOrgId": "RPCTVMaringa.br",
+      "name": "RPC TV Maringá",
       "aliases": [],
       "country": "BR",
       "state": "PR",
-      "city": "Curitiba",
+      "city": "Maringá",
       "category": "Paraná (Regional)",
       "languages": [
         "por"
       ],
-      "network": "Band",
-      "website": "https://www.band.uol.com.br/ao-vivo",
+      "network": "Globo / RPC",
+      "website": "https://globoplay.globo.com/agora-na-tv/",
       "modality": "aberta",
-      "epgId": "BandCuritiba.br",
+      "epgId": "RPCTVMaringa.br",
       "accessStatus": "official_link",
       "note": null,
       "sources": [
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "rede-massa-pr",
-      "feedId": "BR-PR",
-      "iptvOrgId": "RedeMassa.br",
-      "name": "Rede Massa (SBT PR)",
-      "aliases": [],
-      "country": "BR",
-      "state": "PR",
-      "city": "Curitiba",
-      "category": "Paraná (Regional)",
-      "languages": [
-        "por"
-      ],
-      "network": "SBT / Rede Massa",
-      "website": "https://redemassa.com.br/",
-      "modality": "aberta",
-      "epgId": "RedeMassa.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "MCom SCR / Curadoria Regional PR"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "redetv-parana",
-      "feedId": "BR-PR",
-      "iptvOrgId": "RedeTVParana.br",
-      "name": "RedeTV! Paraná",
-      "aliases": [],
-      "country": "BR",
-      "state": "PR",
-      "city": "Curitiba",
-      "category": "Paraná (Regional)",
-      "languages": [
-        "por"
-      ],
-      "network": "RedeTV!",
-      "website": "https://www.redetvparana.com.br/",
-      "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "MCom SCR / Curadoria Regional PR"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "catve-2-pr",
-      "feedId": "BR-PR",
-      "iptvOrgId": "Catve2.br",
-      "name": "Catve 2",
-      "aliases": [],
-      "country": "BR",
-      "state": "PR",
-      "city": "Cascavel",
-      "category": "Paraná (Regional)",
-      "languages": [
-        "por"
-      ],
-      "network": "Catve",
-      "website": "https://catve.com/",
-      "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "MCom SCR / Curadoria Regional PR"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "catve-master-tv-pr",
-      "feedId": "BR-PR",
-      "iptvOrgId": "CatveMasterTV.br",
-      "name": "Catve Master TV",
-      "aliases": [],
-      "country": "BR",
-      "state": "PR",
-      "city": "Cascavel",
-      "category": "Paraná (Regional)",
-      "languages": [
-        "por"
-      ],
-      "network": "Catve",
-      "website": "https://catve.com/",
-      "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "MCom SCR / Curadoria Regional PR"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "cultura-fast",
-      "feedId": "BR-SP",
-      "iptvOrgId": "CulturaFast.br",
-      "name": "Cultura Fast",
-      "aliases": [],
-      "country": "BR",
-      "state": "SP",
-      "city": "São Paulo",
-      "category": "Variedades & FAST",
-      "languages": [
-        "por"
-      ],
-      "network": "TV Cultura",
-      "website": "https://culturaplay.tvcultura.com.br/",
-      "modality": "FAST",
-      "epgId": null,
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "rede-minas",
-      "feedId": "BR-MG",
-      "iptvOrgId": "RedeMinas.br",
-      "name": "Rede Minas",
-      "aliases": [],
-      "country": "BR",
-      "state": "MG",
-      "city": "Belo Horizonte",
-      "category": "Cultura & Educação",
-      "languages": [
-        "por"
-      ],
-      "network": "EMC / Rede Minas",
-      "website": "https://redeminas.tv/",
-      "modality": "aberta",
-      "epgId": "RedeMinas.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "tve-rs",
-      "feedId": "BR-RS",
-      "iptvOrgId": "TVERS.br",
-      "name": "TVE RS",
-      "aliases": [],
-      "country": "BR",
-      "state": "RS",
-      "city": "Porto Alegre",
-      "category": "Cultura & Educação",
-      "languages": [
-        "por"
-      ],
-      "network": "TVE RS",
-      "website": "https://www.tve.com.br/",
-      "modality": "aberta",
-      "epgId": "TVERS.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "canal-futura",
-      "feedId": "BR-RJ",
-      "iptvOrgId": "CanalFutura.br",
-      "name": "Canal Futura",
-      "aliases": [],
-      "country": "BR",
-      "state": "RJ",
-      "city": "Rio de Janeiro",
-      "category": "Cultura & Educação",
-      "languages": [
-        "por"
-      ],
-      "network": "Fundação Roberto Marinho",
-      "website": "https://www.futura.org.br/",
-      "modality": "aberta",
-      "epgId": "CanalFutura.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "sbt-nacional",
-      "feedId": "BR-SP",
-      "iptvOrgId": "SBTNacional.br",
-      "name": "SBT Nacional",
-      "aliases": [],
-      "country": "BR",
-      "state": "SP",
-      "city": "Osasco",
-      "category": "Abertas & Regionais",
-      "languages": [
-        "por"
-      ],
-      "network": "SBT",
-      "website": "https://www.sbt.com.br/ao-vivo",
-      "modality": "aberta",
-      "epgId": "SBTNacional.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "sbt-news",
-      "feedId": "BR-SP",
-      "iptvOrgId": "SBTNews.br",
-      "name": "SBT News",
-      "aliases": [],
-      "country": "BR",
-      "state": "SP",
-      "city": "São Paulo",
-      "category": "Notícias",
-      "languages": [
-        "por"
-      ],
-      "network": "SBT",
-      "website": "https://sbtnews.sbt.com.br/",
-      "modality": "FAST",
-      "epgId": null,
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
@@ -648,396 +1802,27 @@
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "record-tv",
+      "channelId": "sbt-nacional",
       "feedId": "BR-SP",
-      "iptvOrgId": "Record.br",
-      "name": "Record",
-      "aliases": [
-        "RecordTV",
-        "Rede Record",
-        "TV Record"
-      ],
+      "iptvOrgId": "SBTNacional.br",
+      "name": "SBT Nacional",
+      "aliases": [],
       "country": "BR",
       "state": "SP",
-      "city": "São Paulo",
+      "city": "Osasco",
       "category": "Abertas & Regionais",
       "languages": [
         "por"
       ],
-      "network": "Record",
-      "website": "https://www.playplus.com/",
+      "network": "SBT",
+      "website": "https://www.sbt.com.br/ao-vivo",
       "modality": "aberta",
-      "epgId": "Record.br",
+      "epgId": "SBTNacional.br",
       "accessStatus": "official_link",
       "note": null,
       "sources": [
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "record-news",
-      "feedId": "BR-SP",
-      "iptvOrgId": "RecordNews.br",
-      "name": "Record News",
-      "aliases": [],
-      "country": "BR",
-      "state": "SP",
-      "city": "São Paulo",
-      "category": "Notícias",
-      "languages": [
-        "por"
-      ],
-      "network": "Record",
-      "website": "https://noticias.r7.com/record-news/",
-      "modality": "aberta",
-      "epgId": "RecordNews.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "cnn-brasil",
-      "feedId": "BR-SP",
-      "iptvOrgId": "CNNBrasil.br",
-      "name": "CNN Brasil",
-      "aliases": [],
-      "country": "BR",
-      "state": "SP",
-      "city": "São Paulo",
-      "category": "Notícias",
-      "languages": [
-        "por"
-      ],
-      "network": "CNN Brasil",
-      "website": "https://www.cnnbrasil.com.br/ao-vivo/",
-      "modality": "cabo",
-      "epgId": "CNNBrasil.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "jovem-pan-news",
-      "feedId": "BR-SP",
-      "iptvOrgId": "JovemPanNews.br",
-      "name": "Jovem Pan News",
-      "aliases": [],
-      "country": "BR",
-      "state": "SP",
-      "city": "São Paulo",
-      "category": "Notícias",
-      "languages": [
-        "por"
-      ],
-      "network": "Jovem Pan",
-      "website": "https://jovempan.com.br/",
-      "modality": "cabo",
-      "epgId": "JovemPanNews.br",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "dw-english",
-      "feedId": "DE-NAT",
-      "iptvOrgId": "DW.de",
-      "name": "DW (Deutsche Welle)",
-      "aliases": [
-        "Deutsche Welle"
-      ],
-      "country": "DE",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "eng",
-        "deu"
-      ],
-      "network": "DW",
-      "website": "https://www.dw.com/en/live-tv/channel-english",
-      "modality": "aberta",
-      "epgId": "DW.de",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "france-24",
-      "feedId": "FR-NAT",
-      "iptvOrgId": "France24.fr",
-      "name": "France 24",
-      "aliases": [],
-      "country": "FR",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "fra",
-        "eng"
-      ],
-      "network": "France Médias Monde",
-      "website": "https://www.france24.com/en/live",
-      "modality": "aberta",
-      "epgId": "France24.fr",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "nhk-world-japan",
-      "feedId": "JP-NAT",
-      "iptvOrgId": "NHKWorldJapan.jp",
-      "name": "NHK World-Japan",
-      "aliases": [
-        "NHK World"
-      ],
-      "country": "JP",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "eng",
-        "jpn"
-      ],
-      "network": "NHK",
-      "website": "https://www3.nhk.or.jp/nhkworld/en/live/",
-      "modality": "aberta",
-      "epgId": "NHKWorldJapan.jp",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "al-jazeera",
-      "feedId": "QA-NAT",
-      "iptvOrgId": "AlJazeera.qa",
-      "name": "Al Jazeera",
-      "aliases": [],
-      "country": "QA",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "ara",
-        "eng"
-      ],
-      "network": "Al Jazeera Media Network",
-      "website": "https://www.aljazeera.com/live",
-      "modality": "aberta",
-      "epgId": "AlJazeera.qa",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "euronews-pt",
-      "feedId": "FR-NAT",
-      "iptvOrgId": "EuronewsPortuguese.fr",
-      "name": "Euronews Português",
-      "aliases": [
-        "Euronews PT"
-      ],
-      "country": "FR",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "por"
-      ],
-      "network": "Euronews",
-      "website": "https://pt.euronews.com/live",
-      "modality": "FAST",
-      "epgId": "EuronewsPortuguese.fr",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "euronews-en",
-      "feedId": "FR-NAT",
-      "iptvOrgId": "EuronewsEnglish.fr",
-      "name": "Euronews English",
-      "aliases": [],
-      "country": "FR",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "eng"
-      ],
-      "network": "Euronews",
-      "website": "https://www.euronews.com/live",
-      "modality": "FAST",
-      "epgId": "EuronewsEnglish.fr",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "bloomberg-tv",
-      "feedId": "US-NAT",
-      "iptvOrgId": "BloombergTV.us",
-      "name": "Bloomberg TV",
-      "aliases": [
-        "Bloomberg Business Television"
-      ],
-      "country": "US",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "eng"
-      ],
-      "network": "Bloomberg",
-      "website": "https://www.bloomberg.com/live/us/btv",
-      "modality": "FAST",
-      "epgId": "BloombergTV.us",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "red-bull-tv-fast",
-      "feedId": "AT-NAT",
-      "iptvOrgId": "RedBullTV.at",
-      "name": "Red Bull TV (FAST)",
-      "aliases": [],
-      "country": "AT",
-      "state": null,
-      "city": null,
-      "category": "Esportes",
-      "languages": [
-        "eng"
-      ],
-      "network": "Red Bull",
-      "website": "https://www.redbull.com/int-en/live-events",
-      "modality": "FAST",
-      "epgId": "RedBullTV.at",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "abc-news-live-fast",
-      "feedId": "US-NAT",
-      "iptvOrgId": "ABCNewsLive.us",
-      "name": "ABC News Live (FAST)",
-      "aliases": [],
-      "country": "US",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "eng"
-      ],
-      "network": "ABC News",
-      "website": "https://abcnews.go.com/Live",
-      "modality": "FAST",
-      "epgId": "ABCNewsLive.us",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "rtp-africa",
-      "feedId": "PT-NAT",
-      "iptvOrgId": "RTPAfrica.pt",
-      "name": "RTP África",
-      "aliases": [],
-      "country": "PT",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "por"
-      ],
-      "network": "RTP",
-      "website": "https://www.rtp.pt/play/direto/rtpafrica",
-      "modality": "aberta",
-      "epgId": "RTPAfrica.pt",
-      "accessStatus": "official_link",
-      "note": null,
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "globonews",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "GloboNews.br",
-      "name": "GloboNews",
-      "aliases": [],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
-      "languages": [
-        "por"
-      ],
-      "network": "Globo",
-      "website": "https://globoplay.globo.com/globonews/",
-      "modality": "cabo",
-      "epgId": "GloboNews.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal por assinatura (Globoplay + Canais / operadoras). Autenticação e contratação ocorrem no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
@@ -1094,235 +1879,51 @@
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "premiere-clubes",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "PremiereClubes.br",
-      "name": "Premiere Clubes",
+      "channelId": "tv-assembleia-pr",
+      "feedId": "BR-PR",
+      "iptvOrgId": "TVAssembleiaParana.br",
+      "name": "TV Assembleia Paraná",
       "aliases": [],
       "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
+      "state": "PR",
+      "city": "Curitiba",
+      "category": "Paraná (Regional)",
       "languages": [
         "por"
       ],
-      "network": "Globo / Premiere",
-      "website": "https://premiere.globo.com/",
-      "modality": "cabo",
-      "epgId": "PremiereClubes.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal pay-per-view por assinatura (Premiere). Sem reprodução direta no Vito IPTV.",
+      "network": "ALEP",
+      "website": "https://www.assembleia.pr.leg.br/comunicacao/tv-assembleia",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "pending_review",
+      "note": "Emissora legislativa do Paraná; validar embed oficial quando disponibilizado.",
       "sources": [
         "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
+        "MCom SCR / Curadoria Regional PR"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "combate",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "Combate.br",
-      "name": "Combate",
+      "channelId": "tv-camara-2",
+      "feedId": "BR-DF",
+      "iptvOrgId": "TVCamara2.br",
+      "name": "TV Câmara 2",
       "aliases": [],
       "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
+      "state": "DF",
+      "city": "Brasília",
+      "category": "Legislativo & Público",
       "languages": [
         "por"
       ],
-      "network": "Globo / Combate",
-      "website": "https://combate.globo.com/",
-      "modality": "cabo",
-      "epgId": "Combate.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal pay-per-view por assinatura (Combate). Acesso exclusivamente no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "gnt",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "GNT.br",
-      "name": "GNT",
-      "aliases": [],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
-      "languages": [
-        "por"
-      ],
-      "network": "Globo",
-      "website": "https://globoplay.globo.com/gnt/",
-      "modality": "cabo",
-      "epgId": "GNT.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "multishow",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "Multishow.br",
-      "name": "Multishow",
-      "aliases": [],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
-      "languages": [
-        "por"
-      ],
-      "network": "Globo",
-      "website": "https://globoplay.globo.com/multishow/",
-      "modality": "cabo",
-      "epgId": "Multishow.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "gloob",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "Gloob.br",
-      "name": "Gloob",
-      "aliases": [],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
-      "languages": [
-        "por"
-      ],
-      "network": "Globo",
-      "website": "https://globoplay.globo.com/gloob/",
-      "modality": "cabo",
-      "epgId": "Gloob.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal infantil por assinatura (Globoplay + Canais / operadoras). Acesso exclusivamente no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "bandsports",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "BandSports.br",
-      "name": "BandSports",
-      "aliases": [],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
-      "languages": [
-        "por"
-      ],
-      "network": "Band",
-      "website": "https://bandsports.band.uol.com.br/",
-      "modality": "cabo",
-      "epgId": "BandSports.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal esportivo por assinatura (operadoras / Bandplay). Acesso exclusivamente no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "espn-brasil",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "ESPN.br",
-      "name": "ESPN Brasil",
-      "aliases": [
-        "ESPN Brasil"
-      ],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "TV por Assinatura",
-      "languages": [
-        "por"
-      ],
-      "network": "Disney / ESPN",
-      "website": "https://www.espn.com.br/",
-      "modality": "cabo",
-      "epgId": "ESPN.br",
-      "accessStatus": "subscription_required",
-      "note": "Canal esportivo por assinatura (Disney+ / operadoras). Acesso exclusivamente no serviço oficial.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)",
-        "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "cazetv",
-      "feedId": "BR-NAT",
-      "iptvOrgId": "CazeTV.br",
-      "name": "CazéTV",
-      "aliases": [],
-      "country": "BR",
-      "state": null,
-      "city": null,
-      "category": "Esportes",
-      "languages": [
-        "por"
-      ],
-      "network": "LiveMode",
-      "website": "https://www.livemode.com/cazetv",
-      "modality": "FAST",
+      "network": "Câmara dos Deputados",
+      "website": "https://www.camara.leg.br/tv",
+      "modality": "aberta",
       "epgId": null,
       "accessStatus": "unavailable",
-      "note": "Listado na blocklist oficial do iptv-org (motivo: dmca). Reprodução bloqueada.",
+      "note": "Sem stream ativo no iptv-org; manifesto secundário da Câmara dos Deputados retornou HTTP 404.",
       "sources": [
         "iptv-org/api (channels.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "sky-news-uk",
-      "feedId": "GB-NAT",
-      "iptvOrgId": "SkyNews.uk",
-      "name": "Sky News UK",
-      "aliases": [],
-      "country": "GB",
-      "state": null,
-      "city": null,
-      "category": "Internacional & FAST",
-      "languages": [
-        "eng"
-      ],
-      "network": "Sky",
-      "website": "https://news.sky.com/",
-      "modality": "aberta",
-      "epgId": "SkyNews.uk",
-      "accessStatus": "unavailable",
-      "note": "Listado na blocklist oficial do iptv-org (motivo: dmca). Reprodução bloqueada.",
-      "sources": [
-        "iptv-org/api (channels.json)",
-        "iptv-org/api (guides.json)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
@@ -1352,34 +1953,10 @@
       "updatedAt": "2027-01-01T14:45:00Z"
     },
     {
-      "channelId": "tv-camara-2",
-      "feedId": "BR-DF",
-      "iptvOrgId": "TVCamara2.br",
-      "name": "TV Câmara 2",
-      "aliases": [],
-      "country": "BR",
-      "state": "DF",
-      "city": "Brasília",
-      "category": "Legislativo & Público",
-      "languages": [
-        "por"
-      ],
-      "network": "Câmara dos Deputados",
-      "website": "https://www.camara.leg.br/tv",
-      "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "unavailable",
-      "note": "Sem stream ativo no iptv-org; manifesto secundário da Câmara dos Deputados retornou HTTP 404.",
-      "sources": [
-        "iptv-org/api (channels.json)"
-      ],
-      "updatedAt": "2027-01-01T14:45:00Z"
-    },
-    {
-      "channelId": "aula-parana",
+      "channelId": "tv-parana-turismo",
       "feedId": "BR-PR",
-      "iptvOrgId": "AulaParana.br",
-      "name": "Aula Paraná",
+      "iptvOrgId": "TVParanaTurismo.br",
+      "name": "TV Paraná Turismo",
       "aliases": [],
       "country": "BR",
       "state": "PR",
@@ -1388,15 +1965,41 @@
       "languages": [
         "por"
       ],
-      "network": "SEED-PR",
-      "website": "https://www.educacao.pr.gov.br/",
+      "network": "Governo do Paraná",
+      "website": "https://www.parana.pr.gov.br/",
       "modality": "aberta",
-      "epgId": null,
-      "accessStatus": "unavailable",
-      "note": "Catalogado na base iptv-org sem stream ativo (streams=0).",
+      "epgId": "TVParanaTurismo.br",
+      "accessStatus": "pending_review",
+      "note": "Emissora estadual do Paraná com distribuição digital oficial; validar integração autorizada.",
       "sources": [
         "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "euronews-en",
+      "feedId": "FR-NAT",
+      "iptvOrgId": "EuronewsEnglish.fr",
+      "name": "Euronews English",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "Euronews",
+      "website": "https://www.euronews.com/live",
+      "modality": "FAST",
+      "epgId": "EuronewsEnglish.fr",
+      "accessStatus": "official_link",
+      "note": null,
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)"
       ],
       "updatedAt": "2027-01-01T14:45:00Z"
     },
@@ -1419,6 +2022,56 @@
       "epgId": "NASATV.us",
       "accessStatus": "unavailable",
       "note": "Canal linear legado sem stream HLS ativo no iptv-org; substituído oficialmente pela plataforma NASA+.",
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "rtp-africa",
+      "feedId": "PT-NAT",
+      "iptvOrgId": "RTPAfrica.pt",
+      "name": "RTP África",
+      "aliases": [],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "por"
+      ],
+      "network": "RTP",
+      "website": "https://www.rtp.pt/play/direto/rtpafrica",
+      "modality": "aberta",
+      "epgId": "RTPAfrica.pt",
+      "accessStatus": "official_link",
+      "note": null,
+      "sources": [
+        "iptv-org/api (channels.json)",
+        "iptv-org/api (guides.json)"
+      ],
+      "updatedAt": "2027-01-01T14:45:00Z"
+    },
+    {
+      "channelId": "sky-news-uk",
+      "feedId": "GB-NAT",
+      "iptvOrgId": "SkyNews.uk",
+      "name": "Sky News UK",
+      "aliases": [],
+      "country": "GB",
+      "state": null,
+      "city": null,
+      "category": "Internacional & FAST",
+      "languages": [
+        "eng"
+      ],
+      "network": "Sky",
+      "website": "https://news.sky.com/",
+      "modality": "aberta",
+      "epgId": "SkyNews.uk",
+      "accessStatus": "unavailable",
+      "note": "Listado na blocklist oficial do iptv-org (motivo: dmca). Reprodução bloqueada.",
       "sources": [
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
