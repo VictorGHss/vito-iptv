@@ -204,6 +204,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
               <img
                 src={artUrl}
                 alt={detail.title}
+                referrerPolicy="no-referrer"
                 onError={() => setImgFailed(true)}
                 className="h-full w-full object-cover"
               />

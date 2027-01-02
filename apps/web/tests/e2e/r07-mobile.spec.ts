@@ -2,7 +2,7 @@ import { devices, expect, test, webkit } from '@playwright/test';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
 
-const screenshots = path.resolve('../../artifacts/r07');
+const screenshots = path.resolve('../../artifacts/r08/r07-mobile');
 const profiles = [
   { name: 'iphone-320', profile: devices['iPhone SE'], width: 320, height: 568 },
   { name: 'iphone-390', profile: devices['iPhone 13'], width: 390, height: 844 },
@@ -12,7 +12,9 @@ const profiles = [
 for (const { name, profile, width, height } of profiles) {
   test(`R07 ${name} safe areas, busca e rotação`, async ({ browser, baseURL }) => {
     const useWebKit = process.env.R07_WEBKIT === '1' && name.startsWith('iphone');
-    const engine = useWebKit ? await webkit.launch({ executablePath: webkit.executablePath(), args: [] }) : browser;
+    const engine = useWebKit
+      ? await webkit.launch({ executablePath: process.env.WEBKIT_PATH || webkit.executablePath(), args: [] })
+      : browser;
     const { defaultBrowserType: _, ...options } = profile;
     const context = await engine.newContext({ ...options, baseURL, viewport: { width, height } });
     try {
@@ -56,19 +58,20 @@ for (const { name, profile, width, height } of profiles) {
   });
 }
 
-test('R07 ativa o cache novo e remove apenas caches antigos do Vito IPTV', async ({ page, baseURL }) => {
+test('R08 ativa o cache novo e remove apenas caches antigos do Vito IPTV', async ({ page, baseURL }) => {
   await page.route('https://fonts.googleapis.com/**', (route) => route.fulfill({ contentType: 'text/css', body: '' }));
-  await page.route('**/blank-r07', (route) => route.fulfill({ contentType: 'text/html', body: '<title>R07</title>' }));
-  await page.goto(`${baseURL}/blank-r07`);
+  await page.route('**/blank-r08', (route) => route.fulfill({ contentType: 'text/html', body: '<title>R08</title>' }));
+  await page.goto(`${baseURL}/blank-r08`);
   await page.evaluate(async () => {
     await caches.open('vito-iptv-shell-v1');
+    await caches.open('vito-iptv-shell-r07');
     await caches.open('outro-app');
   });
   await page.goto('/');
   await expect.poll(() => page.evaluate(async () => {
     const keys = await caches.keys();
     return Boolean(navigator.serviceWorker.controller) &&
-      keys.includes('vito-iptv-shell-r07') && keys.includes('outro-app') &&
-      !keys.includes('vito-iptv-shell-v1');
+      keys.includes('vito-iptv-shell-r08') && keys.includes('outro-app') &&
+      !keys.includes('vito-iptv-shell-v1') && !keys.includes('vito-iptv-shell-r07');
   })).toBe(true);
 });

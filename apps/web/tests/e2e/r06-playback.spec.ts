@@ -4,11 +4,11 @@ import path from 'node:path';
 
 const fixtureDir = path.resolve('tests/fixtures/hls');
 const fixtureHost = 'https://vito-fixture.com';
-const r06Artifacts = path.resolve('../../artifacts/r07');
+const r08Artifacts = path.resolve('../../artifacts/r08');
 
 async function saveMeasurements(name: string, measurements: unknown): Promise<void> {
-  await fs.mkdir(r06Artifacts, { recursive: true });
-  await fs.writeFile(path.join(r06Artifacts, name), `${JSON.stringify(measurements, null, 2)}\n`);
+  await fs.mkdir(r08Artifacts, { recursive: true });
+  await fs.writeFile(path.join(r08Artifacts, name), `${JSON.stringify(measurements, null, 2)}\n`);
 }
 
 async function interceptFixture(page: Page): Promise<void> {
@@ -34,7 +34,8 @@ async function interceptFixture(page: Page): Promise<void> {
 }
 
 async function importFixturePlaylist(page: Page): Promise<void> {
-  await page.getByRole('button', { name: /Minhas Listas/ }).click();
+  // Desktop uses "Minhas Listas", TV 10-foot shell uses "Listas (0)"
+  await page.getByRole('button', { name: /Minhas Listas|^Listas \(\d+\)$/ }).click();
   await page.getByRole('button', { name: 'Colar Texto M3U' }).click();
   await page.getByPlaceholder(/#EXTM3U/).fill(
     `#EXTM3U\n#EXTINF:-1 group-title="Teste",Fixture A\n${fixtureHost}/live/a.m3u8\n#EXTINF:-1 group-title="Teste",Fixture B\n${fixtureHost}/live/b.m3u8`,
@@ -112,8 +113,11 @@ test('HLS reproduz em modo TV e D-pad sem erro de layout', async ({ page }) => {
   const channelA = page.getByRole('button', { name: /Fixture A/ });
   const channelB = page.getByRole('button', { name: /Fixture B/ });
   await channelA.focus();
+  await expect(channelA).toBeFocused();
+  await page.waitForTimeout(120);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator(':focus')).toBeVisible();
+  await expect(channelB).toBeFocused();
+  await page.waitForTimeout(120);
   await page.keyboard.press('ArrowLeft');
   await expect(channelA).toBeFocused();
   await channelA.click();
@@ -160,6 +164,8 @@ test('origens HLS aprovadas não ficam em carregamento infinito no navegador', a
   });
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
+  // R08 defaults to home; navigate to TV ao Vivo before searching channels
+  await page.getByRole('button', { name: 'TV ao Vivo', exact: true }).click();
   const directPlayButtons = page.getByRole('button', { name: 'Assistir Agora', exact: true });
   await expect(directPlayButtons.first()).toBeVisible();
 
@@ -182,7 +188,7 @@ test('origens HLS aprovadas não ficam em carregamento infinito no navegador', a
       const end = await video.evaluate((node: HTMLVideoElement) => node.currentTime);
       measurements.push({ channel: channelName, state, videoWidth, readyState, startSeconds: start, endSeconds: end, advancedSeconds: end - start });
     } else {
-      const diagnostic = (await page.getByText(/CORS_BLOCKED|NETWORK_ERROR|NETWORK_TIMEOUT|SOURCE_UNAVAILABLE/).textContent())?.trim() ?? 'error shown';
+      const diagnostic = (await page.getByText(/CORS_BLOCKED|NETWORK_ERROR|NETWORK_TIMEOUT|SOURCE_UNAVAILABLE/).first().textContent())?.trim() ?? 'error shown';
       measurements.push({ channel: channelName, state, videoWidth, readyState, diagnostic, requestFailures: mediaRequestFailures.slice(failureStart).join('; ') });
     }
   }

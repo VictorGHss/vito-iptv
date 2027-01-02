@@ -62,7 +62,7 @@ export const CompactMediaCard: React.FC<CompactMediaCardProps> = ({
 
   return (
     <article
-      className={`vito-card flex min-w-0 flex-col overflow-hidden ${isActive ? 'vito-card--active' : ''} ${
+      className={`vito-card flex h-full min-w-0 flex-col overflow-hidden ${isActive ? 'vito-card--active' : ''} ${
         compact ? 'p-2' : 'p-3'
       }`}
     >
@@ -77,6 +77,7 @@ export const CompactMediaCard: React.FC<CompactMediaCardProps> = ({
             alt={item.title}
             loading="lazy"
             decoding="async"
+            referrerPolicy="no-referrer"
             onError={() => setImgFailed(true)}
             className={`h-full w-full ${isPoster ? 'object-cover' : 'object-contain p-3'}`}
           />

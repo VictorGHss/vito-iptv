@@ -54,7 +54,13 @@ function ensureNoriginInitialized(): void {
   if (noriginInitialized) return;
   // Run synchronously in this shell's render, before React mounts child
   // useFocusable effects. A parent useEffect runs too late for those effects.
-  init({ debug: false, visualDebug: false, throttle: 80, throttleKeypresses: true });
+  init({
+    debug: false,
+    visualDebug: false,
+    throttle: 80,
+    throttleKeypresses: true,
+    shouldFocusDOMNode: true,
+  });
   noriginInitialized = true;
 }
 
@@ -100,6 +106,9 @@ const TvMediaCard: React.FC<TvCardProps> = ({ item, focusKey, isActive, onSelect
       ref={ref}
       type="button"
       tabIndex={0}
+      onFocus={() => {
+        if (getCurrentFocusKey() !== focusKey) setFocus(focusKey);
+      }}
       onClick={() => onSelect(item)}
       className={`vito-card flex min-h-[150px] flex-col justify-between p-5 text-left ${
         focused ? 'vito-card--tv-focused' : isActive ? 'vito-card--active' : ''
@@ -135,8 +144,9 @@ interface TvHistoryCardProps {
 }
 
 const TvHistoryCard: React.FC<TvHistoryCardProps> = ({ entry, onSelect }) => {
+  const focusKey = `tv-hist-${entry.id}`;
   const { ref, focused } = useFocusable({
-    focusKey: `tv-hist-${entry.id}`,
+    focusKey,
     onEnterPress: () => onSelect(entry),
   });
   return (
@@ -144,6 +154,9 @@ const TvHistoryCard: React.FC<TvHistoryCardProps> = ({ entry, onSelect }) => {
       ref={ref}
       type="button"
       tabIndex={0}
+      onFocus={() => {
+        if (getCurrentFocusKey() !== focusKey) setFocus(focusKey);
+      }}
       onClick={() => onSelect(entry)}
       className={`vito-card flex flex-col p-5 text-left ${focused ? 'vito-card--tv-focused' : ''}`}
     >
@@ -170,10 +183,17 @@ interface TvNavButtonProps {
   readonly label: string;
   readonly focusKey: string;
   readonly active: boolean;
+  readonly autoWidth?: boolean;
   readonly onSelect: () => void;
 }
 
-const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSelect }) => {
+const TvNavButton: React.FC<TvNavButtonProps> = ({
+  label,
+  focusKey,
+  active,
+  autoWidth = false,
+  onSelect,
+}) => {
   const { ref, focused } = useFocusable({
     focusKey,
     onEnterPress: onSelect,
@@ -184,8 +204,11 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
       ref={ref}
       type="button"
       tabIndex={0}
+      onFocus={() => {
+        if (getCurrentFocusKey() !== focusKey) setFocus(focusKey);
+      }}
       onClick={onSelect}
-      className={`vito-nav-item mb-1.5 px-4 py-2.5 text-sm ${
+      className={`vito-nav-item ${autoWidth ? '!w-auto shrink-0 px-6' : 'mb-1.5 px-4'} py-2.5 text-sm ${
         focused
           ? 'vito-nav-item--focused'
           : active
@@ -390,17 +413,19 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
                   <p className="mt-2 font-mono text-sm text-slate-200">
                     {homeFeatured.category} • Reproduzível diretamente no app via HTTPS
                   </p>
-                  <div className="mt-5 flex gap-4">
+                  <div className="mt-5 flex flex-wrap gap-4">
                     <TvNavButton
                       label="▶ Assistir Agora"
                       focusKey="tv-hero-play"
                       active
+                      autoWidth
                       onSelect={() => rememberFocusAndRun(() => onPlayItem(homeFeatured))}
                     />
                     <TvNavButton
                       label="Explorar Addons"
                       focusKey="tv-hero-addons"
                       active={false}
+                      autoWidth
                       onSelect={() => onSelectWorkspaceTab('addons')}
                     />
                   </div>
