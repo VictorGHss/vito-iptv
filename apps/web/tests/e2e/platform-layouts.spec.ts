@@ -10,7 +10,7 @@ test('desktop catalog loads and paginates expanded metadata', async ({ page }) =
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await expect(page.getByText('VITO', { exact: false }).first()).toBeVisible();
-  await expect(page.locator('.vito-card')).toHaveCount(49);
+  await expect(page.locator('.vito-card')).toHaveCount(80);
   await page.getByRole('button', { name: 'Todos', exact: true }).last().click();
   const more = page.getByRole('button', { name: /Mostrar mais canais/ });
   await expect(more).toBeVisible({ timeout: 15_000 });
@@ -25,7 +25,7 @@ test('mobile layout exposes touch navigation and remains inside viewport', async
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/');
   await expect(page.locator('body')).toContainText('VITO');
-  await expect(page.locator('.vito-card')).toHaveCount(49);
+  await expect(page.locator('.vito-card')).toHaveCount(80);
   await expect(page.locator('.vito-card').first()).toBeVisible();
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(overflow).toBe(false);
