@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-02T00:40:00Z",
+  "generatedAt": "2027-01-02T07:30:00Z",
   "iptvOrgSnapshot": {
     "worldChannels": 32400,
     "brTotal": 833,
@@ -25,7 +25,12 @@
     "unavailable": 6,
     "with_epg": 201,
     "curated_with_logo": 263,
-    "extended_with_logo": 9093
+    "extended_with_logo": 9093,
+    "totalCurated": 303,
+    "approvedPlayable": 257,
+    "brazilCount": 122,
+    "r09AddedCount": 38,
+    "r09DowngradedCount": 1
   },
   "channels": [
     {
@@ -3704,14 +3709,14 @@
       "website": "https://abcnews.go.com/Live",
       "modality": "FAST",
       "epgId": "ABCNewsLive.us",
-      "accessStatus": "approved_direct",
-      "note": "Feed FAST internacional verificado em HTTPS + CORS (1080p/720p).",
+      "accessStatus": "unavailable",
+      "note": "Feed FAST internacional verificado em HTTPS + CORS (1080p/720p). | R09 probe: unavailable",
       "sources": [
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z",
+      "updatedAt": "2027-01-02",
       "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png"
     },
     {
@@ -7059,7 +7064,985 @@
       ],
       "updatedAt": "2027-01-01T14:45:00Z",
       "logoUrl": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1404.png"
+    },
+    {
+      "channelId": "babyfirst-us",
+      "feedId": "BABYFIRST-US-US",
+      "iptvOrgId": "BabyFirst.us",
+      "name": "BabyFirst",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng",
+        "zho",
+        "spa",
+        "fra",
+        "tur",
+        "deu",
+        "kor",
+        "jpn",
+        "por",
+        "pol",
+        "rus",
+        "ara",
+        "heb",
+        "hun",
+        "ron"
+      ],
+      "network": null,
+      "website": "https://www.babyfirsttv.com/",
+      "logoUrl": "https://i.imgur.com/WxLHBwu.png",
+      "modality": "aberta",
+      "epgId": "BabyFirst.us",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.97s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "artv-pt",
+      "feedId": "ARTV-PT-SD",
+      "iptvOrgId": "ARTV.pt",
+      "name": "ARTV",
+      "aliases": [
+        "Canal Parlamento"
+      ],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Legislativo & Público",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://canal.parlamento.pt",
+      "logoUrl": "https://i.imgur.com/y00t9hr.png",
+      "modality": "aberta",
+      "epgId": "ARTV.pt",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "boas-novas",
+      "feedId": "BOAS-NOVAS-SD",
+      "iptvOrgId": "BoasNovas.br",
+      "name": "Boas Novas",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/ZqhizdP.png",
+      "modality": "aberta",
+      "epgId": "BoasNovas.br",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "com-brasil",
+      "feedId": "COM-BRASIL-SD",
+      "iptvOrgId": "COMBrasil.br",
+      "name": "COM Brasil",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/GrjGwKM.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.98s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "conectv-brasil",
+      "feedId": "CONECTV-BRASIL-SD",
+      "iptvOrgId": "ConecTVBrasil.br",
+      "name": "ConecTV Brasil",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.conectvbrasil.site/",
+      "logoUrl": "https://i.imgur.com/XN6jjMR.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.96s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "conecta-mais-tv",
+      "feedId": "CONECTA-MAIS-TV-SD",
+      "iptvOrgId": "ConectaMaisTV.br",
+      "name": "Conecta Mais TV",
+      "aliases": [
+        "Conecta+ TV"
+      ],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/qHwTWlz.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "conexao-tv",
+      "feedId": "CONEXAO-TV-SD",
+      "iptvOrgId": "ConexaoTV.br",
+      "name": "Conexao TV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/CJ9SPsZ.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "eutv",
+      "feedId": "EUTV-SD",
+      "iptvOrgId": "EUTV.br",
+      "name": "EUTV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://eutv.com.br/",
+      "logoUrl": "https://i.imgur.com/8PxpamC.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "elytv",
+      "feedId": "ELYTV-SD",
+      "iptvOrgId": "ElyTV.br",
+      "name": "ElyTV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.elementalchannel.com.br/",
+      "logoUrl": "https://i.imgur.com/1eHNe91.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "fifa-uk",
+      "feedId": "FIFA-UK-PORTUGUESE",
+      "iptvOrgId": "FIFAPlus.uk",
+      "name": "FIFA+",
+      "aliases": [],
+      "country": "UK",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.plus.fifa.com/",
+      "logoUrl": null,
+      "modality": "FAST",
+      "epgId": "FIFAPlus.uk",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "istv",
+      "feedId": "ISTV-SD",
+      "iptvOrgId": "ISTV.br",
+      "name": "ISTV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.istv.com.br/",
+      "logoUrl": "https://i.imgur.com/RUKVrOH.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.96s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "muzangala-tv-ao",
+      "feedId": "MUZANGALA-TV-AO-SD",
+      "iptvOrgId": "MuzangalaTV.ao",
+      "name": "Muzangala TV",
+      "aliases": [],
+      "country": "AO",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://muzangala.tv/",
+      "logoUrl": "https://i.imgur.com/fBeaJoS.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.99s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "ntv",
+      "feedId": "NTV-SD",
+      "iptvOrgId": "NTV.br",
+      "name": "NTV",
+      "aliases": [
+        "Nossa TV"
+      ],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.ntv.tv.br/",
+      "logoUrl": "https://i.imgur.com/n79nkVC.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 640x360, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "on-fm-pt",
+      "feedId": "ON-FM-PT-SD",
+      "iptvOrgId": "ONFM.pt",
+      "name": "ON FM",
+      "aliases": [],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.onfm.pt/",
+      "logoUrl": "https://onfmwordpressfiles.ams3.digitaloceanspaces.com/wp-content/uploads/2023/03/17130121/logo-on-fm.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.98s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "maisum",
+      "feedId": "MAISUM-HD",
+      "iptvOrgId": "PlusMaisUm.br",
+      "name": "+MaisUm",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Filmes & Séries FAST",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://maisumtv.com",
+      "logoUrl": "https://i.ibb.co/ZRDvqJcf/Logo-Mais-Um-original-sem-fundo.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "porto-canal-pt",
+      "feedId": "PORTO-CANAL-PT-SD",
+      "iptvOrgId": "PortoCanal.pt",
+      "name": "Porto Canal",
+      "aliases": [],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://portocanal.sapo.pt/",
+      "logoUrl": "https://i.imgur.com/DwziwMY.png",
+      "modality": "aberta",
+      "epgId": "PortoCanal.pt",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.97s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "rtp-mundo-pt",
+      "feedId": "RTP-MUNDO-PT-SD",
+      "iptvOrgId": "RTPMundo.pt",
+      "name": "RTP Mundo",
+      "aliases": [
+        "RTP Internacional"
+      ],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://mundo.rtp.pt/",
+      "logoUrl": null,
+      "modality": "aberta",
+      "epgId": "RTPMundo.pt",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.99s, 960x540, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "radio-sines-pt",
+      "feedId": "RADIO-SINES-PT-SD",
+      "iptvOrgId": "RadioSines.pt",
+      "name": "Radio Sines",
+      "aliases": [],
+      "country": "PT",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://radiosines.sapo.pt/",
+      "logoUrl": "https://i.imgur.com/Oe6F1nL.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.96s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "rede-tv-mais",
+      "feedId": "REDE-TV-MAIS-SD",
+      "iptvOrgId": "RedeTVMais.br",
+      "name": "Rede TV! Mais",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.ibb.co/F0Tm2WP/2103f4c07b851d64b4c96955765a9a95.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "reino-infantil-mz",
+      "feedId": "REINO-INFANTIL-MZ-SD",
+      "iptvOrgId": "ReinoInfantil.mz",
+      "name": "Reino Infantil",
+      "aliases": [],
+      "country": "MZ",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://reinoinfantil.tv/",
+      "logoUrl": "https://i.imgur.com/oAygpDw.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "sbt-interior",
+      "feedId": "SBT-INTERIOR-SD",
+      "iptvOrgId": "SBTInterior.br",
+      "name": "SBT Interior",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://sbtinterior.com/",
+      "logoUrl": "https://i.imgur.com/IkZfa4j.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "sic-tv",
+      "feedId": "SIC-TV-SD",
+      "iptvOrgId": "SICTV.br",
+      "name": "SIC TV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/mHxQyB2.png",
+      "modality": "aberta",
+      "epgId": "SICTV.br",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tcm-10-hd",
+      "feedId": "TCM-10-HD-SD",
+      "iptvOrgId": "TCM10HD.br",
+      "name": "TCM 10 HD",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Notícias",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/aMuMVvB.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-cidade-cv",
+      "feedId": "TV-CIDADE-CV-SD",
+      "iptvOrgId": "TVCidade.cv",
+      "name": "TV Cidade",
+      "aliases": [],
+      "country": "CV",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.cidadefm.cv/",
+      "logoUrl": "https://i.imgur.com/gmSu21X.jpg",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.98s, 1092x614, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-curuca",
+      "feedId": "TV-CURUCA-SD",
+      "iptvOrgId": "TVCuruca.br",
+      "name": "TV Curuca",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.tvcurucasp.com.br/",
+      "logoUrl": "https://i.imgur.com/JdCKNZ4.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-difusao",
+      "feedId": "TV-DIFUSAO-SD",
+      "iptvOrgId": "TVDifusao.br",
+      "name": "TV Difusao",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": null,
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tvm-mz",
+      "feedId": "TVM-MZ-SD",
+      "iptvOrgId": "TVM.mz",
+      "name": "TVM",
+      "aliases": [],
+      "country": "MZ",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.tvm.co.mz/",
+      "logoUrl": "https://i.imgur.com/Vqv7R3Y.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.49s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tvm-internacional-mz",
+      "feedId": "TVM-INTERNACIONAL-MZ-SD",
+      "iptvOrgId": "TVMInternacional.mz",
+      "name": "TVM Internacional",
+      "aliases": [],
+      "country": "MZ",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.tvm.co.mz/",
+      "logoUrl": "https://i.imgur.com/fRV6p50.png",
+      "modality": "aberta",
+      "epgId": "TVMInternacional.mz",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (14.81s, 1920x1080, readyState=2).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-marajoara",
+      "feedId": "TV-MARAJOARA-SD",
+      "iptvOrgId": "TVMarajoara.br",
+      "name": "TV Marajoara",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.grupomarajoara.com.br/tv-marajoara/",
+      "logoUrl": "https://i.imgur.com/9d9vBN7.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-metropole",
+      "feedId": "TV-METROPOLE-SD",
+      "iptvOrgId": "TVMetropole.br",
+      "name": "TV Metropole",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/bJyjLpg.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tvnbn",
+      "feedId": "TVNBN-SD",
+      "iptvOrgId": "TVNBN.br",
+      "name": "TVNBN",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.tvnbn.com.br/",
+      "logoUrl": "https://i.imgur.com/zoHBxn1.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-sao-raimundo",
+      "feedId": "TV-SAO-RAIMUNDO-SD",
+      "iptvOrgId": "TVSaoRaimundo.br",
+      "name": "TV Sao Raimundo",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": null,
+      "logoUrl": "https://i.imgur.com/f34CQIG.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1440x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tv-zimbo-ao",
+      "feedId": "TV-ZIMBO-AO-SD",
+      "iptvOrgId": "TVZimbo.ao",
+      "name": "TV Zimbo",
+      "aliases": [],
+      "country": "AO",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.tvzimbo.ao/",
+      "logoUrl": "https://i.imgur.com/SFD8CBh.png",
+      "modality": "aberta",
+      "epgId": "TVZimbo.ao",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.85s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "tvitape",
+      "feedId": "TVITAPE-SD",
+      "iptvOrgId": "TVitape.br",
+      "name": "TVitape",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "TV Aberta Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.tvitape.com.br/",
+      "logoUrl": "https://i.imgur.com/XeqcwKe.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "televisao-academica-mz",
+      "feedId": "TELEVISAO-ACADEMICA-MZ-SD",
+      "iptvOrgId": "TelevisaoAcademica.mz",
+      "name": "Televisao Academica",
+      "aliases": [],
+      "country": "MZ",
+      "state": null,
+      "city": null,
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://rtvam.co.mz/",
+      "logoUrl": "https://i.imgur.com/YmxGoPW.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16.01s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "uma-tv",
+      "feedId": "UMA-TV-HD",
+      "iptvOrgId": "UMATV.br",
+      "name": "UMA TV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": null,
+      "website": "https://www.umatv.com.br/",
+      "logoUrl": "https://i.imgur.com/m0RVb79.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (16s, 720x1280, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "z-nation-us",
+      "feedId": "Z-NATION-US-SD",
+      "iptvOrgId": "ZNation.us",
+      "name": "Z Nation",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes & Séries FAST",
+      "languages": [
+        "por",
+        "deu",
+        "eng",
+        "spa",
+        "fra"
+      ],
+      "network": "FilmRise",
+      "website": "https://filmrise.com/z-nation",
+      "logoUrl": "https://images-1.rakuten.tv/storage/global-live-channel/translation/artwork/dff3a92e-c4aa-49c4-b1b6-4a847428b8d5-width200-quality90.png",
+      "modality": "FAST",
+      "epgId": "ZNation.us",
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.96s, 1280x720, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
+    },
+    {
+      "channelId": "wedotv-amor-ch",
+      "feedId": "WEDOTV-AMOR-CH-INT",
+      "iptvOrgId": "wedotvAmor.ch",
+      "name": "wedotv Amor",
+      "aliases": [],
+      "country": "CH",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng",
+        "spa",
+        "por"
+      ],
+      "network": "wedotv",
+      "website": "https://wedotv.com/",
+      "logoUrl": "https://cdn-01.watch4.com/01/1720621000_wedo-amor_white_logo.png",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Validado no R09 Brasil First em 2027-01-02 com reprodução real em Chromium (15.47s, 1920x1080, readyState=4).",
+      "sources": [
+        "iptv-org"
+      ],
+      "updatedAt": "2027-01-02"
     }
   ],
-  "version": "2027.01.02-r08-catalog-expansion"
+  "version": "2027.01.02-r09"
 }

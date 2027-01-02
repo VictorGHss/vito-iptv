@@ -383,9 +383,11 @@ export function shouldPreferNativeHls(
   video: Pick<HTMLVideoElement, 'canPlayType'> | null | undefined,
   userAgent: string = typeof navigator !== 'undefined' ? navigator.userAgent : '',
   maxTouchPoints: number = typeof navigator !== 'undefined' ? navigator.maxTouchPoints ?? 0 : 0,
+  vendor: string = typeof navigator !== 'undefined' ? navigator.vendor ?? '' : '',
 ): boolean {
   if (!video || typeof video.canPlayType !== 'function') return false;
   if (video.canPlayType('application/vnd.apple.mpegurl') === '') return false;
+  if (/Google/i.test(vendor || '')) return false;
 
   const ua = userAgent || '';
   if (/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Firefox|Android/i.test(ua)) {
@@ -628,6 +630,27 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       }
 
       const rawReason = sanitizeRawReason(error instanceof Error ? error.message : String(error));
+      const isNotSupported =
+        (error instanceof Error && error.name === 'NotSupportedError') ||
+        (typeof error === 'object' &&
+          error !== null &&
+          'name' in error &&
+          (error as { name?: unknown }).name === 'NotSupportedError') ||
+        (typeof rawReason === 'string' && /no supported source/i.test(rawReason));
+
+      if (isNotSupported) {
+        emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+        emitError({
+          code: 'FORMAT_UNSUPPORTED',
+          message: 'Formato de vídeo não suportado neste navegador.',
+          recoverable: false,
+          channelId: stream.channelId,
+          suggestion: 'Escolha outra fonte disponível, abra o site oficial ou use o app Android.',
+          rawReason,
+        });
+        return;
+      }
+
       emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
       emitError({
         code: 'UNKNOWN',

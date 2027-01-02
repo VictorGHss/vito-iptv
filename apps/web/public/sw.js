@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vito-iptv-shell-r08';
+const CACHE_NAME = 'vito-iptv-shell-r09';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

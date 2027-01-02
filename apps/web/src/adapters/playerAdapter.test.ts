@@ -772,7 +772,8 @@ describe('playerAdapter R04/R08/R09 — Player Unificado e Taxonomia de Erros', 
     const androidWebView =
       'Mozilla/5.0 (Linux; Android 14; Pixel 8; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/131.0.0.0 Mobile Safari/537.36';
 
-    expect(shouldPreferNativeHls(nativeVideo, iphoneSafari, 5)).toBe(true);
+    expect(shouldPreferNativeHls(nativeVideo, iphoneSafari, 5, 'Apple Computer, Inc.')).toBe(true);
+    expect(shouldPreferNativeHls(nativeVideo, iphoneSafari, 5, 'Google Inc.')).toBe(false);
     expect(shouldPreferNativeHls(nativeVideo, ipadSafari, 5)).toBe(true);
     expect(shouldPreferNativeHls(nativeVideo, ipadDesktopMode, 5)).toBe(true);
     expect(shouldPreferNativeHls(nativeVideo, macSafari, 0)).toBe(true);
@@ -784,7 +785,7 @@ describe('playerAdapter R04/R08/R09 — Player Unificado e Taxonomia de Erros', 
 
     // Mesmo quando Hls.isSupported() === true, iPhone Safari prefere HLS nativo e chama play() sincronamente
     hlsControl.supported = true;
-    vi.stubGlobal('navigator', { userAgent: iphoneSafari, maxTouchPoints: 5 });
+    vi.stubGlobal('navigator', { userAgent: iphoneSafari, maxTouchPoints: 5, vendor: 'Apple Computer, Inc.' });
     let playedSync = false;
     const iosVideo = createFakeVideoElement({
       canPlayType: () => 'probably',
@@ -916,5 +917,35 @@ describe('playerAdapter R04/R08/R09 — Player Unificado e Taxonomia de Erros', 
     expect(hlsFmt.recoverMediaError).not.toHaveBeenCalled();
     expect(errors).toHaveLength(beforeFmt + 1);
     expect(errors[errors.length - 1]?.code).toBe('FORMAT_UNSUPPORTED');
+  });
+
+  it('classifica NotSupportedError em video.play() como FORMAT_UNSUPPORTED com estado error', async () => {
+    const adapter = createUnifiedPlayerAdapter();
+    const errors: PlayerError[] = [];
+    const states: string[] = [];
+    adapter.onError((e) => errors.push(e));
+    adapter.onStateChange((s) => states.push(s.state));
+
+    const video = createFakeVideoElement({
+      play: () =>
+        Promise.reject(
+          new DOMException('Failed to load because no supported source was found.', 'NotSupportedError'),
+        ),
+    });
+
+    adapter.attachVideoElement(video);
+    await adapter.play({
+      channelId: 'ch-not-supported',
+      title: 'Canal Não Suportado',
+      streamUrl: 'https://cdn.autorizado.example/video.mp4',
+      isLive: false,
+      sourceType: 'user_playlist',
+    });
+    await flushMicrotasks();
+
+    expect(errors).toHaveLength(1);
+    expect(errors[0]?.code).toBe('FORMAT_UNSUPPORTED');
+    expect(errors[0]?.recoverable).toBe(false);
+    expect(states[states.length - 1]).toBe('error');
   });
 });

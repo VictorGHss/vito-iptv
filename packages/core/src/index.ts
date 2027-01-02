@@ -6,3 +6,4 @@ export * from './playlistStorage.js';
 export * from './watchHistory.js';
 export * from './preferences.js';
 export * from './addons/index.js';
+export * from './vod/index.js';

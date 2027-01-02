@@ -24,10 +24,10 @@ const REQUIRED_COMMERCIAL_BRAND_IDS = [
   'sony-channel',
 ];
 
-describe('expanded entertainment & commercial metadata catalog (R07 baseline + R08 expansion)', () => {
+describe('expanded entertainment & commercial metadata catalog (R07 baseline + R08 + R09 expansion)', () => {
   it('keeps broad metadata separate from curated playback allowlist with zero duplicates', () => {
     const ids = [...curated.channels, ...extended.channels].map((channel) => channel.channelId);
-    expect(curated.channels).toHaveLength(265);
+    expect(curated.channels).toHaveLength(303);
     expect(extended.channels).toHaveLength(9620);
     expect(new Set(ids).size).toBe(ids.length);
     expect(
@@ -38,8 +38,8 @@ describe('expanded entertainment & commercial metadata catalog (R07 baseline + R
   });
 
   it('expands deep-verified playable entertainment channels across all priority categories', () => {
-    expect(playback.approved).toHaveLength(220);
-    expect(playback.approved.filter((p) => p.mode === 'direct-hls')).toHaveLength(219);
+    expect(playback.approved).toHaveLength(257);
+    expect(playback.approved.filter((p) => p.mode === 'direct-hls')).toHaveLength(256);
     expect(playback.approved.filter((p) => p.mode === 'official-embed')).toHaveLength(1);
     expect(playback.approved.every((p) => p.validatedUrl.startsWith('https://'))).toBe(true);
 

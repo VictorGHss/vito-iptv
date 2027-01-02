@@ -433,6 +433,7 @@ body {
   --safe-right: env(safe-area-inset-right, 0px);
   min-height: 100vh;
   min-height: 100dvh;
+  overflow-anchor: none;
   padding-bottom: 76px;
   padding-bottom: calc(var(--mobile-nav-height) + var(--safe-bottom) + 18px);
   padding-left: var(--safe-left);
