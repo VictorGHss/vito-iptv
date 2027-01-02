@@ -130,9 +130,56 @@ export function classifyHlsError(
 }
 
 /**
- * Adaptador unificado R04 do PlayerPort:
+ * Detecta se a referência de mídia deve ser reproduzida diretamente pelo `<video>` HTML5
+ * (MP4/WebM autorizados) em vez de ser encaminhada ao HLS.js.
+ */
+export function isDirectVideoStream(
+  stream: Pick<MediaStreamRef, 'streamUrl' | 'mimeType'>,
+): boolean {
+  if (stream.mimeType === 'video/mp4' || stream.mimeType === 'video/webm') return true;
+  if (stream.mimeType === 'application/x-mpegURL' || stream.mimeType === 'video/mp2t') return false;
+  try {
+    const path = new URL(stream.streamUrl).pathname.toLowerCase();
+    return path.endsWith('.mp4') || path.endsWith('.m4v') || path.endsWith('.webm');
+  } catch {
+    return false;
+  }
+}
+
+function readDurationMs(video: HTMLVideoElement): number | null {
+  return Number.isFinite(video.duration) && video.duration > 0
+    ? Math.round(video.duration * 1000)
+    : null;
+}
+
+function mapNativeMediaError(
+  video: HTMLVideoElement,
+  channelId: string,
+  formatLabel: string,
+): PlayerError {
+  const mediaErrCode = video.error?.code ?? 0;
+  if (mediaErrCode === 3 || mediaErrCode === 4) {
+    return {
+      code: 'CODEC_UNSUPPORTED',
+      message: `Formato ou codec de vídeo não suportado pelo player ${formatLabel}.`,
+      recoverable: false,
+      channelId,
+      suggestion: 'Teste no app Android/TV Box (Media3) ou em navegador compatível.',
+    };
+  }
+  return {
+    code: 'SOURCE_UNAVAILABLE',
+    message: `Não foi possível carregar a transmissão no player ${formatLabel}.`,
+    recoverable: true,
+    channelId,
+    suggestion: 'Verifique a conexão de rede ou tente novamente.',
+  };
+}
+
+/**
+ * Adaptador unificado R04/R08 do PlayerPort:
  * - Android APK / Android TV / TV Box: delega ao VitoMedia3Plugin (Media3 1.11.2 fullscreen).
- * - Web / Mobile Browser / Smart TV: HLS.js com perfil low-RAM, troca rápida de canais e fallback HLS nativo.
+ * - Web / Mobile Browser / Smart TV: HLS.js com perfil low-RAM, MP4/WebM direto, seek e retomada VOD.
  */
 export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
   const isNative = Capacitor.isNativePlatform() && Capacitor.getPlatform() === 'android';
@@ -144,6 +191,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
   let pendingStream: MediaStreamRef | null = null;
   let playbackGeneration = 0;
   let playbackWatchdog: ReturnType<typeof setTimeout> | null = null;
+  let lastProgressEmitAt = 0;
 
   const stateListeners = new Set<(s: PlayerStateSnapshot) => void>();
   const errorListeners = new Set<(e: PlayerError) => void>();
@@ -174,6 +222,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
   const destroyWebHls = () => {
     playbackGeneration += 1;
+    lastProgressEmitAt = 0;
     clearPlaybackWatchdog();
     const previous = hlsInstance;
     hlsInstance = null;
@@ -186,6 +235,8 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       videoEl.onpause = null;
       videoEl.onended = null;
       videoEl.onerror = null;
+      videoEl.onloadedmetadata = null;
+      videoEl.ontimeupdate = null;
       videoEl.pause();
       videoEl.removeAttribute('src');
       videoEl.load();
@@ -197,6 +248,14 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     const generation = playbackGeneration;
     v.muted = snapshot.isMuted;
     v.volume = snapshot.volume;
+
+    let pendingStartSec =
+      !stream.isLive &&
+      typeof stream.startPositionMs === 'number' &&
+      Number.isFinite(stream.startPositionMs) &&
+      stream.startPositionMs > 0
+        ? stream.startPositionMs / 1000
+        : null;
 
     const isCurrent = () => generation === playbackGeneration && videoEl === v;
     const reportPlayFailure = (error: unknown) => {
@@ -231,14 +290,54 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       });
     }, 20_000);
 
+    v.onloadedmetadata = () => {
+      if (!isCurrent()) return;
+      const durationMs = readDurationMs(v);
+      if (pendingStartSec !== null) {
+        const targetSec =
+          durationMs !== null && durationMs > 0
+            ? Math.min(pendingStartSec, Math.max(0, durationMs / 1000 - 1))
+            : pendingStartSec;
+        pendingStartSec = null;
+        if (targetSec > 0) {
+          try {
+            v.currentTime = targetSec;
+          } catch {
+            // Navegador pode ignorar seek antes do buffer inicial estar disponível
+          }
+        }
+      }
+      emitState({
+        ...snapshot,
+        channelId: stream.channelId,
+        positionMs: Math.round((v.currentTime || 0) * 1000),
+        durationMs,
+      });
+    };
+
+    v.ontimeupdate = () => {
+      if (!isCurrent()) return;
+      const now = Date.now();
+      if (now - lastProgressEmitAt < 2000) return;
+      lastProgressEmitAt = now;
+      emitState({
+        ...snapshot,
+        channelId: stream.channelId,
+        positionMs: Math.round((v.currentTime || 0) * 1000),
+        durationMs: readDurationMs(v),
+      });
+    };
+
     v.onplaying = () => {
       if (!isCurrent()) return;
       clearPlaybackWatchdog();
+      lastProgressEmitAt = Date.now();
       emitState({
         ...snapshot,
         state: 'playing',
         channelId: stream.channelId,
         positionMs: Math.round((v.currentTime || 0) * 1000),
+        durationMs: readDurationMs(v),
       });
     };
     v.onwaiting = () => {
@@ -246,12 +345,38 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     };
     v.onpause = () => {
       if (isCurrent() && snapshot.state === 'playing') {
-        emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
+        emitState({
+          ...snapshot,
+          state: 'paused',
+          channelId: stream.channelId,
+          positionMs: Math.round((v.currentTime || 0) * 1000),
+          durationMs: readDurationMs(v),
+        });
       }
     };
     v.onended = () => {
-      if (isCurrent()) emitState({ ...snapshot, state: 'ended', channelId: stream.channelId });
+      if (isCurrent()) {
+        emitState({
+          ...snapshot,
+          state: 'ended',
+          channelId: stream.channelId,
+          positionMs: Math.round((v.currentTime || 0) * 1000),
+          durationMs: readDurationMs(v),
+        });
+      }
     };
+
+    if (isDirectVideoStream(stream)) {
+      v.onerror = () => {
+        if (!isCurrent()) return;
+        clearPlaybackWatchdog();
+        emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+        emitError(mapNativeMediaError(v, stream.channelId, 'HTML5 nativo'));
+      };
+      v.src = stream.streamUrl;
+      requestPlayback();
+      return;
+    }
 
     if (Hls.isSupported()) {
       const hls = new Hls({
@@ -281,25 +406,8 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       v.onerror = () => {
         if (!isCurrent()) return;
         clearPlaybackWatchdog();
-        const mediaErrCode = v.error?.code ?? 0;
-        const mapped: PlayerError =
-          mediaErrCode === 3 || mediaErrCode === 4
-            ? {
-                code: 'CODEC_UNSUPPORTED',
-                message: 'Formato ou codec de vídeo não suportado pelo player HLS nativo.',
-                recoverable: false,
-                channelId: stream.channelId,
-                suggestion: 'Teste no app Android/TV Box (Media3) ou em navegador compatível.',
-              }
-            : {
-                code: 'SOURCE_UNAVAILABLE',
-                message: 'Não foi possível carregar a transmissão no player HLS nativo.',
-                recoverable: true,
-                channelId: stream.channelId,
-                suggestion: 'Verifique a conexão de rede ou tente novamente.',
-              };
         emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
-        emitError(mapped);
+        emitError(mapNativeMediaError(v, stream.channelId, 'HLS nativo'));
       };
       v.src = stream.streamUrl;
       requestPlayback();
@@ -359,10 +467,17 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       if (isNative) {
         await VitoMedia3.play({
           channelId: stream.channelId,
+          itemId: stream.itemId,
           title: stream.title,
           streamUrl: stream.streamUrl,
           isLive: stream.isLive,
+          mediaKind: stream.mediaKind,
           sourceType,
+          mimeType: stream.mimeType,
+          startPositionMs: stream.startPositionMs,
+          posterUrl: stream.posterUrl,
+          subtitleUrls: stream.subtitleUrls,
+          addonId: stream.addonId,
           lowMemoryProfile,
         });
         return;
@@ -372,7 +487,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
         ...snapshot,
         state: 'preparing',
         channelId: stream.channelId,
-        positionMs: 0,
+        positionMs: !stream.isLive && stream.startPositionMs ? Math.max(0, Math.round(stream.startPositionMs)) : 0,
         durationMs: null,
       });
 
@@ -422,6 +537,25 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       }
       destroyWebHls();
       emitClosed({ reason: 'stopped', channelId: prev });
+    },
+
+    async seek(positionMs: number): Promise<void> {
+      const clampedMs = Number.isFinite(positionMs) ? Math.max(0, Math.round(positionMs)) : 0;
+      if (isNative) {
+        if (typeof VitoMedia3.seek === 'function') {
+          await VitoMedia3.seek({ positionMs: clampedMs });
+        }
+        return;
+      }
+      if (!videoEl) return;
+      const durationMs = readDurationMs(videoEl);
+      const boundedMs = durationMs !== null ? Math.min(clampedMs, durationMs) : clampedMs;
+      videoEl.currentTime = boundedMs / 1000;
+      emitState({
+        ...snapshot,
+        positionMs: boundedMs,
+        durationMs: durationMs ?? snapshot.durationMs,
+      });
     },
 
     async setMuted(muted: boolean): Promise<void> {

@@ -1,12 +1,22 @@
 import React from 'react';
-import { isPlayableInApp, type CatalogChannel } from '../../../../packages/core/src/index.js';
-import type { AccessFilter, WorkspaceTab } from '../App.js';
+import type { CatalogItem } from '../../../../packages/core/src/index.js';
+import {
+  SECTION_LABELS,
+  type AccessFilter,
+  type AppSection,
+} from '../utils/streaming.js';
+import { SectionIcon } from '../components/SectionIcons.js';
+import { VirtualizedCatalogGrid } from '../components/VirtualizedCatalogGrid.js';
 
 interface DesktopShellProps {
-  readonly workspaceTab: WorkspaceTab;
+  readonly workspaceTab: AppSection;
   readonly privatePlaylistsCount: number;
   readonly favoritesCount: number;
-  readonly channels: readonly CatalogChannel[];
+  readonly historyCount: number;
+  readonly activeAddonsCount: number;
+  readonly playableCount: number;
+  readonly totalCatalogCount: number;
+  readonly items: readonly CatalogItem[];
   readonly categories: readonly string[];
   readonly countries: readonly string[];
   readonly languages: readonly string[];
@@ -15,30 +25,40 @@ interface DesktopShellProps {
   readonly selectedLanguage: string;
   readonly accessFilter: AccessFilter;
   readonly searchQuery: string;
+  readonly activeItemId: string | null;
   readonly activeChannelId: string | null;
   readonly favorites: ReadonlySet<string>;
+  readonly homeView: React.ReactNode;
   readonly playlistPanel: React.ReactNode;
+  readonly addonPanel: React.ReactNode;
+  readonly historyPanel: React.ReactNode;
+  readonly settingsPanel: React.ReactNode;
   readonly videoStage: React.ReactNode;
-  readonly onSelectWorkspaceTab: (tab: WorkspaceTab) => void;
+  readonly onSelectWorkspaceTab: (tab: AppSection) => void;
   readonly onSelectCategory: (cat: string) => void;
   readonly onSelectCountry: (country: string) => void;
   readonly onSelectLanguage: (lang: string) => void;
   readonly onSelectAccessFilter: (filter: AccessFilter) => void;
   readonly onSearchChange: (q: string) => void;
-  readonly onPlayChannel: (ch: CatalogChannel) => void;
-  readonly onToggleFavorite: (channelId: string) => void;
+  readonly onPlayItem: (item: CatalogItem) => void;
+  readonly onOpenDetails: (item: CatalogItem) => void;
+  readonly onToggleFavorite: (favKey: string) => void;
   readonly onSwitchToTv: () => void;
 }
 
-const ACCESS_LABELS: Record<CatalogChannel['accessStatus'], { tag: string; cta: string; accent: boolean }> = {
-  approved_direct: { tag: 'APROVADO • HLS', cta: 'Assistir Agora', accent: true },
-  approved_embed: { tag: 'EMBED OFICIAL', cta: 'Player Oficial', accent: true },
-  user_playlist: { tag: 'LISTA PARTICULAR', cta: 'Reproduzir', accent: true },
-  official_link: { tag: 'SITE OFICIAL', cta: 'Ver Site Oficial', accent: false },
-  subscription_required: { tag: 'ASSINATURA', cta: 'Serviço Oficial', accent: false },
-  pending_review: { tag: 'EM REVISÃO', cta: 'Ver Portal', accent: false },
-  unavailable: { tag: 'INDISPONÍVEL', cta: 'Ver Status', accent: false },
-};
+const NAV_ITEMS: readonly AppSection[] = [
+  'home',
+  'live',
+  'movies',
+  'series',
+  'anime',
+  'search',
+  'favorites',
+  'history',
+  'addons',
+  'playlists',
+  'settings',
+];
 
 const FILTER_TABS: readonly { id: AccessFilter; label: string }[] = [
   { id: 'all', label: 'Todos' },
@@ -48,11 +68,25 @@ const FILTER_TABS: readonly { id: AccessFilter; label: string }[] = [
   { id: 'pending_or_unavailable', label: 'Revisão / Indisp.' },
 ];
 
+const CATALOG_SECTIONS: ReadonlySet<AppSection> = new Set([
+  'live',
+  'movies',
+  'series',
+  'anime',
+  'search',
+  'favorites',
+  'playlists',
+]);
+
 export const DesktopShell: React.FC<DesktopShellProps> = ({
   workspaceTab,
   privatePlaylistsCount,
   favoritesCount,
-  channels,
+  historyCount,
+  activeAddonsCount,
+  playableCount,
+  totalCatalogCount,
+  items,
   categories,
   countries,
   languages,
@@ -61,9 +95,14 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   selectedLanguage,
   accessFilter,
   searchQuery,
+  activeItemId,
   activeChannelId,
   favorites,
+  homeView,
   playlistPanel,
+  addonPanel,
+  historyPanel,
+  settingsPanel,
   videoStage,
   onSelectWorkspaceTab,
   onSelectCategory,
@@ -71,231 +110,274 @@ export const DesktopShell: React.FC<DesktopShellProps> = ({
   onSelectLanguage,
   onSelectAccessFilter,
   onSearchChange,
-  onPlayChannel,
+  onPlayItem,
+  onOpenDetails,
   onToggleFavorite,
   onSwitchToTv,
 }) => {
-  const headerTitle =
-    workspaceTab === 'playlists'
-      ? 'Minhas Listas'
-      : workspaceTab === 'favorites'
-        ? 'Favoritos'
-        : selectedCategory;
+  const isCatalogView = CATALOG_SECTIONS.has(workspaceTab);
+  const showAccessFilters =
+    workspaceTab === 'live' ||
+    workspaceTab === 'movies' ||
+    workspaceTab === 'series' ||
+    workspaceTab === 'anime' ||
+    workspaceTab === 'search';
+
+  const getBadgeCount = (section: AppSection): number | null => {
+    if (section === 'favorites') return favoritesCount;
+    if (section === 'history') return historyCount;
+    if (section === 'addons') return activeAddonsCount;
+    if (section === 'playlists') return privatePlaylistsCount;
+    return null;
+  };
+
+  const sectionHeading =
+    workspaceTab === 'live' && selectedCategory !== 'Todos'
+      ? selectedCategory
+      : SECTION_LABELS[workspaceTab];
+
+  const handleGlobalSearch = (val: string) => {
+    onSearchChange(val);
+    if (
+      val.trim().length > 0 &&
+      (workspaceTab === 'home' ||
+        workspaceTab === 'history' ||
+        workspaceTab === 'addons' ||
+        workspaceTab === 'settings')
+    ) {
+      onSelectWorkspaceTab('search');
+    }
+  };
 
   return (
     <div className="relative z-10 flex min-h-screen text-vito-ice">
-      <aside className="w-64 shrink-0 border-r-2 border-vito-electric/40 bg-vito-surface/95 p-5">
-        <div className="mb-6">
-          <div className="vito-brand text-2xl">
+      {/* Sticky Left Persona Navigation Rail */}
+      <aside className="sticky top-0 flex h-screen w-60 shrink-0 flex-col overflow-y-auto border-r-2 border-vito-electric/40 bg-vito-surface p-4">
+        <div className="mb-5 border-b border-vito-cyan/20 pb-4">
+          <button
+            type="button"
+            onClick={() => onSelectWorkspaceTab('home')}
+            className="vito-focus-ring vito-brand text-2xl"
+          >
             <span className="vito-brand__badge">VITO</span>
             <span className="vito-brand__suffix">IPTV</span>
-          </div>
-          <div className="mt-3">
-            <span className="vito-kicker">HTTPS • PLAYER R04</span>
+          </button>
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <span className="vito-kicker !text-[10px]">STREAMING • R08</span>
           </div>
         </div>
 
-        <div className="mb-5 space-y-2 border-b border-vito-cyan/20 pb-5" aria-label="Origem dos canais">
-          <button
-            type="button"
-            onClick={() => onSelectWorkspaceTab('catalog')}
-            className={`vito-focus-ring vito-nav-item px-3.5 py-2 text-xs ${
-              workspaceTab === 'catalog'
-                ? 'vito-nav-item--active'
-                : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
-            }`}
-          >
-            <span>Catálogo Integrado</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectWorkspaceTab('playlists')}
-            className={`vito-focus-ring vito-nav-item px-3.5 py-2 text-xs ${
-              workspaceTab === 'playlists'
-                ? 'vito-nav-item--active'
-                : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
-            }`}
-          >
-            <span>Minhas Listas ({privatePlaylistsCount})</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectWorkspaceTab('favorites')}
-            className={`vito-focus-ring vito-nav-item px-3.5 py-2 text-xs ${
-              workspaceTab === 'favorites'
-                ? 'vito-nav-item--active'
-                : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
-            }`}
-          >
-            <span>Favoritos ({favoritesCount})</span>
-          </button>
-        </div>
-
-        <nav className="space-y-1.5" aria-label="Categorias">
-          {categories.map((cat) => {
-            const active = selectedCategory === cat;
+        <nav className="space-y-1" aria-label="Navegação principal">
+          {NAV_ITEMS.map((section) => {
+            const active = workspaceTab === section;
+            const count = getBadgeCount(section);
             return (
               <button
-                key={cat}
+                key={section}
                 type="button"
-                onClick={() => onSelectCategory(cat)}
-                className={`vito-focus-ring vito-nav-item px-3.5 py-2 text-xs ${
+                aria-current={active ? 'page' : undefined}
+                onClick={() => onSelectWorkspaceTab(section)}
+                className={`vito-focus-ring vito-nav-item px-3 py-2 text-xs ${
                   active
                     ? 'vito-nav-item--active'
                     : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
                 }`}
               >
-                <span>{cat}</span>
+                <span className="flex w-full items-center justify-between gap-2">
+                  <span className="flex items-center gap-2.5">
+                    <SectionIcon section={section} className="h-4 w-4 shrink-0" />
+                    <span>{SECTION_LABELS[section]}</span>
+                  </span>
+                  {count !== null && (
+                    <span
+                      className={`px-1.5 py-0.5 font-mono text-[10px] ${
+                        active ? 'bg-vito-canvas text-vito-cyan' : 'bg-vito-canvas/70 text-slate-300'
+                      }`}
+                    >
+                      {count}
+                    </span>
+                  )}
+                </span>
               </button>
             );
           })}
         </nav>
 
-        <div className="mt-6 space-y-3 border-t border-vito-cyan/20 pt-5">
+        {/* Categorias contextuais na aba TV ao Vivo */}
+        {workspaceTab === 'live' && categories.length > 1 && (
+          <div className="mt-5 border-t border-vito-cyan/20 pt-4">
+            <p className="mb-2 px-1 font-mono text-[10px] font-bold uppercase tracking-wider text-vito-cyan">
+              Categorias ao Vivo
+            </p>
+            <div className="space-y-1">
+              {categories.slice(0, 18).map((cat) => {
+                const active = selectedCategory === cat;
+                return (
+                  <button
+                    key={cat}
+                    type="button"
+                    onClick={() => onSelectCategory(cat)}
+                    className={`vito-focus-ring block w-full truncate px-2.5 py-1.5 text-left font-mono text-[11px] ${
+                      active
+                        ? 'border-l-2 border-vito-accent bg-vito-deep text-white'
+                        : 'text-slate-300 hover:bg-vito-canvas hover:text-white'
+                    }`}
+                  >
+                    {cat}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        <div className="mt-auto space-y-2 border-t border-vito-cyan/20 pt-4">
+          <div className="border border-vito-cyan/20 bg-vito-canvas px-2.5 py-2 font-mono text-[10px] text-slate-300">
+            <div className="flex justify-between">
+              <span>Reproduzíveis:</span>
+              <strong className="text-vito-cyan">{playableCount.toLocaleString('pt-BR')}</strong>
+            </div>
+            <div className="mt-0.5 flex justify-between">
+              <span>Catalogado:</span>
+              <strong className="text-white">{totalCatalogCount.toLocaleString('pt-BR')}</strong>
+            </div>
+          </div>
           <button
             type="button"
             onClick={onSwitchToTv}
-            className="vito-focus-ring vito-btn-secondary w-full px-3 py-2.5 text-xs"
+            className="vito-focus-ring vito-btn-secondary w-full px-3 py-2 text-xs"
           >
             <span>Modo TV (10-Foot)</span>
           </button>
         </div>
       </aside>
 
-      <main className="relative flex-1 overflow-hidden p-6 lg:p-8">
-        <div className="vito-watermark" aria-hidden="true">
-          {headerTitle}
-        </div>
+      {/* Main Content Area (document scroll for smooth window virtualization) */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        {/* Sticky Top Unified Search Bar (solid background, zero backdrop-filter) */}
+        <header className="sticky top-0 z-30 border-b border-vito-cyan/25 bg-vito-canvas px-6 py-3 lg:px-8">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-2">
+              <input
+                type="search"
+                aria-label="Buscar canais, filmes, séries ou anime"
+                value={searchQuery}
+                onChange={(e) => handleGlobalSearch(e.target.value)}
+                placeholder="Buscar canal ao vivo, filme, série, anime ou região..."
+                className="vito-focus-ring w-full max-w-lg border border-vito-cyan/40 bg-vito-surface px-3.5 py-2 font-mono text-xs text-white placeholder-slate-400"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => onSearchChange('')}
+                  className="vito-focus-ring border border-vito-cyan/30 px-2.5 py-2 font-mono text-xs text-slate-300 hover:text-white"
+                >
+                  Limpar
+                </button>
+              )}
+            </div>
 
-        <header className="vito-section-header relative z-10 mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <span className="vito-kicker mb-2">{channels.length} CANAIS EXIBIDOS</span>
-            <h1 className="vito-display-title text-4xl text-vito-ice">{headerTitle}</h1>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Filtrar por país"
-              value={selectedCountry}
-              onChange={(e) => onSelectCountry(e.target.value)}
-              className="vito-focus-ring border border-vito-cyan/40 bg-vito-surface px-2.5 py-2 font-mono text-xs text-white"
-            >
-              {countries.map((c) => (
-                <option key={c} value={c}>
-                  País: {c}
-                </option>
-              ))}
-            </select>
-            <select
-              aria-label="Filtrar por idioma"
-              value={selectedLanguage}
-              onChange={(e) => onSelectLanguage(e.target.value)}
-              className="vito-focus-ring border border-vito-cyan/40 bg-vito-surface px-2.5 py-2 font-mono text-xs text-white"
-            >
-              {languages.map((l) => (
-                <option key={l} value={l}>
-                  Idioma: {l.toUpperCase()}
-                </option>
-              ))}
-            </select>
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Buscar canal, rede ou região..."
-              className="vito-focus-ring w-64 border border-vito-cyan/40 bg-vito-surface px-3.5 py-2 font-mono text-xs text-white placeholder-slate-400"
-            />
+            {isCatalogView && (
+              <div className="flex flex-wrap items-center gap-2">
+                <select
+                  aria-label="Filtrar por país"
+                  value={selectedCountry}
+                  onChange={(e) => onSelectCountry(e.target.value)}
+                  className="vito-focus-ring border border-vito-cyan/40 bg-vito-surface px-2.5 py-2 font-mono text-xs text-white"
+                >
+                  {countries.map((c) => (
+                    <option key={c} value={c}>
+                      País: {c}
+                    </option>
+                  ))}
+                </select>
+                <select
+                  aria-label="Filtrar por idioma"
+                  value={selectedLanguage}
+                  onChange={(e) => onSelectLanguage(e.target.value)}
+                  className="vito-focus-ring border border-vito-cyan/40 bg-vito-surface px-2.5 py-2 font-mono text-xs text-white"
+                >
+                  {languages.map((l) => (
+                    <option key={l} value={l}>
+                      Idioma: {l.toUpperCase()}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
           </div>
         </header>
 
-        {workspaceTab === 'catalog' && (
-          <div className="relative z-10 mb-6 flex flex-wrap items-center">
-            {FILTER_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                onClick={() => onSelectAccessFilter(tab.id)}
-                className={`vito-focus-ring mb-2 mr-2 px-3 py-1.5 font-mono text-xs font-bold uppercase ${
-                  accessFilter === tab.id
-                    ? 'bg-vito-cyan text-vito-canvas'
-                    : 'border border-vito-cyan/30 bg-vito-surface text-slate-200 hover:border-vito-cyan'
-                }`}
-                style={{ transform: 'skewX(-8deg)' }}
-              >
-                <span style={{ display: 'inline-block', transform: 'skewX(8deg)' }}>{tab.label}</span>
-              </button>
-            ))}
+        <main className="relative min-w-0 flex-1 p-6 lg:p-8">
+          <div className="vito-watermark" aria-hidden="true">
+            {sectionHeading}
           </div>
-        )}
 
-        {workspaceTab === 'playlists' && <div className="relative z-10">{playlistPanel}</div>}
+          <div className="relative z-10">{videoStage}</div>
 
-        <div className="relative z-10">{videoStage}</div>
+          {workspaceTab === 'home' && <div className="relative z-10">{homeView}</div>}
 
-        {channels.length === 0 ? (
-          <div className="vito-surface-block relative z-10 p-6 font-mono text-xs text-slate-300">
-            {workspaceTab === 'playlists'
-              ? 'Nenhuma playlist particular importada ainda. Use o painel acima para importar um arquivo .m3u/.m3u8, colar texto ou carregar o exemplo HTTPS.'
-              : 'Nenhum canal corresponde aos filtros selecionados.'}
-          </div>
-        ) : (
-          <div className="relative z-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {channels.map((ch, idx) => {
-              const isFav = favorites.has(ch.channelId);
-              const isActive = ch.channelId === activeChannelId;
-              const meta = ACCESS_LABELS[ch.accessStatus];
-              const playable = isPlayableInApp(ch);
+          {workspaceTab === 'addons' && <div className="relative z-10">{addonPanel}</div>}
 
-              return (
-                <div
-                  key={ch.channelId}
-                  style={{ animationDelay: `${Math.min(idx * 25, 200)}ms` }}
-                  className={`vito-animate-in vito-card p-4 ${isActive ? 'vito-card--active' : ''}`}
-                >
-                  <div className="flex items-start justify-between">
-                    <span className={`vito-kicker ${meta.accent || isActive ? 'vito-kicker--accent' : ''}`}>
-                      {isActive && playable ? 'NO AR' : meta.tag}
-                    </span>
-                    <button
-                      type="button"
-                      aria-label={isFav ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
-                      onClick={() => onToggleFavorite(ch.channelId)}
-                      className="font-mono text-xs font-bold uppercase text-vito-cyan hover:text-white"
-                    >
-                      {isFav ? '★' : '☆'}
-                    </button>
-                  </div>
+          {workspaceTab === 'history' && <div className="relative z-10">{historyPanel}</div>}
 
-                  <h3 className="mt-3 font-heading text-lg font-bold leading-snug text-white">
-                    {ch.title}
-                  </h3>
-                  <p className="mt-1 font-mono text-xs text-slate-300">
-                    {ch.modality.toUpperCase()} // {ch.region}
-                  </p>
-                  <div className="mt-2 flex items-center justify-between font-mono text-[11px] text-slate-400">
-                    <span>{ch.network ?? ch.languages.join('/').toUpperCase()}</span>
-                    {ch.epg?.available ? (
-                      <span className="text-vito-cyan">EPG ({ch.epg.guidesCount})</span>
-                    ) : (
-                      <span>{ch.languages.join('/').toUpperCase()}</span>
-                    )}
-                  </div>
+          {workspaceTab === 'settings' && <div className="relative z-10">{settingsPanel}</div>}
 
-                  <button
-                    type="button"
-                    onClick={() => onPlayChannel(ch)}
-                    className={`vito-focus-ring mt-4 w-full px-3 py-2 text-xs ${
-                      playable ? 'vito-btn-primary' : 'vito-btn-secondary'
-                    }`}
-                  >
-                    <span>{isActive && playable ? 'Reproduzindo' : meta.cta}</span>
-                  </button>
+          {isCatalogView && (
+            <div className="relative z-10 min-w-0">
+              <div className="vito-section-header mb-5 flex flex-wrap items-end justify-between gap-3">
+                <div>
+                  <span className="vito-kicker mb-2">
+                    {items.length.toLocaleString('pt-BR')} ITENS EXIBIDOS
+                  </span>
+                  <h1 className="vito-display-title text-4xl text-vito-ice">{sectionHeading}</h1>
                 </div>
-              );
-            })}
-          </div>
-        )}
-      </main>
+
+                {showAccessFilters && (
+                  <div className="flex flex-wrap items-center">
+                    {FILTER_TABS.map((tab) => (
+                      <button
+                        key={tab.id}
+                        type="button"
+                        onClick={() => onSelectAccessFilter(tab.id)}
+                        className={`vito-focus-ring mb-2 mr-2 px-3 py-1.5 font-mono text-xs font-bold uppercase ${
+                          accessFilter === tab.id
+                            ? 'bg-vito-cyan text-vito-canvas'
+                            : 'border border-vito-cyan/30 bg-vito-surface text-slate-200 hover:border-vito-cyan'
+                        }`}
+                        style={{ transform: 'skewX(-8deg)' }}
+                      >
+                        <span style={{ display: 'inline-block', transform: 'skewX(8deg)' }}>
+                          {tab.label}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              {workspaceTab === 'playlists' && playlistPanel}
+
+              <VirtualizedCatalogGrid
+                items={items}
+                activeItemId={activeItemId}
+                activeChannelId={activeChannelId}
+                favorites={favorites}
+                emptyMessage={
+                  workspaceTab === 'playlists'
+                    ? 'Nenhuma playlist particular importada ainda. Use o painel acima para importar um arquivo .m3u/.m3u8, colar texto ou carregar o exemplo HTTPS.'
+                    : workspaceTab === 'movies' || workspaceTab === 'series' || workspaceTab === 'anime'
+                      ? 'Nenhum item encontrado com os filtros atuais. Ative o catálogo QA ou instale um addon compatível na aba Addons.'
+                      : 'Nenhum item corresponde aos filtros selecionados.'
+                }
+                onPlay={onPlayItem}
+                onOpenDetails={onOpenDetails}
+                onToggleFavorite={onToggleFavorite}
+              />
+            </div>
+          )}
+        </main>
+      </div>
     </div>
   );
 };

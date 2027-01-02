@@ -38,4 +38,14 @@
   /* Safe-area TV (5% overscan) */
   --vito-tv-overscan-x: 48px;
   --vito-tv-overscan-y: 27px;
+
+  /* R08 Streaming UI tokens (sem backdrop-filter para Chrome 60+) */
+  --vito-scrim: rgba(4, 11, 22, 0.92);
+  --vito-surface-rail: #071327;
+  --vito-surface-card-top: #0c1f3f;
+  --vito-surface-card-bot: #071327;
+  --vito-shadow-hard: 5px 5px 0px rgba(10, 34, 70, 0.95);
+  --vito-shadow-electric: 7px 7px 0px #0e7cff;
+  --vito-shadow-accent: 7px 7px 0px #ff2e54;
+  --vito-progress-track: rgba(60, 226, 255, 0.2);
 }

@@ -5,6 +5,7 @@ import type {
   PlayerErrorCode,
   PlayerStateSnapshot,
 } from '../../../../packages/platform-ports/src/index.js';
+import { formatDurationMs } from '../utils/streaming.js';
 
 interface WebVideoStageProps {
   readonly activeChannel: CatalogChannel | null;
@@ -12,8 +13,12 @@ interface WebVideoStageProps {
   readonly lastError: PlayerError | null;
   readonly isNativeMedia3: boolean;
   readonly canZap: boolean;
+  readonly seriesTitle?: string | null;
+  readonly episodeLabel?: string | null;
   readonly onAttachVideo: (el: HTMLVideoElement | null) => void;
   readonly onToggleMute: () => void;
+  readonly onTogglePlayPause?: () => void;
+  readonly onSeek?: (positionMs: number) => void;
   readonly onRetry: () => void;
   readonly onPrevChannel: () => void;
   readonly onNextChannel: () => void;
@@ -70,14 +75,28 @@ const AUTHZ_LABELS: Record<CatalogChannel['authorizationStatus'], string> = {
   restricted: 'Aut.: Restrita',
 };
 
+function isMp4Url(url: string | null | undefined): boolean {
+  if (!url) return false;
+  try {
+    const p = new URL(url).pathname.toLowerCase();
+    return p.endsWith('.mp4') || p.endsWith('.m4v') || p.endsWith('.webm');
+  } catch {
+    return false;
+  }
+}
+
 export const WebVideoStage: React.FC<WebVideoStageProps> = ({
   activeChannel,
   playerState,
   lastError,
   isNativeMedia3,
   canZap,
+  seriesTitle = null,
+  episodeLabel = null,
   onAttachVideo,
   onToggleMute,
+  onTogglePlayPause,
+  onSeek,
   onRetry,
   onPrevChannel,
   onNextChannel,
@@ -87,10 +106,13 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
   const isDirectPlayable =
     Boolean(activeChannel) &&
     (activeChannel?.accessStatus === 'approved_direct' ||
-      activeChannel?.accessStatus === 'user_playlist') &&
+      activeChannel?.accessStatus === 'user_playlist' ||
+      activeChannel?.sourceType === 'addon_stream') &&
     Boolean(activeChannel?.streamUrl);
 
   const shouldMountVideo = isDirectPlayable && !isNativeMedia3;
+  const isVod = Boolean(activeChannel && !activeChannel.isLive && isDirectPlayable);
+  const hasDuration = typeof playerState.durationMs === 'number' && playerState.durationMs > 0;
 
   useEffect(() => {
     if (shouldMountVideo) {
@@ -99,21 +121,33 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
       onAttachVideo(null);
     }
     return () => onAttachVideo(null);
-  // Channel changes are handled by PlayerPort.play(). Detaching here on every
-  // channel switch races that call and destroys the newly started HLS session.
-  // This effect only follows the actual mount state of the <video> element.
+    // Channel changes are handled by PlayerPort.play(). Detaching here on every
+    // channel switch races that call and destroys the newly started HLS session.
+    // This effect only follows the actual mount state of the <video> element.
   }, [shouldMountVideo, onAttachVideo]);
 
   if (!activeChannel && !lastError) {
     return null;
   }
 
-  const badge = activeChannel ? STATUS_BADGE[activeChannel.accessStatus] : null;
+  const badge = activeChannel
+    ? activeChannel.sourceType === 'addon_stream'
+      ? {
+          label: isMp4Url(activeChannel.streamUrl)
+            ? 'ADDON • VÍDEO DIRETO HTTPS'
+            : 'ADDON • HLS HTTPS',
+          accent: true,
+        }
+      : STATUS_BADGE[activeChannel.accessStatus]
+    : null;
 
   return (
-    <section className="vito-animate-in vito-surface-block mb-6 p-4">
-      <div className="mb-3 flex flex-wrap items-center justify-between border-b border-vito-cyan/20 pb-3">
-        <div>
+    <section
+      aria-label="Player de vídeo"
+      className="vito-animate-in vito-surface-block mb-6 p-3 sm:p-4"
+    >
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-vito-cyan/20 pb-3">
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             {badge && (
               <span className={`vito-kicker ${badge.accent ? 'vito-kicker--accent' : ''}`}>
@@ -131,7 +165,12 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
               </span>
             )}
           </div>
-          <h2 className="mt-2 font-heading text-xl font-bold text-white">
+          {(seriesTitle || episodeLabel) && (
+            <p className="mt-1.5 font-mono text-xs font-bold uppercase text-vito-cyan">
+              {[seriesTitle, episodeLabel].filter(Boolean).join(' • ')}
+            </p>
+          )}
+          <h2 className="mt-1.5 font-heading text-lg font-bold text-white sm:text-xl">
             {activeChannel?.title ?? 'Nenhum canal ativo'}
           </h2>
           {activeChannel && (
@@ -153,8 +192,8 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
           )}
         </div>
 
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          {canZap && (
+        <div className="flex flex-wrap items-center gap-2">
+          {canZap && !isVod && (
             <>
               <button
                 type="button"
@@ -248,6 +287,62 @@ export const WebVideoStage: React.FC<WebVideoStageProps> = ({
             />
           </div>
         ))}
+
+      {/* Barra de progresso e seek para VOD (MP4 / WebM / episódios) */}
+      {isVod && onSeek && (
+        <div className="mt-3 flex flex-wrap items-center gap-3 border border-vito-cyan/25 bg-vito-canvas px-3 py-2">
+          {onTogglePlayPause && (
+            <button
+              type="button"
+              onClick={onTogglePlayPause}
+              className="vito-focus-ring vito-btn-secondary px-2.5 py-1 text-[11px]"
+            >
+              <span>{playerState.state === 'playing' ? 'Pausar' : 'Reproduzir'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => onSeek(Math.max(0, playerState.positionMs - 10_000))}
+            className="vito-focus-ring border border-vito-cyan/35 px-2 py-1 font-mono text-[11px] text-vito-cyan hover:border-vito-cyan"
+          >
+            -10s
+          </button>
+          <div className="flex min-w-[140px] flex-1 items-center gap-2">
+            <span className="font-mono text-[11px] text-slate-200">
+              {formatDurationMs(playerState.positionMs)}
+            </span>
+            <input
+              type="range"
+              aria-label="Posição do vídeo"
+              min={0}
+              max={hasDuration ? playerState.durationMs! : Math.max(playerState.positionMs, 1000)}
+              value={Math.min(
+                playerState.positionMs,
+                hasDuration ? playerState.durationMs! : Math.max(playerState.positionMs, 1000),
+              )}
+              onChange={(e) => onSeek(Number(e.target.value))}
+              disabled={!hasDuration}
+              className="vito-seek-slider flex-1"
+            />
+            <span className="font-mono text-[11px] text-slate-400">
+              {hasDuration ? formatDurationMs(playerState.durationMs) : '--:--'}
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              onSeek(
+                hasDuration
+                  ? Math.min(playerState.durationMs!, playerState.positionMs + 10_000)
+                  : playerState.positionMs + 10_000,
+              )
+            }
+            className="vito-focus-ring border border-vito-cyan/35 px-2 py-1 font-mono text-[11px] text-vito-cyan hover:border-vito-cyan"
+          >
+            +10s
+          </button>
+        </div>
+      )}
 
       {activeChannel?.accessStatus === 'approved_embed' && activeChannel.embedUrl && (
         <div className="relative overflow-hidden border border-vito-cyan/30 bg-black">
