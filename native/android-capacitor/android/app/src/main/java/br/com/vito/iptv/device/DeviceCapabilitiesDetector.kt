@@ -10,7 +10,15 @@ import android.os.Build
 import android.util.DisplayMetrics
 import android.view.WindowManager
 import androidx.webkit.WebViewCompat
+import br.com.vito.iptv.player.LowRamBufferProfile
 import com.getcapacitor.JSObject
+
+data class HardwareDecoderFlags(
+    val avcH264: Boolean,
+    val hevcH265: Boolean,
+    val vp9: Boolean,
+    val av1: Boolean,
+)
 
 /**
  * Detector de capacidades reais do dispositivo Android (Celular, Android TV, Google TV e TV Box AOSP).
@@ -37,9 +45,23 @@ object DeviceCapabilitiesDetector {
         return uiModeManager?.currentModeType == Configuration.UI_MODE_TYPE_TELEVISION
     }
 
-    fun isLowRamDevice(context: Context): Boolean {
+    fun isLowRamSystemFlag(context: Context): Boolean {
         val am = context.getSystemService(Context.ACTIVITY_SERVICE) as? ActivityManager
         return am?.isLowRamDevice ?: false
+    }
+
+    fun isLowRamDevice(context: Context): Boolean {
+        val lowRam = isLowRamSystemFlag(context)
+        val totalMb = totalMemoryMb(context)
+        return lowRam || (totalMb in 1..LowRamBufferProfile.LOW_RAM_THRESHOLD_MB)
+    }
+
+    fun recommendedMaxVideoHeight(isLowRamFlag: Boolean, totalMemoryMb: Long): Int {
+        return when {
+            isLowRamFlag || (totalMemoryMb in 1..LowRamBufferProfile.ULTRA_LOW_RAM_THRESHOLD_MB) -> 720
+            totalMemoryMb in (LowRamBufferProfile.ULTRA_LOW_RAM_THRESHOLD_MB + 1)..LowRamBufferProfile.LOW_RAM_THRESHOLD_MB -> 1080
+            else -> 2160
+        }
     }
 
     fun totalMemoryMb(context: Context): Long {
@@ -56,7 +78,7 @@ object DeviceCapabilitiesDetector {
         return info.availMem / (1024L * 1024L)
     }
 
-    fun detectHardwareDecoders(): JSObject {
+    fun detectHardwareDecoderFlags(): HardwareDecoderFlags {
         var avc = false
         var hevc = false
         var vp9 = false
@@ -86,11 +108,21 @@ object DeviceCapabilitiesDetector {
             // Mantém flags conservadoras como false se MediaCodecList falhar
         }
 
+        return HardwareDecoderFlags(
+            avcH264 = avc,
+            hevcH265 = hevc,
+            vp9 = vp9,
+            av1 = av1,
+        )
+    }
+
+    fun detectHardwareDecoders(): JSObject {
+        val flags = detectHardwareDecoderFlags()
         return JSObject().apply {
-            put("avcH264", avc)
-            put("hevcH265", hevc)
-            put("vp9", vp9)
-            put("av1", av1)
+            put("avcH264", flags.avcH264)
+            put("hevcH265", flags.hevcH265)
+            put("vp9", flags.vp9)
+            put("av1", flags.av1)
         }
     }
 
@@ -108,7 +140,7 @@ object DeviceCapabilitiesDetector {
         val manualTv = isManualTvModeEnabled(context)
         val hasTouch = context.packageManager.hasSystemFeature(PackageManager.FEATURE_TOUCHSCREEN)
         val hasLeanback = context.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK)
-        val lowRam = isLowRamDevice(context)
+        val lowRamFlag = isLowRamSystemFlag(context)
         val totalMb = totalMemoryMb(context)
         val availMb = availableMemoryMb(context)
 
@@ -135,7 +167,8 @@ object DeviceCapabilitiesDetector {
             put("isTelevisionUiMode", isTvUi)
             put("manualTvModeEnabled", manualTv)
             put("hasTouchscreen", hasTouch)
-            put("isLowRamDevice", lowRam || (totalMb in 1..1536L))
+            put("isLowRamDevice", lowRamFlag || (totalMb in 1..LowRamBufferProfile.LOW_RAM_THRESHOLD_MB))
+            put("recommendedMaxVideoHeight", recommendedMaxVideoHeight(lowRamFlag, totalMb))
             put("totalMemoryMb", totalMb)
             put("availableMemoryMb", availMb)
             put("screenWidthPx", widthPx)

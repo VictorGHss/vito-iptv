@@ -17,8 +17,8 @@ import com.getcapacitor.PluginMethod
 import com.getcapacitor.annotation.CapacitorPlugin
 
 /**
- * Ponte nativa Capacitor 8 <-> AndroidX Media3 (`VitoMedia3`) — R04.
- * Suporta catálogo integrado autorizado e playlists particulares HTTPS locais do usuário.
+ * Ponte nativa Capacitor 8 <-> AndroidX Media3 (`VitoMedia3`) — R08.
+ * Suporta catálogo integrado autorizado, playlists particulares HTTPS locais e streams de addons.
  */
 @CapacitorPlugin(name = "VitoMedia3")
 class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
@@ -101,6 +101,13 @@ class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
         val isLive = call.getBoolean("isLive") ?: true
         val lowMemoryProfile = call.getBoolean("lowMemoryProfile") ?: false
         val sourceType = call.getString("sourceType")?.trim().takeUnless { it.isNullOrEmpty() } ?: "builtin_catalog"
+        val startPositionMs = (
+            call.getLong("startPositionMs")
+                ?: call.getDouble("startPositionMs")?.takeIf { it.isFinite() }?.toLong()
+                ?: 0L
+            ).coerceAtLeast(0L)
+        val mimeType = call.getString("mimeType")?.trim()?.takeIf { it.isNotEmpty() }
+        val mediaKind = call.getString("mediaKind")?.trim()?.takeIf { it.isNotEmpty() }
 
         when (val check = PlayerSessionBus.securityPolicy.validateInitialUrl(channelId, streamUrl, sourceType)) {
             is UrlValidationResult.Rejected -> {
@@ -119,8 +126,11 @@ class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
                     isLive = isLive,
                     lowMemoryProfile = lowMemoryProfile,
                     sourceType = sourceType,
+                    startPositionMs = startPositionMs,
+                    mimeType = mimeType,
+                    mediaKind = mediaKind,
                 )
-                activity.runOnUiThread {
+                activity?.runOnUiThread {
                     activity.startActivity(intent)
                 }
                 call.resolve()
@@ -148,6 +158,30 @@ class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
         } else {
             val prevChannel = PlayerSessionBus.stateMachine.current().channelId
             PlayerSessionBus.emitClosed("stopped", prevChannel)
+        }
+        call.resolve()
+    }
+
+    @PluginMethod
+    fun seek(call: PluginCall) {
+        val rawPositionMs = call.getLong("positionMs")
+            ?: call.getDouble("positionMs")?.takeIf { it.isFinite() }?.toLong()
+        if (rawPositionMs == null) {
+            call.reject("Parâmetro 'positionMs' obrigatório e numérico.", "INVALID_POSITION")
+            return
+        }
+        val positionMs = rawPositionMs.coerceAtLeast(0L)
+        val ctrl = PlayerSessionBus.controller()
+        if (ctrl != null) {
+            ctrl.seekTo(positionMs)
+        } else {
+            val current = PlayerSessionBus.stateMachine.current()
+            val snap = PlayerSessionBus.stateMachine.updatePlayback(
+                current.state,
+                positionMs,
+                current.durationMs,
+            )
+            onStateChanged(snap)
         }
         call.resolve()
     }
@@ -211,6 +245,10 @@ class VitoMedia3Plugin : Plugin(), PlayerSessionListener {
             put("channelId", channelId)
         }
         notifyListeners("closed", payload)
+    }
+
+    override fun onRemoteAction(action: String) {
+        emitRemoteAction(action)
     }
 
     private fun snapshotToJs(s: PlayerSnapshot): JSObject {

@@ -108,13 +108,20 @@ class StreamSecurityPolicyTest {
     }
 
     @Test
-    fun aceitaPlaylistParticularHttpsPublicaEBloqueiaRedePrivada() {
+    fun aceitaPlaylistParticularHttpsPublicaEBloqueiaRedePrivadaERedirects() {
         val ok = prodPolicy.validateInitialUrl(
             "pl-user-1",
             "https://cdn.operadora-autorizada.example/live/index.m3u8",
             "user_playlist",
         )
         assertTrue(ok is UrlValidationResult.Allowed)
+
+        val redirectOk = prodPolicy.validateRedirectOrSubordinateUrl(
+            "pl-user-1",
+            "https://edge.operadora-autorizada.example/live/seg_001.ts",
+            "user_playlist",
+        )
+        assertTrue(redirectOk is UrlValidationResult.Allowed)
 
         val ssrf = prodPolicy.validateInitialUrl(
             "pl-user-2",
@@ -123,11 +130,86 @@ class StreamSecurityPolicyTest {
         )
         assertEquals(SecurityErrorCode.PRIVATE_NETWORK_BLOCKED, (ssrf as UrlValidationResult.Rejected).code)
 
+        val ssrfRedirect = prodPolicy.validateRedirectOrSubordinateUrl(
+            "pl-user-1",
+            "https://10.0.0.5/internal/stream.m3u8",
+            "user_playlist",
+        )
+        assertEquals(SecurityErrorCode.PRIVATE_NETWORK_BLOCKED, (ssrfRedirect as UrlValidationResult.Rejected).code)
+
         val httpUser = prodPolicy.validateInitialUrl(
             "pl-user-3",
             "http://cdn.operadora-autorizada.example/live/index.m3u8",
             "user_playlist",
         )
         assertEquals(SecurityErrorCode.CLEARTEXT_BLOCKED, (httpUser as UrlValidationResult.Rejected).code)
+
+        val httpRedirect = prodPolicy.validateRedirectOrSubordinateUrl(
+            "pl-user-1",
+            "http://cdn.operadora-autorizada.example/live/seg_001.ts",
+            "user_playlist",
+        )
+        assertEquals(SecurityErrorCode.CLEARTEXT_BLOCKED, (httpRedirect as UrlValidationResult.Rejected).code)
+
+        val debugMetadataBlocked = debugPolicy.validateRedirectOrSubordinateUrl(
+            "pl-user-dbg",
+            "https://169.254.169.254/latest/meta-data/",
+            "user_playlist",
+        )
+        assertEquals(SecurityErrorCode.PRIVATE_NETWORK_BLOCKED, (debugMetadataBlocked as UrlValidationResult.Rejected).code)
+    }
+
+    @Test
+    fun validaAddonStreamComHttpsEstritoEAntiSsrfEmInicialERedirect() {
+        val ok = prodPolicy.validateInitialUrl(
+            "addon:br.vito.sample:movie:pd-001",
+            "https://cdn.authorized-addon.example/vod/movie.mp4",
+            "addon_stream",
+        )
+        assertTrue(ok is UrlValidationResult.Allowed)
+
+        val redirectOk = prodPolicy.validateRedirectOrSubordinateUrl(
+            "addon:br.vito.sample:movie:pd-001",
+            "https://edge-2.authorized-addon.example/vod/movie.mp4",
+            "addon_stream",
+        )
+        assertTrue(redirectOk is UrlValidationResult.Allowed)
+
+        // HTTP bloqueado tanto em produção quanto em debug para addon_stream
+        for (policy in listOf(prodPolicy, debugPolicy)) {
+            val httpInit = policy.validateInitialUrl(
+                "addon:sample:movie:1",
+                "http://cdn.authorized-addon.example/movie.mp4",
+                "addon_stream",
+            )
+            assertEquals(SecurityErrorCode.CLEARTEXT_BLOCKED, (httpInit as UrlValidationResult.Rejected).code)
+
+            val httpRedirect = policy.validateRedirectOrSubordinateUrl(
+                "addon:sample:movie:1",
+                "http://127.0.0.1:8080/movie.mp4",
+                "addon_stream",
+            )
+            assertEquals(SecurityErrorCode.CLEARTEXT_BLOCKED, (httpRedirect as UrlValidationResult.Rejected).code)
+        }
+
+        // Hosts privados, loopback e IPv4-mapped bloqueados em inicial e redirect (inclusive em debug)
+        val blockedHosts = listOf(
+            "https://127.0.0.1/movie.mp4",
+            "https://localhost/movie.mp4",
+            "https://10.0.0.8/movie.mp4",
+            "https://172.16.0.10/movie.mp4",
+            "https://192.168.1.25/movie.mp4",
+            "https://169.254.169.254/latest/meta-data",
+            "https://[::1]/movie.mp4",
+            "https://[::ffff:127.0.0.1]/movie.mp4",
+            "https://nas.local/movie.mp4",
+        )
+        for (url in blockedHosts) {
+            val initRes = debugPolicy.validateInitialUrl("addon:sample:movie:1", url, "addon_stream")
+            assertEquals("Esperado bloqueio SSRF inicial para $url", SecurityErrorCode.PRIVATE_NETWORK_BLOCKED, (initRes as UrlValidationResult.Rejected).code)
+
+            val redirRes = prodPolicy.validateRedirectOrSubordinateUrl("addon:sample:movie:1", url, "addon_stream")
+            assertEquals("Esperado bloqueio SSRF redirect para $url", SecurityErrorCode.PRIVATE_NETWORK_BLOCKED, (redirRes as UrlValidationResult.Rejected).code)
+        }
     }
 }
