@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T14:45:00Z",
+  "generatedAt": "2027-01-01T23:55:00Z",
   "policy": "Sem URLs de transmissão; apenas referência oficial e motivo do bloqueio ou assinatura.",
   "restricted": [
     {
@@ -146,6 +146,133 @@
       "officialReference": "https://plus.nasa.gov/",
       "reason": "Canal linear legado sem stream HLS ativo no iptv-org; substituído oficialmente pela plataforma NASA+.",
       "blocklistReason": null
+    },
+    {
+      "channelId": "cartoon-network",
+      "iptvOrgId": "CartoonNetworkLive.br",
+      "name": "Cartoon Network",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal infantil por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras de TV por assinatura.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "tooncast",
+      "iptvOrgId": "TooncastBrasil.br",
+      "name": "Tooncast",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal de desenhos clássicos por assinatura (Warner Bros. Discovery). Disponível em operadoras de TV por assinatura autorizadas.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "cartoonito",
+      "iptvOrgId": "CartoonitoLive.br",
+      "name": "Cartoonito",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal pré-escolar por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "nickelodeon",
+      "iptvOrgId": "Nickelodeon.br",
+      "name": "Nickelodeon",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.paramountplus.com/",
+      "reason": "Canal infantil por assinatura (Paramount). Acesso oficial via Paramount+ e operadoras de TV por assinatura.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "hbo",
+      "iptvOrgId": "HBO.br",
+      "name": "HBO",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal premium de filmes e séries por assinatura (HBO / WBD). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "hbo-family",
+      "iptvOrgId": "HBOFamily.br",
+      "name": "HBO Family",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal premium familiar de filmes por assinatura (HBO / WBD). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "telecine-premium",
+      "iptvOrgId": "TelecinePremium.br",
+      "name": "Telecine",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://globoplay.globo.com/telecine/",
+      "reason": "Rede brasileira de filmes por assinatura (Telecine). Acesso oficial via Globoplay + Telecine e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "tnt",
+      "iptvOrgId": "TNT.us",
+      "name": "TNT",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal de filmes, séries e premiações por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "warner-channel",
+      "iptvOrgId": "WarnerChannel.us",
+      "name": "Warner Channel",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal de séries e filmes por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "axn",
+      "iptvOrgId": "AXN.br",
+      "name": "AXN",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://br.axn.com/",
+      "reason": "Canal de séries policiais e ação por assinatura (Sony Pictures). Acesso oficial via operadoras de TV por assinatura.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "sony-channel",
+      "iptvOrgId": "SonyChannel.br",
+      "name": "Sony Channel",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://br.sonychannel.com/",
+      "reason": "Canal de séries e entretenimento por assinatura (Sony Pictures). Acesso oficial via operadoras de TV por assinatura.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "discovery-channel",
+      "iptvOrgId": "DiscoveryTheater.br",
+      "name": "Discovery",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal de documentários e ciência por assinatura (Warner Bros. Discovery). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "animal-planet",
+      "iptvOrgId": "AnimalPlanet.br",
+      "name": "Animal Planet",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.max.com/",
+      "reason": "Canal de documentários sobre natureza e vida selvagem por assinatura (WBD). Acesso oficial via Max e operadoras.",
+      "blocklistReason": null
+    },
+    {
+      "channelId": "national-geographic",
+      "iptvOrgId": "NationalGeographic.br",
+      "name": "National Geographic",
+      "accessStatus": "subscription_required",
+      "officialReference": "https://www.disneyplus.com/",
+      "reason": "Canal de documentários e exploração por assinatura (Disney). Acesso oficial via Disney+ e operadoras.",
+      "blocklistReason": null
     }
-  ]
+  ],
+  "version": "2027.01.01-r07-catalog-expansion"
 }
