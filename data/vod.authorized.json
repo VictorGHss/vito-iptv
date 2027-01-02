@@ -1,0 +1,1318 @@
+{
+  "schemaVersion": "1.0.0",
+  "updatedAt": "2027-01-02T01:50:00.000Z",
+  "policyNote": "Catálogo VOD composto exclusivamente por obras em Domínio Público ou licenciadas sob Creative Commons (CC-BY / CC0), com URLs HTTPS públicas verificadas por reprodução real em Chromium.",
+  "items": [
+    {
+      "id": "vod:movie:charade-1963",
+      "rawId": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+      "archiveIdentifier": "charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "Charada",
+      "originalTitle": "Charade",
+      "description": "Em Paris, uma viúva descobre que o falecido marido escondia uma fortuna roubada e passa a ser perseguida por quatro desconhecidos em um suspense cheio de reviravoltas.",
+      "genres": ["Mistério", "Suspense", "Comédia"],
+      "year": "1963",
+      "runtime": "113 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "authorizationNote": "Clássico em domínio público nos EUA (aviso de direitos autorais omitido no lançamento original de 1963), hospedado no Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:charade-1963:mp4-720p",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/charade-1963-cary-grant-audrey-hepburn-comedy-mystery-romance-thriller-full-movie/Charade_READY.mp4",
+          "label": "MP4 HD (720p • Internet Archive)",
+          "quality": "720p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:night-of-the-living-dead-1968",
+      "rawId": "Night.Of.The.Living.Dead_1080p",
+      "archiveIdentifier": "Night.Of.The.Living.Dead_1080p",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "A Noite dos Mortos-Vivos",
+      "originalTitle": "Night of the Living Dead",
+      "description": "Sete desconhecidos buscam abrigo em uma fazenda isolada da Pensilvânia enquanto hordas de mortos reanimados cercam a casa durante uma longa noite de terror.",
+      "genres": ["Terror", "Suspense", "Clássico"],
+      "year": "1968",
+      "runtime": "96 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Obra em domínio público (dir. George A. Romero, 1968) distribuída pelo acervo aberto do Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/Night.Of.The.Living.Dead_1080p",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:night-of-the-living-dead-1968:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_1080p.mp4",
+          "label": "MP4 (480p • Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-notld-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/Night.Of.The.Living.Dead_1080p/NightOfTheLivingDead_DVD5.asr.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:his-girl-friday-1940",
+      "rawId": "his_girl_friday",
+      "archiveIdentifier": "his_girl_friday",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "Jejum de Amor",
+      "originalTitle": "His Girl Friday",
+      "description": "Um editor de jornal astuto tenta impedir que sua ex-esposa e melhor repórter abandone a redação para se casar, envolvendo-a em uma última grande matéria policial.",
+      "genres": ["Comédia", "Romance", "Clássico"],
+      "year": "1940",
+      "runtime": "92 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Clássico de Howard Hawks (1940) em domínio público nos EUA, disponível no Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/his_girl_friday",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:his-girl-friday-1940:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/his_girl_friday/his_girl_friday.mp4",
+          "label": "MP4 (480p • Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-hgf-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/his_girl_friday/his_girl_friday.asr.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:house-on-haunted-hill-1959",
+      "rawId": "house_on_haunted_hill_ipod",
+      "archiveIdentifier": "house_on_haunted_hill_ipod",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "A Casa dos Maus Espíritos",
+      "originalTitle": "House on Haunted Hill",
+      "description": "Um milionário excêntrico oferece dez mil dólares a cinco convidados que conseguirem sobreviver a uma noite inteira em uma mansão supostamente assombrada.",
+      "genres": ["Terror", "Mistério", "Clássico"],
+      "year": "1959",
+      "runtime": "75 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Obra em domínio público (1959) distribuída pelo Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/house_on_haunted_hill_ipod",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:house-on-haunted-hill-1959:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.mp4",
+          "label": "MP4 (480p • Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-hohh-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/house_on_haunted_hill_ipod/house_on_haunted_hill.asr.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:the-general-1926",
+      "rawId": "The_General_Buster_Keaton",
+      "archiveIdentifier": "The_General_Buster_Keaton",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "A General",
+      "originalTitle": "The General",
+      "description": "Na Guerra Civil Americana, um maquinista interpretado por Buster Keaton embarca em uma perseguição ferroviária épica para recuperar sua locomotiva roubada e sua noiva.",
+      "genres": ["Aventura", "Comédia", "Clássico"],
+      "year": "1926",
+      "runtime": "79 min",
+      "country": "US",
+      "audioLanguages": ["silent"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Obra silenciosa em domínio público (1926) distribuída pelo Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/The_General_Buster_Keaton",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:the-general-1926:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/The_General_Buster_Keaton/The_General.mp4",
+          "label": "MP4 (480p • Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["silent"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:nosferatu-1922",
+      "rawId": "nosferatu_201508",
+      "archiveIdentifier": "nosferatu_201508",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "Nosferatu",
+      "originalTitle": "Nosferatu, eine Symphonie des Grauens",
+      "description": "Um jovem corretor viaja até os Cárpatos para fechar negócio com o sinistro Conde Orlok, desencadeando uma sombria epidemia de terror na Alemanha.",
+      "genres": ["Terror", "Clássico", "Fantasia"],
+      "year": "1922",
+      "runtime": "93 min",
+      "country": "DE",
+      "audioLanguages": ["silent"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "authorizationNote": "Marco do expressionismo alemão (F. W. Murnau, 1922) em domínio público.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/nosferatu_201508",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:nosferatu-1922:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/nosferatu_201508/dom-6567newnosferatu.mp4",
+          "label": "MP4 (360p • Internet Archive)",
+          "quality": "360p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["silent"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:suddenly-1954",
+      "rawId": "suddenly",
+      "archiveIdentifier": "suddenly",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "Subitamente",
+      "originalTitle": "Suddenly",
+      "description": "Três atiradores liderados por um veterano impiedoso invadem uma casa em uma pequena cidade americana para montar uma emboscada contra a comitiva presidencial.",
+      "genres": ["Suspense", "Drama", "Policial"],
+      "year": "1954",
+      "runtime": "76 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Filme noir de 1954 em domínio público nos EUA, disponível no Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/suddenly",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:suddenly-1954:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/suddenly/suddenly.mp4",
+          "label": "MP4 (480p • Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-suddenly-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/suddenly/suddenly.asr.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:trip-to-the-moon-1902",
+      "rawId": "le-voyage-dans-la-lune-1902-georges-melies",
+      "archiveIdentifier": "le-voyage-dans-la-lune-1902-georges-melies",
+      "kind": "movie",
+      "contentCategory": "feature_film",
+      "title": "Viagem à Lua",
+      "originalTitle": "Le Voyage dans la Lune",
+      "description": "Astrônomos visionários constroem uma cápsula disparada por um canhão gigante rumo à Lua, onde enfrentam criaturas misteriosas e maravilhas fantásticas.",
+      "genres": ["Ficção Científica", "Fantasia", "Clássico"],
+      "year": "1902",
+      "runtime": "15 min",
+      "country": "FR",
+      "audioLanguages": ["silent"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "authorizationNote": "Obra pioneira de Georges Méliès (1902) em domínio público mundial.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/le-voyage-dans-la-lune-1902-georges-melies",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:trip-to-the-moon-1902:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/le-voyage-dans-la-lune-1902-georges-melies/Le%20Voyage%20Dans%20La%20Lune%20-%20%281902%29%20-%20Georges%20M%C3%A9li%C3%A8s.ia.mp4",
+          "label": "MP4 (480p • Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["silent"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:big-buck-bunny-2008",
+      "rawId": "BigBuckBunny_328",
+      "archiveIdentifier": "BigBuckBunny_328",
+      "kind": "movie",
+      "contentCategory": "open_movie",
+      "title": "Big Buck Bunny",
+      "originalTitle": "Big Buck Bunny",
+      "description": "Um coelho gigante de bom coração decide dar uma lição criativa em três roedores travessos que perturbam a tranquilidade da floresta.",
+      "genres": ["Animação", "Comédia", "Família"],
+      "year": "2008",
+      "runtime": "10 min",
+      "country": "NL",
+      "audioLanguages": ["silent"],
+      "license": "CC-BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "authorizationNote": "Filme aberto oficial da Blender Foundation licenciado sob Creative Commons Atribuição 3.0 (CC-BY 3.0).",
+      "providerId": "blender-open-movies",
+      "providerName": "Blender Studio (CC-BY)",
+      "posterUrl": "https://archive.org/services/img/BigBuckBunny_328",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:big-buck-bunny-2008:hls",
+          "kind": "direct-hls",
+          "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+          "label": "HLS Adaptativo (HD • Mux/Blender)",
+          "quality": "HD",
+          "mimeType": "application/x-mpegURL",
+          "audioLanguages": ["silent"]
+        },
+        {
+          "id": "vod:movie:big-buck-bunny-2008:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4",
+          "label": "MP4 (Backup • Internet Archive)",
+          "quality": "SD",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["silent"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:sintel-2010",
+      "rawId": "Sintel",
+      "archiveIdentifier": "Sintel",
+      "kind": "movie",
+      "contentCategory": "open_movie",
+      "title": "Sintel",
+      "originalTitle": "Sintel",
+      "description": "Em uma jornada solitária por montanhas congeladas e terras antigas, a jovem Sintel busca incansavelmente reencontrar Scales, um filhote de dragão que se tornou seu único amigo.",
+      "genres": ["Fantasia", "Animação", "Aventura"],
+      "year": "2010",
+      "runtime": "15 min",
+      "country": "NL",
+      "audioLanguages": ["en"],
+      "license": "CC-BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "authorizationNote": "Filme aberto oficial da Blender Foundation licenciado sob Creative Commons Atribuição 3.0 (CC-BY 3.0).",
+      "providerId": "blender-open-movies",
+      "providerName": "Blender Studio (CC-BY)",
+      "posterUrl": "https://archive.org/services/img/Sintel",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:sintel-2010:mp4-2k",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/Sintel/sintel-2048-stereo.mp4",
+          "label": "MP4 Full HD (2K • Internet Archive)",
+          "quality": "1080p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:tears-of-steel-2012",
+      "rawId": "Tears-of-Steel",
+      "archiveIdentifier": "Tears-of-Steel",
+      "kind": "movie",
+      "contentCategory": "open_movie",
+      "title": "Tears of Steel",
+      "originalTitle": "Tears of Steel",
+      "description": "Em uma Amsterdã futurista dominada por máquinas, cientistas e guerreiros tentam recriar um instante decisivo do passado para impedir a extinção humana.",
+      "genres": ["Ficção Científica", "Ação"],
+      "year": "2012",
+      "runtime": "12 min",
+      "country": "NL",
+      "audioLanguages": ["en"],
+      "license": "CC-BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "authorizationNote": "Filme aberto oficial da Blender Foundation (Mango Project), licenciado sob CC-BY 3.0.",
+      "providerId": "blender-open-movies",
+      "providerName": "Blender Studio (CC-BY)",
+      "posterUrl": "https://archive.org/services/img/Tears-of-Steel",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:tears-of-steel-2012:hls",
+          "kind": "direct-hls",
+          "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+          "label": "HLS Adaptativo (HD • Unified Streaming)",
+          "quality": "HD",
+          "mimeType": "application/x-mpegURL",
+          "audioLanguages": ["en"]
+        },
+        {
+          "id": "vod:movie:tears-of-steel-2012:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/Tears-of-Steel/tears_of_steel_1080p.mp4",
+          "label": "MP4 (Backup • Internet Archive)",
+          "quality": "360p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:elephants-dream-2006",
+      "rawId": "ElephantsDream",
+      "archiveIdentifier": "ElephantsDream",
+      "kind": "movie",
+      "contentCategory": "open_movie",
+      "title": "Elephants Dream",
+      "originalTitle": "Elephants Dream",
+      "description": "Em uma imensa e surreal estrutura mecânica, o veterano Proog tenta guiar o jovem Emo através de corredores infinitos que parecem responder à imaginação de cada um.",
+      "genres": ["Ficção Científica", "Animação", "Drama"],
+      "year": "2006",
+      "runtime": "11 min",
+      "country": "NL",
+      "audioLanguages": ["en"],
+      "license": "CC-BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/us/",
+      "authorizationNote": "Primeiro filme aberto da Blender Foundation, licenciado sob Creative Commons Atribuição 3.0.",
+      "providerId": "blender-open-movies",
+      "providerName": "Blender Studio (CC-BY)",
+      "posterUrl": "https://archive.org/services/img/ElephantsDream",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:elephants-dream-2006:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/ElephantsDream/ed_1024.mp4",
+          "label": "MP4 (360p • Internet Archive)",
+          "quality": "360p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:cosmos-laundromat-2015",
+      "rawId": "CosmosLaundromatFirstCycle",
+      "archiveIdentifier": "CosmosLaundromatFirstCycle",
+      "kind": "movie",
+      "contentCategory": "open_movie",
+      "title": "Cosmos Laundromat: Primeiro Ciclo",
+      "originalTitle": "Cosmos Laundromat: First Cycle",
+      "description": "Em uma ilha desolada, uma ovelha desiludida recebe a oferta inesperada de um vendedor misterioso: viver uma nova existência em qualquer universo possível.",
+      "genres": ["Ficção Científica", "Animação", "Fantasia"],
+      "year": "2015",
+      "runtime": "12 min",
+      "country": "NL",
+      "audioLanguages": ["en"],
+      "license": "CC-BY 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "authorizationNote": "Filme aberto oficial do Blender Institute licenciado sob Creative Commons Atribuição 4.0 (CC-BY 4.0).",
+      "providerId": "blender-open-movies",
+      "providerName": "Blender Studio (CC-BY)",
+      "posterUrl": "https://archive.org/services/img/CosmosLaundromatFirstCycle",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:cosmos-laundromat-2015:mp4-1080p",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/CosmosLaundromatFirstCycle/Cosmos%20Laundromat%20-%20First%20Cycle%20%281080p%29.mp4",
+          "label": "MP4 Full HD (1080p • Internet Archive)",
+          "quality": "1080p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-cosmos-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/CosmosLaundromatFirstCycle/CosmosLaundromat-FirstCycle1080p.en.srt"
+        },
+        {
+          "id": "sub-cosmos-es",
+          "lang": "es",
+          "label": "Espanhol (SRT)",
+          "url": "https://archive.org/download/CosmosLaundromatFirstCycle/CosmosLaundromat-FirstCycle1080p.es.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:duck-and-cover-1951",
+      "rawId": "DuckandC1951",
+      "archiveIdentifier": "DuckandC1951",
+      "kind": "movie",
+      "contentCategory": "documentary",
+      "title": "Duck and Cover",
+      "originalTitle": "Duck and Cover",
+      "description": "Registro histórico da Guerra Fria produzido em 1951 para escolas norte-americanas, preservado pelo acervo Prelinger como documento de época.",
+      "genres": ["Documentário", "História"],
+      "year": "1951",
+      "runtime": "9 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Filme governamental em domínio público (Prelinger Archives / Internet Archive).",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Prelinger PD)",
+      "posterUrl": "https://archive.org/services/img/DuckandC1951",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:duck-and-cover-1951:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/DuckandC1951/DuckandC1951.ia.mp4",
+          "label": "MP4 (480p • Prelinger Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-duck-en",
+          "lang": "en",
+          "label": "Inglês (WebVTT)",
+          "url": "https://archive.org/download/DuckandC1951/DuckandC1951.asr.vtt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:destination-earth-1956",
+      "rawId": "Destinat1956",
+      "archiveIdentifier": "Destinat1956",
+      "kind": "movie",
+      "contentCategory": "documentary",
+      "title": "Destination Earth",
+      "originalTitle": "Destination Earth",
+      "description": "Curta documental animado da coleção Prelinger (1956) que imagina um viajante marciano descobrindo a indústria e o cotidiano energético da Terra na metade do século XX.",
+      "genres": ["Documentário", "História", "Animação"],
+      "year": "1956",
+      "runtime": "14 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Acervo histórico em domínio público (Prelinger Archives / Internet Archive).",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Prelinger PD)",
+      "posterUrl": "https://archive.org/services/img/Destinat1956",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:destination-earth-1956:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/Destinat1956/Destinat1956.mp4",
+          "label": "MP4 (480p • Prelinger Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-destearth-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/Destinat1956/Destinat1956.asr.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:nasa-gravity-in-space-2010",
+      "rawId": "OurWorldGravityInSpace",
+      "archiveIdentifier": "OurWorldGravityInSpace",
+      "kind": "movie",
+      "contentCategory": "documentary",
+      "title": "Gravidade no Espaço (NASA)",
+      "originalTitle": "Our World: Gravity in Space",
+      "description": "Especial educativo da NASA explicando como a microgravidade atua a bordo da Estação Espacial Internacional e por que os astronautas flutuam em órbita.",
+      "genres": ["Documentário", "Ciência", "Educativo"],
+      "year": "2010",
+      "runtime": "6 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "authorizationNote": "Obra produzida por agência federal dos EUA (NASA), em domínio público conforme diretrizes oficiais de mídia.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "NASA / Internet Archive",
+      "posterUrl": "https://archive.org/services/img/OurWorldGravityInSpace",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:nasa-gravity-in-space-2010:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/OurWorldGravityInSpace/OW48GravityOC.mp4",
+          "label": "MP4 (480p • NASA)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [
+        {
+          "id": "sub-nasa-grav-en",
+          "lang": "en",
+          "label": "Inglês (SRT)",
+          "url": "https://archive.org/download/OurWorldGravityInSpace/OW48_SubRip.srt"
+        }
+      ],
+      "episodes": []
+    },
+    {
+      "id": "vod:movie:apollo-11-16mm-1969",
+      "rawId": "Apollo1116mmOnboardFilm",
+      "archiveIdentifier": "Apollo1116mmOnboardFilm",
+      "kind": "movie",
+      "contentCategory": "documentary",
+      "title": "Apollo 11 — Filme 16mm de Bordo",
+      "originalTitle": "Apollo 11 16mm Onboard Film",
+      "description": "Imagens originais em película 16mm capturadas pela tripulação da missão Apollo 11 durante a histórica jornada humana até a Lua em julho de 1969.",
+      "genres": ["Documentário", "Ciência", "História"],
+      "year": "1969",
+      "runtime": "91 min",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público (NASA)",
+      "licenseUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+      "authorizationNote": "Registro histórico da NASA (1969) em domínio público nos EUA, preservado no Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "NASA / Internet Archive",
+      "posterUrl": "https://archive.org/services/img/Apollo1116mmOnboardFilm",
+      "backdropUrl": null,
+      "sources": [
+        {
+          "id": "vod:movie:apollo-11-16mm-1969:mp4",
+          "kind": "direct-mp4",
+          "url": "https://archive.org/download/Apollo1116mmOnboardFilm/apollo11_6_1.mp4",
+          "label": "MP4 (480p • NASA / Internet Archive)",
+          "quality": "480p",
+          "mimeType": "video/mp4",
+          "audioLanguages": ["en"]
+        }
+      ],
+      "subtitles": [],
+      "episodes": []
+    },
+    {
+      "id": "vod:series:sherlock-holmes-1954",
+      "rawId": "SherlockHolmes1954",
+      "archiveIdentifier": "SherlockHolmes1954",
+      "kind": "series",
+      "contentCategory": "series",
+      "title": "As Aventuras de Sherlock Holmes (1954)",
+      "originalTitle": "Sherlock Holmes (1954)",
+      "description": "Clássica série televisiva britânica estrelada por Ronald Howard e H. Marion Crawford. Acompanhe o detetive mais famoso do mundo e o Dr. Watson em mistérios engenhosos.",
+      "genres": ["Mistério", "Policial", "Clássico"],
+      "year": "1954",
+      "runtime": "26 min/ep",
+      "country": "GB",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Episódios da série de 1954 em domínio público, com legendas automáticas WebVTT do Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/SherlockHolmes-TheCaseoftheShyBallerina",
+      "backdropUrl": null,
+      "sources": [],
+      "subtitles": [],
+      "episodes": [
+        {
+          "id": "vod:episode:sherlock-holmes-1954:s1:e1",
+          "videoId": "SherlockHolmes-TheCaseoftheShyBallerina",
+          "archiveIdentifier": "SherlockHolmes-TheCaseoftheShyBallerina",
+          "season": 1,
+          "episode": 1,
+          "title": "O Caso da Bailarina Tímida",
+          "overview": "Um joalheiro desaparecido e um presente valioso levam Holmes e Watson aos bastidores de uma companhia de balé.",
+          "thumbnailUrl": "https://archive.org/services/img/SherlockHolmes-TheCaseoftheShyBallerina",
+          "releasedAt": "1954",
+          "runtimeMinutes": 26,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-sh-e1-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseoftheShyBallerina/TheCaseoftheShyBallerina.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:sherlock-holmes-1954:s1:e1:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseoftheShyBallerina/TheCaseoftheShyBallerina.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:sherlock-holmes-1954:s1:e2",
+          "videoId": "SherlockHolmes-TheCaseofLadyBeryl",
+          "archiveIdentifier": "SherlockHolmes-TheCaseofLadyBeryl",
+          "season": 1,
+          "episode": 2,
+          "title": "O Caso de Lady Beryl",
+          "overview": "Após um assassinato em um jantar elegante, Lady Beryl assume a culpa — mas Holmes suspeita que ela esconde a verdade.",
+          "thumbnailUrl": "https://archive.org/services/img/SherlockHolmes-TheCaseofLadyBeryl",
+          "releasedAt": "1954",
+          "runtimeMinutes": 27,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-sh-e2-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseofLadyBeryl/TheCaseofLadyBeryl.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:sherlock-holmes-1954:s1:e2:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseofLadyBeryl/TheCaseofLadyBeryl.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:sherlock-holmes-1954:s1:e3",
+          "videoId": "SherlockHolmes-TheCaseoftheCunninghamHeritage",
+          "archiveIdentifier": "SherlockHolmes-TheCaseoftheCunninghamHeritage",
+          "season": 1,
+          "episode": 3,
+          "title": "O Caso da Herança Cunningham",
+          "overview": "O primeiro encontro entre Sherlock Holmes e o Dr. Watson envolve o assassinato de um herdeiro e pistas minuciosas na cena do crime.",
+          "thumbnailUrl": "https://archive.org/services/img/SherlockHolmes-TheCaseoftheCunninghamHeritage",
+          "releasedAt": "1954",
+          "runtimeMinutes": 27,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-sh-e3-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseoftheCunninghamHeritage/TheCaseoftheCunninghamHeritage.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:sherlock-holmes-1954:s1:e3:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseoftheCunninghamHeritage/TheCaseoftheCunninghamHeritage.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:sherlock-holmes-1954:s1:e4",
+          "videoId": "SherlockHolmes-TheCaseoftheBelligerentGhost",
+          "archiveIdentifier": "SherlockHolmes-TheCaseoftheBelligerentGhost",
+          "season": 1,
+          "episode": 4,
+          "title": "O Caso do Fantasma Beligerante",
+          "overview": "Watson jura ter visto um fantasma em uma ponte enevoada de Londres, e Holmes investiga se há um plano criminoso por trás da aparição.",
+          "thumbnailUrl": "https://archive.org/services/img/SherlockHolmes-TheCaseoftheBelligerentGhost",
+          "releasedAt": "1954",
+          "runtimeMinutes": 27,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-sh-e4-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseoftheBelligerentGhost/TheCaseoftheBelligerentGhost.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:sherlock-holmes-1954:s1:e4:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SherlockHolmes-TheCaseoftheBelligerentGhost/TheCaseoftheBelligerentGhost.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vod:series:beverly-hillbillies-1962",
+      "rawId": "The_Beverly_Hillbillies",
+      "archiveIdentifier": "Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+      "kind": "series",
+      "contentCategory": "series",
+      "title": "A Família Buscapé",
+      "originalTitle": "The Beverly Hillbillies",
+      "description": "Após descobrir petróleo em suas terras nos montes Ozark, a humilde família Clampett se muda para uma mansão luxuosa em Beverly Hills, rendendo situações hilárias.",
+      "genres": ["Comédia", "Família", "Clássico"],
+      "year": "1962",
+      "runtime": "25 min/ep",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Episódios clássicos da primeira temporada em domínio público (renovação de direitos não efetuada na época), hospedados no Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+      "backdropUrl": null,
+      "sources": [],
+      "subtitles": [],
+      "episodes": [
+        {
+          "id": "vod:episode:beverly-hillbillies-1962:s1:e1",
+          "videoId": "Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+          "archiveIdentifier": "Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+          "season": 1,
+          "episode": 1,
+          "title": "Os Clampetts Encontram Petróleo",
+          "overview": "Um tiro acidental de Jed revela uma reserva milionária de petróleo e transforma a vida de toda a família.",
+          "thumbnailUrl": "https://archive.org/services/img/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil",
+          "releasedAt": "1962",
+          "runtimeMinutes": 25,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-bh-e1-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil/BH01_The_Clampetts_Strike_Oil.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:beverly-hillbillies-1962:s1:e1:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep01_The_Clampetts_Strike_Oil/BH01_The_Clampetts_Strike_Oil_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:beverly-hillbillies-1962:s1:e2",
+          "videoId": "Beverly_Hillbillies_Ep02_Getting_Settled",
+          "archiveIdentifier": "Beverly_Hillbillies_Ep02_Getting_Settled",
+          "season": 1,
+          "episode": 2,
+          "title": "Instalando-se em Beverly Hills",
+          "overview": "Os Clampetts chegam à nova mansão e confundem o luxo de Hollywood com hábitos simples do interior.",
+          "thumbnailUrl": "https://archive.org/services/img/Beverly_Hillbillies_Ep02_Getting_Settled",
+          "releasedAt": "1962",
+          "runtimeMinutes": 25,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-bh-e2-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep02_Getting_Settled/BH02_Getting_Settled.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:beverly-hillbillies-1962:s1:e2:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep02_Getting_Settled/BH02_Getting_Settled_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:beverly-hillbillies-1962:s1:e6",
+          "videoId": "Beverly_Hillbillies_Ep06_Trick_Or_Treat",
+          "archiveIdentifier": "Beverly_Hillbillies_Ep06_Trick_Or_Treat",
+          "season": 1,
+          "episode": 6,
+          "title": "Doces ou Travessuras",
+          "overview": "Na noite de Halloween, a família decide encarar as fantasias dos vizinhos à moda antiga dos Ozarks.",
+          "thumbnailUrl": "https://archive.org/services/img/Beverly_Hillbillies_Ep06_Trick_Or_Treat",
+          "releasedAt": "1962",
+          "runtimeMinutes": 25,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-bh-e6-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep06_Trick_Or_Treat/BH06_Trick_Or_Treat.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:beverly-hillbillies-1962:s1:e6:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep06_Trick_Or_Treat/BH06_Trick_Or_Treat_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:beverly-hillbillies-1962:s1:e7",
+          "videoId": "Beverly_Hillbillies_Ep07_The_Servants",
+          "archiveIdentifier": "Beverly_Hillbillies_Ep07_The_Servants",
+          "season": 1,
+          "episode": 7,
+          "title": "Os Empregados",
+          "overview": "Os novos vizinhos tentam ensinar etiqueta contratando funcionários, mas Vovó e Jed têm seus próprios métodos.",
+          "thumbnailUrl": "https://archive.org/services/img/Beverly_Hillbillies_Ep07_The_Servants",
+          "releasedAt": "1962",
+          "runtimeMinutes": 25,
+          "audioLanguages": ["en"],
+          "subtitles": [
+            {
+              "id": "sub-bh-e7-en",
+              "lang": "en",
+              "label": "Inglês (WebVTT)",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep07_The_Servants/BH07_The_Servants.autogenerated.vtt"
+            }
+          ],
+          "sources": [
+            {
+              "id": "vod:episode:beverly-hillbillies-1962:s1:e7:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Beverly_Hillbillies_Ep07_The_Servants/BH07_The_Servants_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vod:anime:superman-fleischer-1941",
+      "rawId": "SupermanCartoonsVideoQualityUpgrades",
+      "archiveIdentifier": "SupermanCartoonsVideoQualityUpgrades",
+      "kind": "anime",
+      "contentCategory": "animation",
+      "title": "Superman — Desenhos Clássicos (Fleischer)",
+      "originalTitle": "Superman (Fleischer Studios, 1941–1942)",
+      "description": "Os icônicos curtas animados em Technicolor produzidos pelos estúdios Fleischer nos anos 1940, restaurados e em domínio público.",
+      "genres": ["Animação", "Ação", "Clássico"],
+      "year": "1941",
+      "runtime": "9 min/ep",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "authorizationNote": "Curtas clássicos Fleischer Studios (1941–1942) em domínio público, hospedados no Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/SupermanCartoonsVideoQualityUpgrades",
+      "backdropUrl": null,
+      "sources": [],
+      "subtitles": [],
+      "episodes": [
+        {
+          "id": "vod:episode:superman-fleischer-1941:s1:e1",
+          "videoId": "SupermanCartoonsVideoQualityUpgrades:1:1",
+          "archiveIdentifier": "SupermanCartoonsVideoQualityUpgrades",
+          "season": 1,
+          "episode": 1,
+          "title": "O Cientista Louco",
+          "overview": "Um cientista ameaça destruir Metrópolis com um raio eletromagnético e sequestra Lois Lane.",
+          "thumbnailUrl": "https://archive.org/services/img/SupermanCartoonsVideoQualityUpgrades",
+          "releasedAt": "1941",
+          "runtimeMinutes": 10,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:superman-fleischer-1941:s1:e1:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SupermanCartoonsVideoQualityUpgrades/SupermanmadScientist.mp4",
+              "label": "MP4 (576p • Internet Archive)",
+              "quality": "576p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:superman-fleischer-1941:s1:e2",
+          "videoId": "SupermanCartoonsVideoQualityUpgrades:1:2",
+          "archiveIdentifier": "SupermanCartoonsVideoQualityUpgrades",
+          "season": 1,
+          "episode": 2,
+          "title": "Os Monstros Mecânicos",
+          "overview": "Robôs gigantes atacam museus e cofres de Metrópolis enquanto Clark Kent investiga o crime.",
+          "thumbnailUrl": "https://archive.org/services/img/SupermanCartoonsVideoQualityUpgrades",
+          "releasedAt": "1941",
+          "runtimeMinutes": 11,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:superman-fleischer-1941:s1:e2:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SupermanCartoonsVideoQualityUpgrades/SupermanmechanicalMonster.mp4",
+              "label": "MP4 (576p • Internet Archive)",
+              "quality": "576p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:superman-fleischer-1941:s1:e3",
+          "videoId": "SupermanCartoonsVideoQualityUpgrades:1:3",
+          "archiveIdentifier": "SupermanCartoonsVideoQualityUpgrades",
+          "season": 1,
+          "episode": 3,
+          "title": "O Trem Bilionário",
+          "overview": "Um trem carregado de ouro sofre uma sabotagem dramática e Superman precisa salvá-lo antes da queda.",
+          "thumbnailUrl": "https://archive.org/services/img/SupermanCartoonsVideoQualityUpgrades",
+          "releasedAt": "1941",
+          "runtimeMinutes": 9,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:superman-fleischer-1941:s1:e3:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SupermanCartoonsVideoQualityUpgrades/SupermanbillionDollarLimited.mp4",
+              "label": "MP4 (576p • Internet Archive)",
+              "quality": "576p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:superman-fleischer-1941:s1:e4",
+          "videoId": "SupermanCartoonsVideoQualityUpgrades:1:4",
+          "archiveIdentifier": "SupermanCartoonsVideoQualityUpgrades",
+          "season": 1,
+          "episode": 4,
+          "title": "Terremoto Elétrico",
+          "overview": "Um inventor revoltado provoca tremores artificiais sob a ilha de Manhattan exigindo o retorno de suas terras.",
+          "thumbnailUrl": "https://archive.org/services/img/SupermanCartoonsVideoQualityUpgrades",
+          "releasedAt": "1942",
+          "runtimeMinutes": 9,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:superman-fleischer-1941:s1:e4:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/SupermanCartoonsVideoQualityUpgrades/SupermanelectricEarthquake.mp4",
+              "label": "MP4 (576p • Internet Archive)",
+              "quality": "576p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vod:anime:caminandes-blender",
+      "rawId": "Caminandes1LlamaDrama",
+      "archiveIdentifier": "Caminandes1LlamaDrama",
+      "kind": "anime",
+      "contentCategory": "animation",
+      "title": "Caminandes (Blender Studio)",
+      "originalTitle": "Caminandes",
+      "description": "Série de curtas animados em 3D criada pelo Blender Studio sobre Koro, uma lhama determinada da Patagônia em busca de comida do outro lado do caminho.",
+      "genres": ["Animação", "Comédia", "Família"],
+      "year": "2013",
+      "runtime": "2 min/ep",
+      "country": "NL",
+      "audioLanguages": ["silent"],
+      "license": "CC-BY 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "authorizationNote": "Série aberta oficial da Blender Foundation licenciada sob Creative Commons Atribuição 3.0 (CC-BY 3.0).",
+      "providerId": "blender-open-movies",
+      "providerName": "Blender Studio (CC-BY)",
+      "posterUrl": "https://archive.org/services/img/Caminandes1LlamaDrama",
+      "backdropUrl": null,
+      "sources": [],
+      "subtitles": [],
+      "episodes": [
+        {
+          "id": "vod:episode:caminandes-blender:s1:e1",
+          "videoId": "Caminandes1LlamaDrama",
+          "archiveIdentifier": "Caminandes1LlamaDrama",
+          "season": 1,
+          "episode": 1,
+          "title": "Llama Drama",
+          "overview": "Koro enfrenta o trânsito de uma estrada solitária da Patagônia tentando atravessar para comer capim fresco.",
+          "thumbnailUrl": "https://archive.org/services/img/Caminandes1LlamaDrama",
+          "releasedAt": "2013",
+          "runtimeMinutes": 2,
+          "audioLanguages": ["silent"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:caminandes-blender:s1:e1:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Caminandes1LlamaDrama/01_llama_drama_1080p.mp4",
+              "label": "MP4 Full HD (1080p • Blender)",
+              "quality": "1080p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["silent"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:caminandes-blender:s1:e2",
+          "videoId": "Caminandes2GranDillama",
+          "archiveIdentifier": "Caminandes2GranDillama",
+          "season": 1,
+          "episode": 2,
+          "title": "Gran Dillama",
+          "overview": "Desta vez o obstáculo entre Koro e um banquete suculento é uma cerca elétrica inesperada.",
+          "thumbnailUrl": "https://archive.org/services/img/Caminandes2GranDillama",
+          "releasedAt": "2013",
+          "runtimeMinutes": 2,
+          "audioLanguages": ["silent"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:caminandes-blender:s1:e2:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Caminandes2GranDillama/02_gran_dillama_1080p.mp4",
+              "label": "MP4 Full HD (1080p • Blender)",
+              "quality": "1080p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["silent"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:caminandes-blender:s1:e3",
+          "videoId": "CaminandesLlamigos",
+          "archiveIdentifier": "CaminandesLlamigos",
+          "season": 1,
+          "episode": 3,
+          "title": "Llamigos",
+          "overview": "Em pleno inverno patagônico, Koro disputa uma única frutinha congelada com um pinguim bem esperto.",
+          "thumbnailUrl": "https://archive.org/services/img/CaminandesLlamigos",
+          "releasedAt": "2016",
+          "runtimeMinutes": 3,
+          "audioLanguages": ["silent"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:caminandes-blender:s1:e3:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/CaminandesLlamigos/Caminandes_%20Llamigos-1080p.mp4",
+              "label": "MP4 Full HD (1080p • Blender)",
+              "quality": "1080p",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["silent"]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vod:anime:popeye-classics-1954",
+      "rawId": "Popeye_Cooking_With_Gags_1954",
+      "archiveIdentifier": "Popeye_Cooking_With_Gags_1954",
+      "kind": "anime",
+      "contentCategory": "animation",
+      "title": "Popeye — Desenhos Clássicos",
+      "originalTitle": "Popeye the Sailor",
+      "description": "Curtas clássicos coloridos do marinheiro Popeye, Olívia Palito e Brutus dos anos 1950 disponíveis em domínio público.",
+      "genres": ["Animação", "Comédia", "Clássico"],
+      "year": "1954",
+      "runtime": "6 min/ep",
+      "country": "US",
+      "audioLanguages": ["en"],
+      "license": "Domínio Público",
+      "licenseUrl": "https://creativecommons.org/licenses/publicdomain/",
+      "authorizationNote": "Curtas de Popeye em domínio público (Famous Studios, anos 1950) distribuídos pelo Internet Archive.",
+      "providerId": "archive.org-public-domain",
+      "providerName": "Internet Archive (Domínio Público)",
+      "posterUrl": "https://archive.org/services/img/Popeye_forPresident",
+      "backdropUrl": null,
+      "sources": [],
+      "subtitles": [],
+      "episodes": [
+        {
+          "id": "vod:episode:popeye-classics-1954:s1:e1",
+          "videoId": "Popeye_Cooking_With_Gags_1954",
+          "archiveIdentifier": "Popeye_Cooking_With_Gags_1954",
+          "season": 1,
+          "episode": 1,
+          "title": "Cozinhando com Travessuras",
+          "overview": "Popeye tenta preparar um bolo de primeiro de abril enquanto Brutus apronta todas na cozinha.",
+          "thumbnailUrl": "https://archive.org/services/img/Popeye_Cooking_With_Gags_1954",
+          "releasedAt": "1954",
+          "runtimeMinutes": 7,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:popeye-classics-1954:s1:e1:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Popeye_Cooking_With_Gags_1954/Popeye_Cookin_with_Gags_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:popeye-classics-1954:s1:e2",
+          "videoId": "Popeye_forPresident",
+          "archiveIdentifier": "Popeye_forPresident",
+          "season": 1,
+          "episode": 2,
+          "title": "Popeye para Presidente",
+          "overview": "Popeye e Brutus disputam a presidência do país e o voto decisivo de Olívia Palito.",
+          "thumbnailUrl": "https://archive.org/services/img/Popeye_forPresident",
+          "releasedAt": "1956",
+          "runtimeMinutes": 6,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:popeye-classics-1954:s1:e2:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Popeye_forPresident/Popeye_forPresident_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        },
+        {
+          "id": "vod:episode:popeye-classics-1954:s1:e3",
+          "videoId": "Popeye_Nearlyweds",
+          "archiveIdentifier": "Popeye_Nearlyweds",
+          "season": 1,
+          "episode": 3,
+          "title": "Recém-Casados",
+          "overview": "O grande dia do casamento de Popeye e Olívia sofre interferências atrapalhadas de Brutus.",
+          "thumbnailUrl": "https://archive.org/services/img/Popeye_Nearlyweds",
+          "releasedAt": "1956",
+          "runtimeMinutes": 6,
+          "audioLanguages": ["en"],
+          "subtitles": [],
+          "sources": [
+            {
+              "id": "vod:episode:popeye-classics-1954:s1:e3:mp4",
+              "kind": "direct-mp4",
+              "url": "https://archive.org/download/Popeye_Nearlyweds/Popeye_Nearlyweds_512kb.mp4",
+              "label": "MP4 (Internet Archive)",
+              "quality": "SD",
+              "mimeType": "video/mp4",
+              "audioLanguages": ["en"]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
