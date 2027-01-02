@@ -8,6 +8,7 @@ import {
 } from '../../../../packages/core/src/index.js';
 import type { InstalledAddonRecord } from '../../../../packages/platform-ports/src/index.js';
 import { getAddonAdapterBundle, type SafeResolvedSources } from '../adapters/addonAdapter.js';
+import { isImageBlocked, recordImageFailure } from '../utils/imageFallbackCache.js';
 import { buildTitleInitials, formatDurationMs, getKindLabel } from '../utils/streaming.js';
 
 interface MediaDetailModalProps {
@@ -49,7 +50,7 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
   const [streamsLoading, setStreamsLoading] = useState<boolean>(false);
   const [streamsError, setStreamsError] = useState<string | null>(null);
   const [showBlocked, setShowBlocked] = useState<boolean>(false);
-  const [imgFailed, setImgFailed] = useState<boolean>(false);
+  const [, setImageFailureTick] = useState<number>(0);
 
   const owningAddon = useMemo(
     () =>
@@ -200,12 +201,15 @@ export const MediaDetailModal: React.FC<MediaDetailModalProps> = ({
         {/* Cabeçalho Hero do Modal */}
         <div className="flex flex-col gap-4 border-b border-vito-cyan/20 pb-5 sm:flex-row">
           <div className="relative h-44 w-full shrink-0 overflow-hidden border border-vito-cyan/30 bg-vito-canvas sm:h-52 sm:w-40">
-            {artUrl && !imgFailed ? (
+            {artUrl && !isImageBlocked(artUrl) ? (
               <img
                 src={artUrl}
                 alt={detail.title}
                 referrerPolicy="no-referrer"
-                onError={() => setImgFailed(true)}
+                onError={() => {
+                  recordImageFailure(artUrl);
+                  setImageFailureTick((tick) => tick + 1);
+                }}
                 className="h-full w-full object-cover"
               />
             ) : (

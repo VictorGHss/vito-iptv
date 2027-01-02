@@ -3,6 +3,7 @@ import { useWindowVirtualizer } from '@tanstack/react-virtual';
 import type { CatalogItem } from '../../../../packages/core/src/index.js';
 import { getChannelFavoriteKey } from '../utils/streaming.js';
 import { CompactMediaCard } from './CompactMediaCard.js';
+import { SearchIcon } from './SectionIcons.js';
 
 interface VirtualizedCatalogGridProps {
   readonly items: readonly CatalogItem[];
@@ -11,6 +12,9 @@ interface VirtualizedCatalogGridProps {
   readonly favorites: ReadonlySet<string>;
   readonly mobile?: boolean;
   readonly emptyMessage: string;
+  readonly emptyTitle?: string;
+  readonly emptyCtaLabel?: string;
+  readonly onEmptyAction?: () => void;
   readonly onPlay: (item: CatalogItem) => void;
   readonly onOpenDetails?: (item: CatalogItem) => void;
   readonly onToggleFavorite: (favKey: string) => void;
@@ -18,10 +22,16 @@ interface VirtualizedCatalogGridProps {
 
 const VIRTUALIZATION_THRESHOLD = 60;
 
-function computeColumnCount(width: number, mobile: boolean): number {
-  if (mobile) {
-    return width >= 360 ? 2 : 1;
+function computeColumnCount(width: number, mobile: boolean, isPosterGrid: boolean): number {
+  if (isPosterGrid) {
+    if (mobile) return width >= 480 ? 3 : 2;
+    if (width >= 1280) return 6;
+    if (width >= 1024) return 5;
+    if (width >= 768) return 4;
+    if (width >= 480) return 3;
+    return 2;
   }
+  if (mobile) return width >= 340 ? 2 : 1;
   if (width >= 1220) return 4;
   if (width >= 900) return 3;
   if (width >= 540) return 2;
@@ -35,12 +45,19 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
   favorites,
   mobile = false,
   emptyMessage,
+  emptyTitle = 'Nenhum resultado encontrado',
+  emptyCtaLabel,
+  onEmptyAction,
   onPlay,
   onOpenDetails,
   onToggleFavorite,
 }) => {
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const [cols, setCols] = useState<number>(() => (mobile ? 2 : 4));
+  const isPosterGrid = useMemo(
+    () => items.length > 0 && items.every((it) => it.kind !== 'live'),
+    [items],
+  );
+  const [cols, setCols] = useState<number>(() => (mobile ? 2 : isPosterGrid ? 5 : 4));
   const [scrollMargin, setScrollMargin] = useState<number>(0);
 
   const shouldVirtualize = items.length > VIRTUALIZATION_THRESHOLD;
@@ -52,7 +69,7 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
 
     const updateMetrics = () => {
       const rect = node.getBoundingClientRect();
-      setCols(computeColumnCount(rect.width || window.innerWidth, mobile));
+      setCols(computeColumnCount(rect.width || window.innerWidth, mobile, isPosterGrid));
       setScrollMargin(Math.max(0, Math.round(rect.top + window.scrollY)));
     };
 
@@ -68,9 +85,8 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
       resizeObserver?.disconnect();
       window.removeEventListener('resize', updateMetrics);
     };
-  }, [shouldVirtualize, mobile, items.length, activeChannelId]);
+  }, [shouldVirtualize, mobile, isPosterGrid, items.length, activeChannelId]);
 
-  // Recalcula scrollMargin ao abrir/fechar o player acima do grid
   useEffect(() => {
     if (!shouldVirtualize) return;
     const timer = window.setTimeout(() => {
@@ -89,14 +105,29 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
 
   const virtualizer = useWindowVirtualizer({
     count: rowCount,
-    estimateSize: () => (mobile ? 310 : 350),
+    estimateSize: () => (isPosterGrid ? (mobile ? 330 : 380) : mobile ? 255 : 290),
     overscan: 3,
     scrollMargin,
   });
 
   if (items.length === 0) {
     return (
-      <div className="vito-surface-block p-5 font-mono text-xs text-slate-300">{emptyMessage}</div>
+      <div className="vito-surface-block flex flex-col items-center justify-center px-6 py-12 text-center">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#122340] text-[#38bdf8]">
+          <SearchIcon className="h-5 w-5" />
+        </div>
+        <h2 className="mt-4 font-heading text-lg font-semibold text-white">{emptyTitle}</h2>
+        <p className="mt-1.5 max-w-md text-sm leading-relaxed text-[#9cb4d4]">{emptyMessage}</p>
+        {emptyCtaLabel && onEmptyAction && (
+          <button
+            type="button"
+            onClick={onEmptyAction}
+            className="vito-focus-ring vito-btn-primary mt-5 min-h-[42px] px-5 text-sm"
+          >
+            <span>{emptyCtaLabel}</span>
+          </button>
+        )}
+      </div>
     );
   }
 
@@ -108,9 +139,13 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
     return (
       <div
         className={
-          mobile
-            ? 'vito-mobile-grid grid gap-2'
-            : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+          isPosterGrid
+            ? mobile
+              ? 'vito-mobile-poster-grid grid gap-3'
+              : 'grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6'
+            : mobile
+              ? 'vito-mobile-grid grid gap-2.5'
+              : 'grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
         }
       >
         {items.map((item) => (
@@ -133,10 +168,7 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
 
   return (
     <div ref={containerRef} className="w-full min-w-0">
-      <div
-        className="relative w-full"
-        style={{ height: `${virtualizer.getTotalSize()}px` }}
-      >
+      <div className="relative w-full" style={{ height: `${virtualizer.getTotalSize()}px` }}>
         {virtualRows.map((virtualRow) => {
           const startIdx = virtualRow.index * cols;
           const slice = items.slice(startIdx, startIdx + cols);
@@ -148,14 +180,14 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
               className="absolute left-0 top-0 w-full"
               style={{
                 transform: `translateY(${virtualRow.start - virtualizer.options.scrollMargin}px)`,
-                paddingBottom: mobile ? '10px' : '18px',
+                paddingBottom: mobile ? '10px' : '16px',
               }}
             >
               <div
                 className="grid min-w-0"
                 style={{
                   gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-                  gap: mobile ? '8px' : '16px',
+                  gap: mobile ? '10px' : '16px',
                 }}
               >
                 {slice.map((item) => (
@@ -178,8 +210,8 @@ export const VirtualizedCatalogGrid: React.FC<VirtualizedCatalogGridProps> = ({
         })}
       </div>
 
-      <p className="mt-3 text-center font-mono text-[11px] text-slate-400">
-        {items.length.toLocaleString('pt-BR')} itens na lista • grade virtualizada para baixo consumo de memória
+      <p className="mt-4 text-center text-xs text-[#7c95b8]">
+        {items.length.toLocaleString('pt-BR')} itens carregados com rolagem otimizada
       </p>
     </div>
   );

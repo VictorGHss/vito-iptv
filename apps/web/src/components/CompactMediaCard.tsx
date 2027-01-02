@@ -1,12 +1,13 @@
-import React, { useId, useState } from 'react';
+import React, { useState } from 'react';
 import type { CatalogItem } from '../../../../packages/core/src/index.js';
+import { isImageBlocked, recordImageFailure } from '../utils/imageFallbackCache.js';
 import {
   buildTitleInitials,
-  catalogChannelStatusLabels,
   getChannelFavoriteKey,
   getItemBadge,
   getItemPrimaryCta,
 } from '../utils/streaming.js';
+import { ExternalLinkIcon, InfoIcon, PlayIcon, StarIcon } from './SectionIcons.js';
 
 interface CompactMediaCardProps {
   readonly item: CatalogItem;
@@ -20,11 +21,11 @@ interface CompactMediaCardProps {
   readonly onToggleFavorite: (favKey: string) => void;
 }
 
-const ACCENT_HUES: readonly string[] = [
-  'linear-gradient(135deg, #0b234a 0%, #102b57 52%, #0e7cff 100%)',
-  'linear-gradient(135deg, #071934 0%, #123468 58%, #0a63cc 100%)',
-  'linear-gradient(135deg, #0a1f3d 0%, #182b57 55%, #3f1c3a 100%)',
-  'linear-gradient(135deg, #05162d 0%, #0d325e 52%, #0f6894 100%)',
+const POSTER_GRADIENTS: readonly string[] = [
+  'linear-gradient(160deg, #102447 0%, #091529 55%, #050c18 100%)',
+  'linear-gradient(160deg, #0d2a52 0%, #09172e 58%, #050c18 100%)',
+  'linear-gradient(160deg, #12213d 0%, #0a1426 55%, #050c18 100%)',
+  'linear-gradient(160deg, #0b243f 0%, #091426 56%, #050c18 100%)',
 ];
 
 function pickCardGradient(seed: string): string {
@@ -32,7 +33,7 @@ function pickCardGradient(seed: string): string {
   for (let i = 0; i < seed.length; i += 1) {
     hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
   }
-  return ACCENT_HUES[hash % ACCENT_HUES.length];
+  return POSTER_GRADIENTS[hash % POSTER_GRADIENTS.length];
 }
 
 export const CompactMediaCard: React.FC<CompactMediaCardProps> = ({
@@ -46,185 +47,192 @@ export const CompactMediaCard: React.FC<CompactMediaCardProps> = ({
   onOpenDetails,
   onToggleFavorite,
 }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const detailsId = useId();
+  const [, setImageFailureTick] = useState(0);
 
-  const mediaUrl = item.posterUrl ?? item.logoUrl ?? item.imageUrl ?? null;
-  const isPoster = Boolean(item.posterUrl);
-  const showImage = Boolean(mediaUrl) && !imgFailed;
+  const isVodKind = item.kind === 'movie' || item.kind === 'series' || item.kind === 'anime';
+  const posterUrl = item.posterUrl ?? null;
+  const logoUrl = item.logoUrl ?? (!isVodKind ? item.imageUrl ?? null : null);
+  const hasPoster = Boolean(posterUrl) && !isImageBlocked(posterUrl);
+  const hasLogo = Boolean(logoUrl) && !hasPoster && !isImageBlocked(logoUrl);
+
+  const handleImageError = (failedUrl: string | null) => {
+    recordImageFailure(failedUrl);
+    setImageFailureTick((tick) => tick + 1);
+  };
+
   const badge = getItemBadge(item);
   const cta = getItemPrimaryCta(item, isActive);
   const favKey = getChannelFavoriteKey(item);
   const initials = buildTitleInitials(item.title);
-  const ch = item.channel;
-  const techLabels = ch ? catalogChannelStatusLabels(ch) : null;
+  const isLiveBadge =
+    (isActive && item.isPlayableInApp && item.kind === 'live') ||
+    (badge.tone === 'live' && item.kind === 'live');
+  const badgeText = isActive && item.isPlayableInApp ? 'No ar' : badge.label;
+
+  const subtitleText =
+    episodeLabel ??
+    item.subtitle ??
+    `${item.category}${item.country ? ` • ${item.country}` : ''}`;
+
+  const showDetailsButton =
+    Boolean(onOpenDetails) && item.providerKind !== 'addon' && isVodKind;
 
   return (
     <article
-      className={`vito-card flex h-full min-w-0 flex-col overflow-hidden ${isActive ? 'vito-card--active' : ''} ${
-        compact ? 'p-2' : 'p-3'
+      className={`vito-card group flex h-full min-w-0 flex-col overflow-hidden ${
+        isActive ? 'vito-card--active' : ''
       }`}
     >
+      {/* Área visual: 2:3 vertical para VOD (filmes/séries/anime) e 16:10 para canais ao vivo */}
       <div
-        className={`relative w-full overflow-hidden border border-vito-cyan/20 bg-vito-canvas ${
-          compact ? 'aspect-[16/10]' : 'aspect-video'
+        className={`relative w-full shrink-0 overflow-hidden bg-[#081324] ${
+          isVodKind ? 'aspect-[2/3]' : 'aspect-[16/10]'
         }`}
+        style={{ background: pickCardGradient(item.id) }}
       >
-        {showImage ? (
-          <img
-            src={mediaUrl!}
-            alt={item.title}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            onError={() => setImgFailed(true)}
-            className={`h-full w-full ${isPoster ? 'object-cover' : 'object-contain p-3'}`}
-          />
-        ) : (
-          <div
-            className="relative flex h-full w-full flex-col items-center justify-center overflow-hidden"
-            style={{ background: pickCardGradient(item.id) }}
-            aria-hidden="true"
-          >
-            <div className="vito-card-halftone" />
-            <span className="vito-card-initials">{initials}</span>
-            <span className="relative z-10 mt-1 max-w-[90%] truncate px-2 font-mono text-[10px] uppercase tracking-widest text-vito-cyan/90">
-              {item.category}
-            </span>
-          </div>
-        )}
+        <button
+          type="button"
+          onClick={() => onPlay(item)}
+          aria-label={`${cta}: ${item.title}`}
+          className="vito-focus-ring flex h-full w-full items-center justify-center overflow-hidden p-0 text-left"
+        >
+          {hasPoster ? (
+            <>
+              <img
+                src={posterUrl!}
+                alt={item.title}
+                loading="lazy"
+                decoding="async"
+                referrerPolicy="no-referrer"
+                onError={() => handleImageError(posterUrl)}
+                className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#050c18]/95 via-[#050c18]/35 to-transparent"
+              />
+            </>
+          ) : hasLogo ? (
+            <div className="flex h-full w-full items-center justify-center p-4">
+              <div
+                className={`vito-logo-plate ${
+                  isVodKind ? 'h-[36%] w-[78%]' : 'h-[72%] w-[82%]'
+                }`}
+              >
+                <img
+                  src={logoUrl!}
+                  alt={item.title}
+                  loading="lazy"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={() => handleImageError(logoUrl)}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+            </div>
+          ) : (
+            <div className="flex h-full w-full flex-col items-center justify-center px-3 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-[rgba(148,184,232,0.2)] bg-[#0e203d] shadow-inner">
+                <span className="vito-card-initials !text-lg">{initials}</span>
+              </div>
+              <span className="mt-2 max-w-full truncate text-[11px] font-medium text-[#9cb4d4]">
+                {item.category}
+              </span>
+            </div>
+          )}
+        </button>
 
-        <div className="absolute left-1.5 top-1.5 max-w-[calc(100%-3rem)]">
+        {/* Único badge limpo */}
+        <div className="pointer-events-none absolute left-2 top-2 max-w-[calc(100%-3.25rem)]">
           <span
-            className={`vito-kicker truncate !px-2 !py-0.5 !text-[10px] ${
-              badge.accent || isActive ? 'vito-kicker--accent' : ''
+            className={`inline-flex max-w-full items-center gap-1.5 truncate rounded-full px-2 py-0.5 text-[10px] font-semibold leading-snug ${
+              isLiveBadge
+                ? 'bg-[#050c18]/90 text-white ring-1 ring-[rgba(255,46,84,0.45)]'
+                : badge.tone === 'verified'
+                  ? 'bg-[#050c18]/90 text-[#6ee7b7] ring-1 ring-[rgba(52,211,153,0.4)]'
+                  : 'bg-[#050c18]/85 text-[#cfe3fc] ring-1 ring-[rgba(148,184,232,0.22)]'
             }`}
           >
-            {isActive && item.isPlayableInApp ? 'NO AR' : badge.label}
+            {isLiveBadge && <span className="vito-live-dot" aria-hidden="true" />}
+            {badge.tone === 'verified' && !isLiveBadge && (
+              <span
+                className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400"
+                aria-hidden="true"
+              />
+            )}
+            <span className="truncate">{badgeText}</span>
           </span>
         </div>
 
+        {/* Favorito */}
         <button
           type="button"
-          onClick={() => onToggleFavorite(favKey)}
+          onClick={(e) => {
+            e.stopPropagation();
+            onToggleFavorite(favKey);
+          }}
           aria-label={isFavorite ? 'Remover dos favoritos' : 'Adicionar aos favoritos'}
           aria-pressed={isFavorite}
-          className={`vito-focus-ring absolute right-1 top-1 flex items-center justify-center bg-vito-canvas/90 font-mono text-sm font-bold text-vito-cyan transition-colors hover:text-white ${
-            compact ? 'min-h-[36px] min-w-[36px]' : 'min-h-[36px] min-w-[36px]'
+          className={`vito-focus-ring absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+            isFavorite
+              ? 'border-[#38bdf8]/60 bg-[#0e7cff] text-white'
+              : 'border-[rgba(148,184,232,0.22)] bg-[#050c18]/85 text-[#c7d7eb] hover:text-white'
           }`}
-          style={{ border: '1px solid rgba(60, 226, 255, 0.35)' }}
         >
-          {isFavorite ? '★' : '☆'}
+          <StarIcon className="h-3.5 w-3.5" filled={isFavorite} />
         </button>
 
+        {/* Barra de progresso fina (crimson reservado) */}
         {typeof progressPercent === 'number' && progressPercent > 0 && progressPercent < 100 && (
-          <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-vito-canvas/90">
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1 bg-[rgba(5,12,24,0.8)]">
             <div
-              className="h-full bg-vito-accent"
+              className="h-full bg-[#ff2e54]"
               style={{ width: `${Math.min(100, Math.max(4, progressPercent))}%` }}
             />
           </div>
         )}
       </div>
 
-      <div className="mt-2.5 flex min-w-0 flex-1 flex-col">
+      {/* Corpo limpo do card (sem rodapé de detalhes técnicos) */}
+      <div className={`flex min-w-0 flex-1 flex-col ${compact ? 'p-2.5' : 'p-3'}`}>
         <h3
-          className={`font-heading font-bold leading-snug text-white ${
-            compact ? 'line-clamp-2 text-sm' : 'line-clamp-2 text-base'
+          className={`line-clamp-2 font-heading font-semibold leading-snug text-[#f1f6fd] ${
+            compact ? 'text-[13px]' : 'text-sm'
           }`}
           title={item.title}
         >
           {item.title}
         </h3>
 
-        <p className="mt-1 truncate font-mono text-[11px] text-slate-300">
-          {episodeLabel
-            ? episodeLabel
-            : item.subtitle ?? `${item.category}${item.country ? ` • ${item.country}` : ''}`}
+        <p className="mt-1 truncate text-xs text-[#8ea7c7]" title={subtitleText}>
+          {subtitleText}
         </p>
 
-        <div className="mt-auto pt-2.5">
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => onPlay(item)}
-              className={`vito-focus-ring min-h-[38px] flex-1 px-2.5 py-1.5 text-[11px] sm:text-xs ${
-                item.isPlayableInApp ? 'vito-btn-primary' : 'vito-btn-secondary'
-              }`}
-            >
-              <span className="truncate">{cta}</span>
-            </button>
-
-            {onOpenDetails && item.providerKind !== 'addon' && item.kind !== 'live' && (
-              <button
-                type="button"
-                onClick={() => onOpenDetails(item)}
-                aria-label={`Ver detalhes de ${item.title}`}
-                className="vito-focus-ring vito-btn-secondary min-h-[38px] px-2.5 py-1.5 text-[11px]"
-              >
-                <span>Info</span>
-              </button>
-            )}
-          </div>
-
+        <div className="mt-auto flex items-center gap-1.5 pt-2.5">
           <button
             type="button"
-            aria-expanded={expanded}
-            aria-controls={detailsId}
-            onClick={() => setExpanded((v) => !v)}
-            className="vito-focus-ring mt-2 flex w-full items-center justify-between border-t border-vito-cyan/15 pt-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-slate-300 hover:text-vito-cyan"
+            onClick={() => onPlay(item)}
+            className={`vito-focus-ring min-h-[36px] flex-1 truncate px-2.5 py-1.5 text-xs ${
+              item.isPlayableInApp ? 'vito-btn-primary' : 'vito-btn-secondary'
+            }`}
           >
-            <span>Detalhes técnicos</span>
-            <span aria-hidden="true">{expanded ? '▲' : '▼'}</span>
+            {item.isPlayableInApp ? (
+              <PlayIcon className="h-3 w-3 shrink-0" />
+            ) : (
+              <ExternalLinkIcon className="h-3 w-3 shrink-0" />
+            )}
+            <span className="truncate">{cta}</span>
           </button>
 
-          {expanded && (
-            <div
-              id={detailsId}
-              className="mt-1.5 space-y-1 border-l-2 border-vito-cyan/40 bg-vito-canvas px-2.5 py-2 font-mono text-[11px] leading-snug text-slate-200"
+          {showDetailsButton && (
+            <button
+              type="button"
+              onClick={() => onOpenDetails!(item)}
+              aria-label={`Ver detalhes de ${item.title}`}
+              className="vito-focus-ring vito-btn-secondary min-h-[36px] min-w-[36px] shrink-0 px-2 text-xs"
             >
-              {ch ? (
-                <>
-                  <div>
-                    <span className="text-vito-cyan">Modalidade:</span> {ch.modality.toUpperCase()} //{' '}
-                    {ch.region}
-                  </div>
-                  <div>
-                    <span className="text-vito-cyan">EPG:</span>{' '}
-                    {ch.epg?.available
-                      ? `${ch.epg.primarySite ?? 'Disponível'} (${ch.epg.guidesCount})`
-                      : 'Sem guia vinculado'}
-                  </div>
-                  <div>
-                    <span className="text-vito-cyan">Origem:</span> {ch.sourceOrigin}
-                  </div>
-                  {techLabels && (
-                    <div>
-                      <span className="text-vito-cyan">Status:</span> Sinal {techLabels.tech} • Auth{' '}
-                      {techLabels.auth} • Aut. {techLabels.authz}
-                    </div>
-                  )}
-                  <p className="break-words text-slate-300">{ch.authorizationEvidence}</p>
-                </>
-              ) : (
-                <>
-                  <div>
-                    <span className="text-vito-cyan">Provedor:</span> {item.providerName}
-                  </div>
-                  <div>
-                    <span className="text-vito-cyan">Tipo:</span> {item.kind.toUpperCase()}
-                  </div>
-                  <div>
-                    <span className="text-vito-cyan">Gêneros:</span>{' '}
-                    {item.genres.join(', ') || 'Geral'}
-                  </div>
-                  {item.media?.description && (
-                    <p className="break-words text-slate-300">{item.media.description}</p>
-                  )}
-                </>
-              )}
-            </div>
+              <InfoIcon className="h-3.5 w-3.5" />
+            </button>
           )}
         </div>
       </div>
