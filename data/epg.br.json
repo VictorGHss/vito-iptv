@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T23:55:00Z",
+  "generatedAt": "2027-01-02T00:40:00Z",
   "timezone": "America/Sao_Paulo",
   "sources": [
     "iptv-org/api (guides.json)",
@@ -1809,7 +1809,746 @@
         "mi.tv"
       ],
       "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "terra-viva",
+      "epgId": "TerraViva.br",
+      "timezone": "America/Sao_Paulo",
+      "guidesCount": 2,
+      "primarySite": "meuguia.tv",
+      "sites": [
+        "meuguia.tv",
+        "mi.tv"
+      ],
+      "brazilTvEpgEligible": true
+    },
+    {
+      "channelId": "caillou",
+      "epgId": "Caillou.fr",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "clan-internacional-rtve",
+      "epgId": "ClanInternacional.es",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "movistarplus.es",
+      "sites": [
+        "movistarplus.es"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "moviesphere",
+      "epgId": "MovieSphere.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "outersphere",
+      "epgId": "OuterSphere.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "tribeca-channel",
+      "epgId": "TribecaChannel.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "wu-tang-collection",
+      "epgId": "WuTangCollection.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "mytime-movie-network-es",
+      "epgId": "MyTimeMovieNetwork.es",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "new-k-movies",
+      "epgId": "NEWKMOVIES.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "runtime-espa-ol",
+      "epgId": "RuntimeEspanol.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "cin-western-fr",
+      "epgId": "CineWestern.fr",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "cin-nanar",
+      "epgId": "CineNanar.fr",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "portlandia",
+      "epgId": "Portlandia.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "snl-vault",
+      "epgId": "SNLVault.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "anger-management-channel",
+      "epgId": "AngerManagementChannel.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "hell-s-kitchen",
+      "epgId": "HellsKitchen.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "midsomer-murders",
+      "epgId": "MidsomerMurders.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "mythbusters",
+      "epgId": "Mythbusters.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "mcleod-s-daughters",
+      "epgId": "McLeodsDaughters.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "johnny-carson-tv",
+      "epgId": "JohnnyCarsonTV.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "tvtv.us",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "the-carol-burnett-show",
+      "epgId": "TheCarolBurnettShow.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "tvtv.us",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "are-we-there-yet",
+      "epgId": "AreWeThereYet.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "hersphere",
+      "epgId": "HerSphere.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "fr-quence-novelas",
+      "epgId": "FrequenceNovelas.fr",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "tyc-sports",
+      "epgId": "TyCSports.ar",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "directv.com.uy",
+      "sites": [
+        "directv.com.uy",
+        "gatotv.com",
+        "mi.tv",
+        "tvtv.us"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "sportitalia",
+      "epgId": "Sportitalia.it",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "guida.tv",
+      "sites": [
+        "guida.tv",
+        "superguidatv.it",
+        "teleboy.ch",
+        "tv.blue.ch"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "sportitalia-solocalcio",
+      "epgId": "SportitaliaSolocalcio.it",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "tv.blue.ch",
+      "sites": [
+        "tv.blue.ch"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "inter-tv",
+      "epgId": "InterTV.it",
+      "timezone": "UTC",
+      "guidesCount": 5,
+      "primarySite": "guida.tv",
+      "sites": [
+        "guida.tv",
+        "guidatv.sky.it",
+        "sky.com",
+        "superguidatv.it",
+        "tv.blue.ch"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "tennis-channel",
+      "epgId": "TennisChannel.us",
+      "timezone": "UTC",
+      "guidesCount": 8,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "orangetv.orange.es",
+        "plex.tv",
+        "pluto.tv",
+        "tvguide.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "pfl-mma",
+      "epgId": "PFLMMA.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "pga-tour",
+      "epgId": "PGATour.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "tsn-the-ocho",
+      "epgId": "TSNTheOcho.ca",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "cricket-gold",
+      "epgId": "CricketGold.au",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "world-of-freesports",
+      "epgId": "WorldofFreesports.de",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "teleboy.ch",
+      "sites": [
+        "teleboy.ch"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "world-poker-tour",
+      "epgId": "WorldPokerTour.us",
+      "timezone": "UTC",
+      "guidesCount": 6,
+      "primarySite": "distro.tv",
+      "sites": [
+        "distro.tv",
+        "i.mjh.nz",
+        "pluto.tv",
+        "tvtv.us",
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "bloomberg-originals",
+      "epgId": "BloombergOriginals.us",
+      "timezone": "UTC",
+      "guidesCount": 6,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "osn.com",
+        "plex.tv",
+        "singtel.com",
+        "starhubtvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "waterbear",
+      "epgId": "WaterBear.ch",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "watch.whaletvplus.com",
+      "sites": [
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "inwild",
+      "epgId": "INWILD.nl",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "watch.whaletvplus.com",
+      "sites": [
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "law-crime",
+      "epgId": "LawCrime.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "tvpassport.com",
+        "tvtv.us"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "court-tv",
+      "epgId": "CourtTV.us",
+      "timezone": "UTC",
+      "guidesCount": 5,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "tvpassport.com",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "deadly-women",
+      "epgId": "DeadlyWomen.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "pluto.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "love-pets",
+      "epgId": "LovePets.ca",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "inwonder",
+      "epgId": "InWonder.nl",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "trace-brazuca",
+      "epgId": "TraceBrazuca.fr",
+      "timezone": "UTC",
+      "guidesCount": 5,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "mi.tv",
+        "nostv.pt",
+        "plex.tv",
+        "zap.co.ao"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "trace-latina",
+      "epgId": "TraceLatina.fr",
+      "timezone": "UTC",
+      "guidesCount": 6,
+      "primarySite": "canalplus.com",
+      "sites": [
+        "canalplus.com",
+        "chaines-tv.orange.fr",
+        "orangetv.orange.es",
+        "tv.blue.ch",
+        "tv.post.lu"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "vevo-pop",
+      "epgId": "VevoPop.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "pluto.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "vevo-latino",
+      "epgId": "VevoLatino.us",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "qwest-tv",
+      "epgId": "QwestTV.fr",
+      "timezone": "UTC",
+      "guidesCount": 5,
+      "primarySite": "dens.tv",
+      "sites": [
+        "dens.tv",
+        "i.mjh.nz",
+        "orangetv.orange.es",
+        "plex.tv",
+        "watch.whaletvplus.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "sol-m-sica",
+      "epgId": "SolMusica.es",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "orangetv.orange.es",
+      "sites": [
+        "orangetv.orange.es",
+        "programacion-tv.elpais.com"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "radio-italia-tv",
+      "epgId": "RadioItaliaTV.it",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "guidatv.sky.it",
+      "sites": [
+        "guidatv.sky.it",
+        "sky.com",
+        "superguidatv.it",
+        "tv.blue.ch"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "stingray-classic-rock",
+      "epgId": "StingrayClassicRock.ca",
+      "timezone": "UTC",
+      "guidesCount": 5,
+      "primarySite": "distro.tv",
+      "sites": [
+        "distro.tv",
+        "i.mjh.nz",
+        "plex.tv",
+        "tvtv.us",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "stingray-everything-80s",
+      "epgId": "StingrayEverything80s.ca",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "xumo.tv",
+      "sites": [
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "stingray-today-s-k-pop",
+      "epgId": "StingrayTodaysKPop.ca",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "pbs",
+      "epgId": "PBS.us",
+      "timezone": "UTC",
+      "guidesCount": 2,
+      "primarySite": "tvguide.com",
+      "sites": [
+        "tvguide.com",
+        "tvtv.us"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "classic-arts-showcase",
+      "epgId": "ClassicArtsShowcase.us",
+      "timezone": "UTC",
+      "guidesCount": 1,
+      "primarySite": "tvtv.us",
+      "sites": [
+        "tvtv.us"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "the-jamie-oliver-channel",
+      "epgId": "TheJamieOliverChannel.us",
+      "timezone": "UTC",
+      "guidesCount": 4,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "plex.tv",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
+    },
+    {
+      "channelId": "america-s-test-kitchen",
+      "epgId": "AmericasTestKitchen.us",
+      "timezone": "UTC",
+      "guidesCount": 3,
+      "primarySite": "i.mjh.nz",
+      "sites": [
+        "i.mjh.nz",
+        "pluto.tv",
+        "xumo.tv"
+      ],
+      "brazilTvEpgEligible": false
     }
   ],
-  "version": "2027.01.01-r07-catalog-expansion"
+  "version": "2027.01.02-r08-catalog-expansion"
 }
