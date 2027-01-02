@@ -279,6 +279,44 @@ describe('playerAdapter R04/R08 — Player Unificado e Taxonomia de Erros', () =
     ]);
   });
 
+  it.each(['startup', 'resume'] as const)(
+    'ignora AbortError de %s após trocar de sessão no mesmo vídeo',
+    async (phase) => {
+      const adapter = createUnifiedPlayerAdapter();
+      const errors = vi.fn();
+      adapter.onError(errors);
+      let rejectOldPlay!: (error: DOMException) => void;
+      const oldPlay = new Promise<void>((_, reject) => { rejectOldPlay = reject; });
+      const play = vi.fn<() => Promise<void>>().mockResolvedValue(undefined);
+      if (phase === 'startup') play.mockReturnValueOnce(oldPlay);
+      const video = createFakeVideoElement({ play });
+      adapter.attachVideoElement(video);
+
+      const stream = {
+        channelId: 'fixture-a',
+        title: 'Fixture',
+        streamUrl: 'https://vito-r09.example/a.mp4',
+        isLive: true,
+        sourceType: 'user_playlist',
+      } as const;
+
+      try {
+        await adapter.play(stream);
+        if (phase === 'resume') play.mockReturnValueOnce(oldPlay);
+        const resume = phase === 'resume' ? adapter.resume() : undefined;
+        await adapter.play({ ...stream, channelId: 'fixture-b', streamUrl: 'https://vito-r09.example/b.mp4' });
+        video.onplaying?.(new Event('playing'));
+        rejectOldPlay(new DOMException('interrupted by load()', 'AbortError'));
+        await resume;
+
+        expect(errors).not.toHaveBeenCalled();
+        expect(await adapter.getState()).toMatchObject({ state: 'playing', channelId: 'fixture-b' });
+      } finally {
+        await adapter.stop();
+      }
+    },
+  );
+
   it('preserva HTTP 403 sem inferir autenticação a partir da recusa', () => {
     expect(classifyHlsError(
       { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 403, text: 'Forbidden', url: '' } },

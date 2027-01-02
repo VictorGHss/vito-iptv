@@ -518,10 +518,13 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
     async resume(): Promise<void> {
       if (isNative) return VitoMedia3.resume();
-      if (!videoEl) return;
+      const video = videoEl;
+      const generation = playbackGeneration;
+      if (!video) return;
       try {
-        await videoEl.play();
+        await video.play();
       } catch (error) {
+        if (generation !== playbackGeneration || video !== videoEl) return;
         const channelId = snapshot.channelId;
         if (channelId) {
           const blocked = error instanceof DOMException && error.name === 'NotAllowedError';
