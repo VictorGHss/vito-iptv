@@ -34,9 +34,14 @@ export type PlayerErrorCode =
   | 'NETWORK_TIMEOUT'
   | 'CORS_BLOCKED'
   | 'CODEC_UNSUPPORTED'
+  | 'FORMAT_UNSUPPORTED'
   | 'AUTH_REQUIRED'
+  | 'ACCESS_DENIED'
+  | 'GEO_BLOCKED'
   | 'DRM_PROTECTED'
   | 'SOURCE_UNAVAILABLE'
+  | 'PLAYBACK_ABORTED'
+  | 'AUTOPLAY_BLOCKED'
   | 'DECODER_INIT_FAILED'
   | 'AUDIO_FOCUS_DENIED'
   | 'UNKNOWN';
@@ -48,6 +53,7 @@ export interface PlayerError {
   readonly channelId?: string | null;
   readonly httpStatus?: number | null;
   readonly suggestion?: string | null;
+  readonly rawReason?: string | null;
 }
 
 /**

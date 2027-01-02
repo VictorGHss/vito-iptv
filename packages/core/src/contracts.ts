@@ -4,7 +4,7 @@ import type {
   StreamSourceType,
   SubtitleTrackRef,
 } from '../../platform-ports/src/index.js';
-import type { CatalogChannel, ChannelAccessStatus } from './catalog.js';
+import type { CatalogChannel, ChannelAccessStatus, ChannelHealthStatus } from './catalog.js';
 import { isPlayableInApp } from './catalog.js';
 
 export type MediaKind = 'live' | 'movie' | 'series' | 'anime';
@@ -112,6 +112,9 @@ export interface PlaybackSource {
   readonly providerName: string;
   readonly isLive: boolean;
   readonly subtitles?: readonly SubtitleTrackRef[];
+  readonly audioLanguages?: readonly string[];
+  readonly license?: string | null;
+  readonly authorizationNote?: string | null;
   readonly bingeGroup?: string | null;
   readonly blockedReason?: string | null;
 }
@@ -125,6 +128,10 @@ export interface MediaItem {
   readonly description?: string | null;
   readonly genres: readonly string[];
   readonly languages: readonly string[];
+  readonly audioLanguages?: readonly string[];
+  readonly subtitles?: readonly SubtitleTrackRef[];
+  readonly license?: string | null;
+  readonly authorizationNote?: string | null;
   readonly country?: string | null;
   readonly year?: string | null;
   readonly rating?: string | null;
@@ -159,6 +166,7 @@ export interface CatalogItem {
   readonly providerKind: 'builtin_catalog' | 'user_playlist' | 'addon';
   readonly isPlayableInApp: boolean;
   readonly accessStatus: ChannelAccessStatus;
+  readonly healthStatus?: ChannelHealthStatus;
   readonly channel?: ChannelRecord;
   readonly media?: MediaItem;
 }
@@ -274,6 +282,7 @@ export function channelToCatalogItem(channel: CatalogChannel): CatalogItem {
     providerKind: channel.sourceType === 'user_playlist' ? 'user_playlist' : 'builtin_catalog',
     isPlayableInApp: isPlayableInApp(channel),
     accessStatus: channel.accessStatus,
+    healthStatus: channel.healthStatus,
     channel: channelRecord,
   };
 }

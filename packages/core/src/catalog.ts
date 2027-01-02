@@ -52,6 +52,24 @@ export interface ChannelMetadataRecord {
   readonly updatedAt: string;
 }
 
+export type ChannelHealthStatus =
+  | 'verified_playback'
+  | 'source_available'
+  | 'access_denied'
+  | 'unavailable'
+  | 'unconfirmed_compat';
+
+export interface ChannelHealthDetails {
+  readonly videoWidth?: number | null;
+  readonly videoHeight?: number | null;
+  readonly readyState?: number | null;
+  readonly durationVerifiedSec?: number | null;
+  readonly startupMs?: number | null;
+  readonly engine?: string | null;
+  readonly errorCode?: string | null;
+  readonly checkedAt?: string | null;
+}
+
 export interface ApprovedPlaybackRecord {
   readonly channelId: string;
   readonly mode: 'direct-hls' | 'official-embed';
@@ -61,6 +79,9 @@ export interface ApprovedPlaybackRecord {
   readonly licenseOrTerms: string;
   readonly verifiedAt: string;
   readonly territorialRestrictions: string;
+  readonly healthStatus?: ChannelHealthStatus;
+  readonly healthVerifiedAt?: string | null;
+  readonly healthDetails?: ChannelHealthDetails | null;
 }
 
 export interface RestrictedChannelRecord {
@@ -104,6 +125,9 @@ export interface CatalogChannel {
   readonly technicalStatus: TechnicalAvailabilityStatus;
   readonly authStatus: AuthenticationStatus;
   readonly authorizationStatus: PlaybackAuthorizationStatus;
+  readonly healthStatus?: ChannelHealthStatus;
+  readonly healthVerifiedAt?: string | null;
+  readonly healthDetails?: ChannelHealthDetails | null;
   readonly streamUrl?: string | null;
   readonly embedUrl?: string | null;
   readonly officialWebsite?: string | null;
@@ -188,6 +212,14 @@ export function composeCatalog(
           ? 'Emissora em revisão de sinal direto; disponível no portal oficial ou via playlist particular do usuário.'
           : 'Metadados catalogados via iptv-org; acesso disponível pelo portal oficial da emissora.';
 
+    const healthStatus: ChannelHealthStatus | undefined = pb?.healthStatus
+      ? pb.healthStatus
+      : isDirect || isEmbed
+        ? 'source_available'
+        : m.accessStatus === 'unavailable'
+          ? 'unavailable'
+          : undefined;
+
     return {
       channelId: m.channelId,
       feedId: m.feedId,
@@ -209,6 +241,9 @@ export function composeCatalog(
       technicalStatus,
       authStatus,
       authorizationStatus,
+      healthStatus,
+      healthVerifiedAt: pb?.healthVerifiedAt ?? null,
+      healthDetails: pb?.healthDetails ?? null,
       streamUrl: isDirect ? pb.validatedUrl : null,
       embedUrl: isEmbed ? pb.validatedUrl : null,
       officialWebsite: m.website ?? rs?.officialReference ?? null,
