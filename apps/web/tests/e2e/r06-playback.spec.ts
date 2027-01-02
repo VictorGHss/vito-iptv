@@ -166,6 +166,7 @@ test('origens HLS aprovadas não ficam em carregamento infinito no navegador', a
   const video = page.locator('video');
   const measurements: Array<Record<string, number | string>> = [];
   for (const channelName of ['TV Câmara', 'Sinal de Referência HLS (Mux QA)']) {
+    await page.getByRole('searchbox').fill(channelName);
     const failureStart = mediaRequestFailures.length;
     await page.locator('.vito-card').filter({ has: page.getByRole('heading', { name: channelName, exact: true }) }).getByRole('button', { name: 'Assistir Agora', exact: true }).click();
     await expect(page.getByRole('heading', { name: channelName, exact: true }).first()).toBeVisible();

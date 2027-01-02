@@ -11,6 +11,8 @@ test('desktop catalog loads and paginates expanded metadata', async ({ page }) =
   await page.goto('/');
   await expect(page.getByText('VITO', { exact: false }).first()).toBeVisible();
   await expect(page.locator('.vito-card')).toHaveCount(80);
+  await page.getByRole('button', { name: /Mostrar mais canais/ }).click();
+  await expect(page.locator('.vito-card')).toHaveCount(150);
   await page.getByRole('button', { name: 'Todos', exact: true }).last().click();
   const more = page.getByRole('button', { name: /Mostrar mais canais/ });
   await expect(more).toBeVisible({ timeout: 15_000 });
