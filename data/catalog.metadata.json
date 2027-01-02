@@ -1,6 +1,6 @@
 {
   "schemaVersion": "3.0.0",
-  "generatedAt": "2027-01-01T23:55:00Z",
+  "generatedAt": "2027-01-02T00:40:00Z",
   "iptvOrgSnapshot": {
     "worldChannels": 32400,
     "brTotal": 833,
@@ -11,19 +11,21 @@
     "importedMetadataOnly": 9786
   },
   "summary": {
-    "cataloged": 9851,
-    "curated": 80,
-    "extended": 9771,
-    "playable_total": 49,
-    "approved_direct": 48,
+    "cataloged": 9885,
+    "curated": 265,
+    "extended": 9620,
+    "playable_total": 220,
+    "approved_direct": 219,
     "approved_embed": 1,
-    "playable_br": 37,
-    "playable_intl": 12,
-    "official_link": 9783,
-    "subscription_required": 10,
+    "playable_br": 59,
+    "playable_intl": 161,
+    "official_link": 9632,
+    "subscription_required": 24,
     "pending_review": 3,
     "unavailable": 6,
-    "with_epg": 48
+    "with_epg": 201,
+    "curated_with_logo": 263,
+    "extended_with_logo": 9093
   },
   "channels": [
     {
@@ -49,7 +51,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/SbBKr8L.png"
     },
     {
       "channelId": "kartoon-channel",
@@ -74,7 +77,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/1luzP3T.png"
     },
     {
       "channelId": "toongoggles",
@@ -99,7 +103,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/JMnxswq.png"
     },
     {
       "channelId": "ninja-kidz-tv",
@@ -124,7 +129,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/7EngqUi.png"
     },
     {
       "channelId": "pocket-watch",
@@ -149,7 +155,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/T0V90Lz.png"
     },
     {
       "channelId": "clan-rtve",
@@ -176,7 +183,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Clan_2026.svg/960px-Clan_2026.svg.png"
     },
     {
       "channelId": "kika-ard-zdf",
@@ -203,7 +211,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/vZdNp5S.png"
     },
     {
       "channelId": "brat-tv",
@@ -228,7 +237,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/Kkcp9Bk.png"
     },
     {
       "channelId": "hasbro-legends",
@@ -253,7 +263,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/JDM9rEV.png"
     },
     {
       "channelId": "animation",
@@ -278,7 +289,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/OIFK6JB.png"
     },
     {
       "channelId": "metv-toons",
@@ -303,7 +315,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/MeTV_Toons.png/250px-MeTV_Toons.png"
     },
     {
       "channelId": "retrocrush",
@@ -329,7 +342,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/M40b4YI.png"
     },
     {
       "channelId": "anime-x-hidive",
@@ -355,7 +369,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/v0BlxCa.png"
     },
     {
       "channelId": "filmrise-anime",
@@ -381,7 +396,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/3wqeGXM.png"
     },
     {
       "channelId": "adn-tv",
@@ -407,7 +423,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/HQZQyWt.png"
     },
     {
       "channelId": "yu-gi-oh",
@@ -432,7 +449,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/Tl6aW2u.png"
     },
     {
       "channelId": "yu-gi-oh-en-espa-ol",
@@ -459,7 +477,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/VH8RiHg.png"
     },
     {
       "channelId": "gong-anime",
@@ -486,7 +505,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/lA9UFMG.png"
     },
     {
       "channelId": "dust-sci-fi",
@@ -513,7 +533,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/FxYhME9.png"
     },
     {
       "channelId": "24-hour-free-movies",
@@ -538,7 +559,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/iSVnzR1.png"
     },
     {
       "channelId": "50-cent-action",
@@ -563,7 +585,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/bcfb9977-809f-49ae-acc7-430f2c6ffb26/50CentAction_Logo_1500x1000_DarkBG_-_Chris_Connors.png"
     },
     {
       "channelId": "gravitas-movies",
@@ -588,7 +611,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/H2hD4vT.png"
     },
     {
       "channelId": "hallmark-movies-more",
@@ -613,7 +637,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/29af70d1-d3ba-4a16-bc4d-bd99e7e7def4/hallmark-movies-and-more_color.png"
     },
     {
       "channelId": "ebony-tv-by-lionsgate",
@@ -638,7 +663,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/234d5377-ab07-41bf-acd6-34c17c1c051a/EbonyTV_Plex_Logo_Light_1500x1000.png"
     },
     {
       "channelId": "filmex",
@@ -663,7 +689,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/Hiz2OyC.png"
     },
     {
       "channelId": "filmex-cl-sico",
@@ -690,7 +717,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/D3dj4mv.png"
     },
     {
       "channelId": "cine-rom-ntico",
@@ -717,7 +745,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/FUrrDrb.png"
     },
     {
       "channelId": "cine-friki",
@@ -742,7 +771,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/b3Ospym.png"
     },
     {
       "channelId": "cine-western",
@@ -767,7 +797,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/2UROzSc.png"
     },
     {
       "channelId": "filmrise-western",
@@ -792,7 +823,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/924cac96-f0da-4eea-aab9-87c708a87f99/FilmRise_Western_1500x1000_Light_Logo.png"
     },
     {
       "channelId": "artflix-movie-classics",
@@ -817,7 +849,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/5pOZQB4.png"
     },
     {
       "channelId": "grjngo-western-movies",
@@ -842,7 +875,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/wFqhK3p.png"
     },
     {
       "channelId": "baywatch",
@@ -867,7 +901,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/c2esKHg.png"
     },
     {
       "channelId": "designated-survivor",
@@ -892,7 +927,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/6f31f52b-2b65-49eb-91e5-52e07edd1927/DesignatedSurvivor_Plex_1500x1000_Logo_Dark.png"
     },
     {
       "channelId": "cold-case-files",
@@ -917,7 +953,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/mowSfj6.png"
     },
     {
       "channelId": "48-hours",
@@ -942,7 +979,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://images.pluto.tv/channels/6176f39e709f160007ec61c3/colorLogoPNG.png"
     },
     {
       "channelId": "filmrise-classic-tv",
@@ -967,7 +1005,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/028c779c-2a24-4782-a9e4-f66614e170df/FilmRise_ClassicTV_1500x1000_Dark_Logo.png"
     },
     {
       "channelId": "filmrise-forensic-files",
@@ -992,7 +1031,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/8j2npVc.png"
     },
     {
       "channelId": "degrassi",
@@ -1017,7 +1057,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/vhSzfDC.png"
     },
     {
       "channelId": "ghost-hunters",
@@ -1042,7 +1083,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/KdBr6rG.png"
     },
     {
       "channelId": "dog-whisperer",
@@ -1067,7 +1109,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/tgWypVJ.png"
     },
     {
       "channelId": "duck-dynasty",
@@ -1092,7 +1135,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/vMcSlwm.png"
     },
     {
       "channelId": "fear-factor",
@@ -1117,7 +1161,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/CIYnLWz.png"
     },
     {
       "channelId": "deal-or-no-deal",
@@ -1142,7 +1187,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/lZvNXA1.png"
     },
     {
       "channelId": "pbs-retro",
@@ -1167,7 +1213,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/3iWzQqw.png"
     },
     {
       "channelId": "the-conners",
@@ -1192,7 +1239,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/3acd803e-a5e3-430c-a34e-508123d2bd95/TheConners_1500x1000_Logo_Dark.png"
     },
     {
       "channelId": "mystery-science-theater-3000",
@@ -1217,7 +1265,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/8KWjY4o.png"
     },
     {
       "channelId": "cbs-sports-golazo-network",
@@ -1242,7 +1291,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/eMjutHS.png"
     },
     {
       "channelId": "nbc-sports-now",
@@ -1267,7 +1317,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/EzNf2Yx.png"
     },
     {
       "channelId": "nfl-channel",
@@ -1292,7 +1343,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/mPGtwAP.png"
     },
     {
       "channelId": "nba-tv-fast",
@@ -1319,7 +1371,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/d/d2/NBA_TV.svg/960px-NBA_TV.svg.png"
     },
     {
       "channelId": "mlb-network-fast",
@@ -1346,7 +1399,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/ym3su2J.png"
     },
     {
       "channelId": "bein-sports-xtra-en-espa-ol",
@@ -1373,7 +1427,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/V562tpO.png"
     },
     {
       "channelId": "fuel-tv",
@@ -1399,7 +1454,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/I8mviBy.png"
     },
     {
       "channelId": "glory-kickboxing",
@@ -1424,7 +1480,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/tS7Ub7i.png"
     },
     {
       "channelId": "trillertv-fite-24-7",
@@ -1451,7 +1508,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/4w95NZQ.png"
     },
     {
       "channelId": "floracing",
@@ -1476,7 +1534,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://a.jsrdn.com/hls/22883/floracing-247/logo_20231219_225054_24.png"
     },
     {
       "channelId": "flohockey",
@@ -1501,7 +1560,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://images.fubo.tv/channel-config-ui/station-logos/on-dark/flohockey-white.png"
     },
     {
       "channelId": "acc-digital-network",
@@ -1526,7 +1586,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/V6Kaqha.png"
     },
     {
       "channelId": "pac-12-insider",
@@ -1551,7 +1612,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/736QREy.png"
     },
     {
       "channelId": "nhra-tv",
@@ -1576,7 +1638,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/jZgcm4k.png"
     },
     {
       "channelId": "billiard-tv",
@@ -1601,7 +1664,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/BZijfKh.png"
     },
     {
       "channelId": "monster-jam",
@@ -1626,7 +1690,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/23824964-562b-4498-9eaa-d6262cb7e0c3/Monster_Jam_Logo_on_Transparent_1500x1000_Casey_Murawski.png"
     },
     {
       "channelId": "curiosity-now",
@@ -1651,7 +1716,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/gJ9eMaG.png"
     },
     {
       "channelId": "documentary",
@@ -1676,7 +1742,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/x57klfS.png"
     },
     {
       "channelId": "magellantv-now",
@@ -1701,7 +1768,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/gEraSp5.png"
     },
     {
       "channelId": "naturetime-love-nature",
@@ -1728,7 +1796,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/72JmyjM.png"
     },
     {
       "channelId": "terra-mater-wild",
@@ -1753,7 +1822,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/EbMK3Ph.png"
     },
     {
       "channelId": "adventure-earth",
@@ -1778,7 +1848,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/94Pq9Io.png"
     },
     {
       "channelId": "popular-science",
@@ -1803,7 +1874,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/c6bfca5e-58fe-4ed4-a87d-5e2ccde7f085/Logo_Art_-_Popular_Science_Dark_Backgrounds.png"
     },
     {
       "channelId": "get-factual",
@@ -1828,7 +1900,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/4oVcjLd.png"
     },
     {
       "channelId": "britbox-mysteries",
@@ -1853,7 +1926,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/PJdzoLN.png"
     },
     {
       "channelId": "dateline-24-7",
@@ -1878,7 +1952,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/8mAJuut.png"
     },
     {
       "channelId": "crime-360",
@@ -1903,7 +1978,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/IjtaG1m.png"
     },
     {
       "channelId": "movie-music-by-stingray",
@@ -1928,7 +2004,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/a28301e1-00c2-4783-9a44-1e822be96cb9/11810_MMS_Plex-TV_Channel-Logo_1500x1000_V01-Color-Rev.png"
     },
     {
       "channelId": "new-k-pop",
@@ -1954,7 +2031,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/B7ILXMc.png"
     },
     {
       "channelId": "dasding-90-8-swr",
@@ -1981,7 +2059,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/BmklHs8.png"
     },
     {
       "channelId": "circle-country",
@@ -2006,7 +2085,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/Circle_Country_logo.webp/1280px-Circle_Country_logo.webp.png"
     },
     {
       "channelId": "lamore-rock-show-webtv",
@@ -2031,7 +2111,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": null
     },
     {
       "channelId": "kpoptv-play-brasil",
@@ -2059,7 +2140,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/Tf0vweF.png"
     },
     {
       "channelId": "failarmy",
@@ -2084,7 +2166,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/VIpQJxL.png"
     },
     {
       "channelId": "just-for-laughs-gags",
@@ -2109,7 +2192,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/HjVEVMJ.png"
     },
     {
       "channelId": "comedy-dynamics",
@@ -2134,7 +2218,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/1lEvUOa.png"
     },
     {
       "channelId": "dry-bar-comedy",
@@ -2159,7 +2244,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/3N2C60N.png"
     },
     {
       "channelId": "kevin-hart-s-lol-network",
@@ -2184,7 +2270,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/Tiy3Ur2.png"
     },
     {
       "channelId": "bbc-food",
@@ -2209,7 +2296,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/kcmHcSx.png"
     },
     {
       "channelId": "bbc-home-garden",
@@ -2234,7 +2322,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/rC0pi1D.png"
     },
     {
       "channelId": "bon-app-tit",
@@ -2261,7 +2350,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/YhFFxlE.png"
     },
     {
       "channelId": "gusto-tv",
@@ -2286,7 +2376,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/swUX3hQ.png"
     },
     {
       "channelId": "gotraveler",
@@ -2311,7 +2402,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/IaRcN1G.png"
     },
     {
       "channelId": "azteca-internacional",
@@ -2336,7 +2428,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Azteca_Internacional_logo_2023.png"
     },
     {
       "channelId": "tv-guar-rede-massa-ponta-grossa",
@@ -2363,7 +2456,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/8PErNBT.png"
     },
     {
       "channelId": "rede-brasil-de-televis-o",
@@ -2390,7 +2484,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/TXJKwzZ.png"
     },
     {
       "channelId": "rede-ngt-sp-rj",
@@ -2417,7 +2512,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/ZFN1R4B.png"
     },
     {
       "channelId": "rba-tv-pa",
@@ -2444,7 +2540,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/ZWFxlU1.png"
     },
     {
       "channelId": "tv-clube-pe",
@@ -2471,7 +2568,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/CpXjcyE.png"
     },
     {
       "channelId": "o-dia-tv-pi",
@@ -2498,7 +2596,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/1LUbAVP.png"
     },
     {
       "channelId": "amazon-sat-am",
@@ -2525,7 +2624,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/7rjCS5i.png"
     },
     {
       "channelId": "tv-cidade-verde-mt",
@@ -2552,7 +2652,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/e67h04h.png"
     },
     {
       "channelId": "tv-alian-a-catarinense-sc",
@@ -2579,7 +2680,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/eqmOhtP.png"
     },
     {
       "channelId": "petlovers-tv-br",
@@ -2606,7 +2708,8 @@
         "iptv-org/api",
         "r07-deep-hls-segment-probe"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://petloverstv.com.br/storage/357/config/yqP4nOugWRxRFCmgLqXF4gRKyM9ybsAOfHgUaqPt.png"
     },
     {
       "channelId": "aratu-on",
@@ -2631,7 +2734,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/Ht4jCab.png"
     },
     {
       "channelId": "bem-mais-tv",
@@ -2656,7 +2760,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://bemmaistv.com.br/wp-content/uploads/2025/08/0LASAmOtt4-150x150.jpg"
     },
     {
       "channelId": "canal-38-pr",
@@ -2681,7 +2786,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/co7TCWC.png"
     },
     {
       "channelId": "canal-educacao",
@@ -2706,7 +2812,8 @@
         "iptv-org/api (channels.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/OOB7nrS.png"
     },
     {
       "channelId": "canal-fdr",
@@ -2731,7 +2838,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/7SE4CkE.png"
     },
     {
       "channelId": "canal-gov",
@@ -2756,7 +2864,8 @@
         "iptv-org/api (channels.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/rHPY0Yv.png"
     },
     {
       "channelId": "catve-2-pr",
@@ -2782,7 +2891,8 @@
         "MCom SCR / Curadoria Regional PR",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/qiVfsfB.png"
     },
     {
       "channelId": "catve-fm",
@@ -2807,7 +2917,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/w89yw36.png"
     },
     {
       "channelId": "catve-master-tv-pr",
@@ -2833,7 +2944,8 @@
         "MCom SCR / Curadoria Regional PR",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/4m7Iazm.png"
     },
     {
       "channelId": "cindie-tv",
@@ -2858,7 +2970,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://a.jsrdn.com/hls/23208/cindie-tv/logo_20250225_222520_68.png"
     },
     {
       "channelId": "cnn-brasil",
@@ -2885,7 +2998,8 @@
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/CNN_Brasil.svg/960px-CNN_Brasil.svg.png"
     },
     {
       "channelId": "cultura-fast",
@@ -2910,7 +3024,8 @@
         "iptv-org/api (channels.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.ibb.co/HDv0ZPZ1/quadrada-3-pequeno-1723832301.png"
     },
     {
       "channelId": "mytime-movie-network",
@@ -2935,7 +3050,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/aiGQtzI.png"
     },
     {
       "channelId": "play-tv",
@@ -2960,7 +3076,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/Ikrj3lk.png"
     },
     {
       "channelId": "plena-tv",
@@ -2985,7 +3102,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/lH4RT7b.png"
     },
     {
       "channelId": "record-news",
@@ -3011,7 +3129,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/HZDRG0K.png"
     },
     {
       "channelId": "rede-meio-norte",
@@ -3036,7 +3155,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/KVdTi0M.png"
     },
     {
       "channelId": "rede-minas",
@@ -3062,7 +3182,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/MtQWAHv.png"
     },
     {
       "channelId": "redetv-parana",
@@ -3088,7 +3209,8 @@
         "MCom SCR / Curadoria Regional PR",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/D8R0Af4.png"
     },
     {
       "channelId": "sbt-news",
@@ -3113,7 +3235,8 @@
         "iptv-org/api (channels.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/4/42/SBT_News_2025.svg"
     },
     {
       "channelId": "stz-tv",
@@ -3138,7 +3261,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/SeF2I7q.png"
     },
     {
       "channelId": "times-brasil",
@@ -3163,7 +3287,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bc/Times_Brasil_CNBC_logo_2025.svg/960px-Times_Brasil_CNBC_logo_2025.svg.png"
     },
     {
       "channelId": "tv-a-critica",
@@ -3188,7 +3313,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/j51rBro.png"
     },
     {
       "channelId": "tv-aparecida",
@@ -3213,7 +3339,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/kxrja0X.png"
     },
     {
       "channelId": "tv-arapuan",
@@ -3238,7 +3365,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/3395A2h.png"
     },
     {
       "channelId": "tv-brasil",
@@ -3264,7 +3392,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/TvBrasil2023.png/960px-TvBrasil2023.png"
     },
     {
       "channelId": "tv-brasil-oeste",
@@ -3289,7 +3418,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/noqGfuy.png"
     },
     {
       "channelId": "tv-brusque",
@@ -3314,7 +3444,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/J2EAZPS.png"
     },
     {
       "channelId": "tv-cultura",
@@ -3342,7 +3473,8 @@
         "iptv-org/api (channels.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.ibb.co/nm0jXMM/cultura-3x.png"
     },
     {
       "channelId": "tv-camara",
@@ -3368,7 +3500,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/Sdou1Ab.png"
     },
     {
       "channelId": "tv-pai-eterno",
@@ -3393,7 +3526,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/iuoXchN.png"
     },
     {
       "channelId": "tv-passo-fundo",
@@ -3418,7 +3552,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/QFE6TiV.png"
     },
     {
       "channelId": "tv-senado",
@@ -3444,7 +3579,8 @@
         "iptv-org/api (guides.json)",
         "senado-official-embed-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/duy6waL.png"
     },
     {
       "channelId": "tv-ufop",
@@ -3469,7 +3605,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://raw.githubusercontent.com/daniloroxette/tvufop/refs/heads/main/images/tvufop_logo.png"
     },
     {
       "channelId": "tv-vila-real",
@@ -3494,7 +3631,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/Z1uWe7g.png"
     },
     {
       "channelId": "tve-rs",
@@ -3520,7 +3658,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/MQ6lJpS.png"
     },
     {
       "channelId": "veja-plus-tv",
@@ -3545,7 +3684,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/n0pxHo4.png"
     },
     {
       "channelId": "abc-news-live-fast",
@@ -3571,7 +3711,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/ABC_News_Live_logo_2021.svg/960px-ABC_News_Live_logo_2021.svg.png"
     },
     {
       "channelId": "al-jazeera",
@@ -3598,7 +3739,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/7bRVpnu.png"
     },
     {
       "channelId": "arirang-tv",
@@ -3623,7 +3765,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/Asu5pE9.png"
     },
     {
       "channelId": "bloomberg-tv",
@@ -3651,7 +3794,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/R7FCaB5.png"
     },
     {
       "channelId": "cgtn",
@@ -3676,7 +3820,8 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/81/CGTN.svg/960px-CGTN.svg.png"
     },
     {
       "channelId": "dw-english",
@@ -3705,7 +3850,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/8MRNFb9.png"
     },
     {
       "channelId": "euronews-pt",
@@ -3733,7 +3879,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://i.imgur.com/8t9mdg9.png"
     },
     {
       "channelId": "france-24",
@@ -3760,7 +3907,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/6/65/FRANCE_24_logo.svg/960px-FRANCE_24_logo.svg.png"
     },
     {
       "channelId": "nhk-world-japan",
@@ -3789,7 +3937,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/NHK_World.svg/960px-NHK_World.svg.png"
     },
     {
       "channelId": "red-bull-tv-fast",
@@ -3815,7 +3964,8 @@
         "iptv-org/api (guides.json)",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://images.pluto.tv/channels/5e7cb84a172a0f0007da69e4/colorLogoPNG.png"
     },
     {
       "channelId": "mux-qa-reference",
@@ -3839,7 +3989,8 @@
       "sources": [
         "Curadoria direta verificada"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": null
     },
     {
       "channelId": "trt-world",
@@ -3864,7 +4015,1861 @@
         "iptv-org/api",
         "r06-live-https-cors-probe"
       ],
-      "updatedAt": "2027-01-01T22:50:00Z"
+      "updatedAt": "2027-01-01T22:50:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/TRT_World.svg/960px-TRT_World.svg.png"
+    },
+    {
+      "channelId": "terra-viva",
+      "feedId": "TERRA_VIVA-HD",
+      "iptvOrgId": "TerraViva.br",
+      "name": "Terra Viva",
+      "aliases": [],
+      "country": "BR",
+      "state": "SP",
+      "city": "São Paulo",
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": "Canal FAST oficial (Terra Viva / Wurl)",
+      "website": "https://9ada494d.wurl.com",
+      "logoUrl": "https://i.imgur.com/wnYsE3O.png",
+      "modality": "FAST",
+      "epgId": "TerraViva.br",
+      "accessStatus": "approved_direct",
+      "note": "Programação agropecuária e variedades brasileira via distribuição FAST Wurl validada em 3 etapas.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tv-comunit-ria-df",
+      "feedId": "TV_COMUNIT_RIA_DF-HD",
+      "iptvOrgId": "TVComunitaria.br",
+      "name": "TV Comunitária (DF)",
+      "aliases": [
+        "TV Comunitaria"
+      ],
+      "country": "BR",
+      "state": "DF",
+      "city": "Brasília",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora comunitária pública brasileira (tvcomunitariadf.com)",
+      "website": "https://www.tvcomunitariadf.com/",
+      "logoUrl": "https://i.imgur.com/uxefHY3.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Canal comunitário aberto do Distrito Federal com stream HLS HTTPS + CORS validado.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "araruna-tv-pb",
+      "feedId": "ARARUNA_TV_PB-HD",
+      "iptvOrgId": "ArarunaTV.br",
+      "name": "Araruna TV (PB)",
+      "aliases": [
+        "Araruna TV"
+      ],
+      "country": "BR",
+      "state": "PB",
+      "city": "Araruna",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (ararunatv.com)",
+      "website": "https://www.ararunatv.com/",
+      "logoUrl": "https://i.imgur.com/jl39ula.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto da Paraíba validado em 3 etapas (master + variant + segmento).",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tv-mais-maric-rj",
+      "feedId": "TV_MAIS_MARIC_RJ-HD",
+      "iptvOrgId": "TVMaisMarica.br",
+      "name": "TV Mais Maricá (RJ)",
+      "aliases": [
+        "TV Mais Marica"
+      ],
+      "country": "BR",
+      "state": "RJ",
+      "city": "Maricá",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (tvmaismarica.com.br)",
+      "website": "https://www.tvmaismarica.com.br/",
+      "logoUrl": "https://i.imgur.com/lgCRX7q.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto de Maricá/RJ com entrega HTTPS + CORS verificada.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tv-zoom-rj",
+      "feedId": "TV_ZOOM_RJ-HD",
+      "iptvOrgId": "TVZoom.br",
+      "name": "TV Zoom (RJ)",
+      "aliases": [
+        "TV Zoom"
+      ],
+      "country": "BR",
+      "state": "RJ",
+      "city": "Nova Friburgo",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (tvzoom.com.br)",
+      "website": "https://tvzoom.com.br/tag/brasil/",
+      "logoUrl": "https://i.imgur.com/jCGrjf5.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Variedades e jornalismo regional do Rio de Janeiro validado em HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "adesso-tv-rs",
+      "feedId": "ADESSO_TV_RS-HD",
+      "iptvOrgId": "AdessoTV.br",
+      "name": "Adesso TV (RS)",
+      "aliases": [
+        "Adesso TV"
+      ],
+      "country": "BR",
+      "state": "RS",
+      "city": "Garibaldi",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (adessotv.com.br)",
+      "website": "https://www.adessotv.com.br/",
+      "logoUrl": "https://i.imgur.com/KgetM8j.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto do Rio Grande do Sul validado em 3 etapas.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tv-caravelas-ba",
+      "feedId": "TV_CARAVELAS_BA-HD",
+      "iptvOrgId": "TVCaravelas.br",
+      "name": "TV Caravelas (BA)",
+      "aliases": [
+        "TV Caravelas"
+      ],
+      "country": "BR",
+      "state": "BA",
+      "city": "Caravelas",
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (tvcaravelas.com)",
+      "website": "https://www.tvcaravelas.com/",
+      "logoUrl": "https://i.imgur.com/naVyW1Z.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Sinal regional aberto da Bahia com verificação completa de segmento HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "fala-litoral-sp",
+      "feedId": "FALA_LITORAL_SP-HD",
+      "iptvOrgId": "FalaLitoral.br",
+      "name": "Fala Litoral (SP)",
+      "aliases": [
+        "Fala Litoral"
+      ],
+      "country": "BR",
+      "state": "SP",
+      "city": null,
+      "category": "Regional Brasil",
+      "languages": [
+        "por"
+      ],
+      "network": "Emissora regional aberta (portalfalalitoral.com.br)",
+      "website": "https://portalfalalitoral.com.br/",
+      "logoUrl": "https://i.imgur.com/NF6PL8O.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Cobertura regional do litoral paulista validada em HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tv-life-america",
+      "feedId": "TV_LIFE_AMERICA-HD",
+      "iptvOrgId": "TVLifeAmerica.br",
+      "name": "TV Life America",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Educação & Cultura",
+      "languages": [
+        "por"
+      ],
+      "network": "Canal cultural em língua portuguesa (tvlifeamerica.com)",
+      "website": "https://tvlifeamerica.com/",
+      "logoUrl": "https://i.imgur.com/HZI0ilU.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Conteúdo cultural brasileiro e de diáspora em HLS validado.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "chroma-tv",
+      "feedId": "CHROMA_TV-HD",
+      "iptvOrgId": "ChromaTV.br",
+      "name": "Chroma TV",
+      "aliases": [],
+      "country": "BR",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "por"
+      ],
+      "network": "WebTV brasileira independente (chromatv.com.br)",
+      "website": "https://chromatv.com.br/",
+      "logoUrl": "https://i.imgur.com/SnaIMgj.png",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Entretenimento e variedades brasileiras com transmissão HLS validada.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "caillou",
+      "feedId": "CAILLOU-HD",
+      "iptvOrgId": "Caillou.fr",
+      "name": "Caillou",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "fra"
+      ],
+      "network": "Canal FAST oficial (WildBrain / CloudFront)",
+      "website": "https://do7nccdsswstc.cloudfront.net",
+      "logoUrl": "https://i.imgur.com/RgKaoe4.png",
+      "modality": "FAST",
+      "epgId": "Caillou.fr",
+      "accessStatus": "approved_direct",
+      "note": "Animação infantil clássica Caillou em canal FAST validado em 3 etapas.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "clan-internacional-rtve",
+      "feedId": "CLAN_INTERNACIONAL_RTVE-HD",
+      "iptvOrgId": "ClanInternacional.es",
+      "name": "Clan Internacional (RTVE)",
+      "aliases": [
+        "Clan Internacional"
+      ],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "spa"
+      ],
+      "network": "TVE",
+      "website": "https://rtvelivestream-rtveplayplus.rtve.es",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/63/Clan_2026.svg/960px-Clan_2026.svg.png",
+      "modality": "aberta",
+      "epgId": "ClanInternacional.es",
+      "accessStatus": "approved_direct",
+      "note": "Sinal oficial internacional do canal infantil Clan da RTVE em espanhol.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "knowledge-network",
+      "feedId": "KNOWLEDGE_NETWORK-HD",
+      "iptvOrgId": "KnowledgeNetwork.ca",
+      "name": "Knowledge Network",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Infantil",
+      "languages": [
+        "eng"
+      ],
+      "network": "Emissora pública educativa (Knowledge Network / CloudFront)",
+      "website": "https://www.knowledge.ca/",
+      "logoUrl": "https://i.imgur.com/VfofmZZ.png",
+      "modality": "aberta",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Programação pública infantil e educativa canadense validada em HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "moviesphere",
+      "feedId": "MOVIESPHERE-HD",
+      "iptvOrgId": "MovieSphere.us",
+      "name": "MovieSphere",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Amagi)",
+      "website": "https://lionsgatechannels.com/movie-sphere",
+      "logoUrl": "https://i.imgur.com/0sfk3yp.png",
+      "modality": "FAST",
+      "epgId": "MovieSphere.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes de estúdio Lionsgate em canal FAST 1080p validado em 3 etapas.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "outersphere",
+      "feedId": "OUTERSPHERE-HD",
+      "iptvOrgId": "OuterSphere.us",
+      "name": "OuterSphere",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / CloudFront)",
+      "website": "https://lionsgatechannels.com/outer-sphere",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/f162df8b-6532-43fe-9202-83a658090651/OuterSphere_1500x1000_Logo_Dark_-_Chris_Connors__1_.png",
+      "modality": "FAST",
+      "epgId": "OuterSphere.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes de ficção científica e fantasia FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tribeca-channel",
+      "feedId": "TRIBECA_CHANNEL-HD",
+      "iptvOrgId": "TribecaChannel.us",
+      "name": "Tribeca Channel",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Tribeca / Amagi)",
+      "website": "https://watch.plex.tv/live-tv/channel/tribeca-channel",
+      "logoUrl": "https://i.imgur.com/JCpFAll.png",
+      "modality": "FAST",
+      "epgId": "TribecaChannel.us",
+      "accessStatus": "approved_direct",
+      "note": "Cinema independente e festivais FAST com entrega Amagi validada.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "wu-tang-collection",
+      "feedId": "WU_TANG_COLLECTION-HD",
+      "iptvOrgId": "WuTangCollection.us",
+      "name": "Wu Tang Collection",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Wu Tang Collection / CloudFront)",
+      "website": "https://watch.plex.tv/live-tv/channel/wu-tang-collection",
+      "logoUrl": "https://i.imgur.com/sz55sBl.png",
+      "modality": "FAST",
+      "epgId": "WuTangCollection.us",
+      "accessStatus": "approved_direct",
+      "note": "Clássicos de artes marciais e ação FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "mytime-movie-network-es",
+      "feedId": "MYTIME_MOVIE_NETWORK_ES-HD",
+      "iptvOrgId": "MyTimeMovieNetwork.es",
+      "name": "MyTime Movie Network (ES)",
+      "aliases": [
+        "MyTime Movie Network"
+      ],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (Apple Tree / Amagi)",
+      "website": "https://mytimemovienetwork.com/",
+      "logoUrl": "https://i.imgur.com/pw4NZK1.png",
+      "modality": "FAST",
+      "epgId": "MyTimeMovieNetwork.es",
+      "accessStatus": "approved_direct",
+      "note": "Filmes dublados/legendados em espanhol FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "rtve-somos-cine",
+      "feedId": "RTVE_SOMOS_CINE-HD",
+      "iptvOrgId": "RTVESomosCine.es",
+      "name": "RTVE Somos Cine",
+      "aliases": [],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "TVE",
+      "website": "https://amg02282-rtve-amg02282c5-samsung-es-5842.playouts.now.amagi.tv",
+      "logoUrl": "https://css.rtve.es/css/rtve.directos/logos_cadenas/fast-rtveplaysomoscine_nac.png",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Cinema espanhol e europeu oficial da RTVE em FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "new-k-movies",
+      "feedId": "NEW_K_MOVIES-HD",
+      "iptvOrgId": "NEWKMOVIES.us",
+      "name": "NEW K.MOVIES",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "kor",
+        "eng"
+      ],
+      "network": "Canal FAST oficial (NEW ID)",
+      "website": "https://watch.plex.tv/live-tv/channel/new-k-movies",
+      "logoUrl": "https://i.imgur.com/wCgirjc.png",
+      "modality": "FAST",
+      "epgId": "NEWKMOVIES.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes sul-coreanos gratuitos suportados por anúncios em HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "runtime-espa-ol",
+      "feedId": "RUNTIME_ESPA_OL-HD",
+      "iptvOrgId": "RuntimeEspanol.us",
+      "name": "Runtime Español",
+      "aliases": [
+        "Runtime Espanol"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (Runtime / Ottera)",
+      "website": "https://watch.plex.tv/live-tv/channel/runtime-espanol",
+      "logoUrl": "https://i.imgur.com/OMQq19N.png",
+      "modality": "FAST",
+      "epgId": "RuntimeEspanol.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes e séries em espanhol FAST via Otteravision.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "cin-western-fr",
+      "feedId": "CIN_WESTERN_FR-HD",
+      "iptvOrgId": "CineWestern.fr",
+      "name": "Ciné Western (FR)",
+      "aliases": [
+        "Cine Western"
+      ],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "fra"
+      ],
+      "network": "Canal FAST oficial (Zylo / Amagi)",
+      "website": "https://communityzylo7.wixsite.com/cine-western-fr",
+      "logoUrl": "https://i.imgur.com/tteOFkL.png",
+      "modality": "FAST",
+      "epgId": "CineWestern.fr",
+      "accessStatus": "approved_direct",
+      "note": "Clássicos de faroeste em francês FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "cin-nanar",
+      "feedId": "CIN_NANAR-HD",
+      "iptvOrgId": "CineNanar.fr",
+      "name": "Ciné Nanar",
+      "aliases": [
+        "Cine Nanar"
+      ],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "fra"
+      ],
+      "network": "Canal FAST oficial (Zylo / Amagi)",
+      "website": "https://communityzylo7.wixsite.com/cine-nanar",
+      "logoUrl": "https://i.imgur.com/YnUZd3W.png",
+      "modality": "FAST",
+      "epgId": "CineNanar.fr",
+      "accessStatus": "approved_direct",
+      "note": "Cinema cult e B-movies em francês FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "scares-by-shudder",
+      "feedId": "SCARES_BY_SHUDDER-HD",
+      "iptvOrgId": "ScaresbyShudder.us",
+      "name": "Scares by Shudder",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (AMC Networks / CloudFront)",
+      "website": "https://www.shudder.com/",
+      "logoUrl": "https://www.bgr.com/bgr/entertainment/freevee-added-5-spooky-new-live-channels-just-in-time-for-halloween/Scares-by-Shudder.jpg",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Filmes de terror e suspense FAST com validação de segmento.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "wedotv-movies",
+      "feedId": "WEDOTV_MOVIES-HD",
+      "iptvOrgId": "wedotvMovies.ch",
+      "name": "wedotv Movies",
+      "aliases": [],
+      "country": "CH",
+      "state": null,
+      "city": null,
+      "category": "Filmes",
+      "languages": [
+        "eng"
+      ],
+      "network": "wedotv",
+      "website": "https://wedotv.com/",
+      "logoUrl": "https://i.imgur.com/GYw6dpI.png",
+      "modality": "FAST",
+      "epgId": null,
+      "accessStatus": "approved_direct",
+      "note": "Filmes europeus e internacionais FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "portlandia",
+      "feedId": "PORTLANDIA-HD",
+      "iptvOrgId": "Portlandia.us",
+      "name": "Portlandia",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "IFC",
+      "website": "https://watch.plex.tv/live-tv/channel/portlandia",
+      "logoUrl": "https://i.imgur.com/I4KDvu9.png",
+      "modality": "FAST",
+      "epgId": "Portlandia.us",
+      "accessStatus": "approved_direct",
+      "note": "Maratona oficial FAST da série de comédia Portlandia.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "snl-vault",
+      "feedId": "SNL_VAULT-HD",
+      "iptvOrgId": "SNLVault.us",
+      "name": "SNL Vault",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (NBCUniversal / CloudFront)",
+      "website": "https://d4whmvwm0rdvi.cloudfront.net",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/712dae9e-9111-4bbc-8ea4-242e891ab5b3/snl-vault-fclogo-72-dpi-1500-x-1000-3-2-channel-logo-dark-plex-1.png",
+      "modality": "FAST",
+      "epgId": "SNLVault.us",
+      "accessStatus": "approved_direct",
+      "note": "Acervo clássico do Saturday Night Live em canal FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "anger-management-channel",
+      "feedId": "ANGER_MANAGEMENT_CHANNEL-HD",
+      "iptvOrgId": "AngerManagementChannel.us",
+      "name": "Anger Management Channel",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Amagi)",
+      "website": "https://lionsgatechannels.com/channel/anger-management",
+      "logoUrl": "https://i.imgur.com/VXZgrNy.png",
+      "modality": "FAST",
+      "epgId": "AngerManagementChannel.us",
+      "accessStatus": "approved_direct",
+      "note": "Sitcom Anger Management em transmissão FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "hell-s-kitchen",
+      "feedId": "HELL_S_KITCHEN-HD",
+      "iptvOrgId": "HellsKitchen.us",
+      "name": "Hell's Kitchen",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/hells-kitchen-gb",
+      "logoUrl": "https://i.imgur.com/P9eT0O9.png",
+      "modality": "FAST",
+      "epgId": "HellsKitchen.us",
+      "accessStatus": "approved_direct",
+      "note": "Reality culinário Hell's Kitchen FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "midsomer-murders",
+      "feedId": "MIDSOMER_MURDERS-HD",
+      "iptvOrgId": "MidsomerMurders.us",
+      "name": "Midsomer Murders",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/midsomer-murders",
+      "logoUrl": "https://i.imgur.com/VFqfyfY.png",
+      "modality": "FAST",
+      "epgId": "MidsomerMurders.us",
+      "accessStatus": "approved_direct",
+      "note": "Série policial britânica Midsomer Murders FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "mythbusters",
+      "feedId": "MYTHBUSTERS-HD",
+      "iptvOrgId": "Mythbusters.us",
+      "name": "MythBusters",
+      "aliases": [
+        "Mythbusters"
+      ],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/mythbusters-gb",
+      "logoUrl": "https://i.imgur.com/wzzjvcH.png",
+      "modality": "FAST",
+      "epgId": "Mythbusters.us",
+      "accessStatus": "approved_direct",
+      "note": "Série de ciência e experimentos MythBusters FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "mcleod-s-daughters",
+      "feedId": "MCLEOD_S_DAUGHTERS-HD",
+      "iptvOrgId": "McLeodsDaughters.us",
+      "name": "McLeod's Daughters",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/mcleods-daughters-gb",
+      "logoUrl": "https://i.imgur.com/q4BBDzw.png",
+      "modality": "FAST",
+      "epgId": "McLeodsDaughters.us",
+      "accessStatus": "approved_direct",
+      "note": "Drama australiano clássico em canal FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "johnny-carson-tv",
+      "feedId": "JOHNNY_CARSON_TV-HD",
+      "iptvOrgId": "JohnnyCarsonTV.us",
+      "name": "Johnny Carson TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/johnny-carson-tv",
+      "logoUrl": "https://i.imgur.com/KBTqpJ7.png",
+      "modality": "FAST",
+      "epgId": "JohnnyCarsonTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Acervo clássico de talk show americano FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "the-carol-burnett-show",
+      "feedId": "THE_CAROL_BURNETT_SHOW-HD",
+      "iptvOrgId": "TheCarolBurnettShow.us",
+      "name": "The Carol Burnett Show",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/the-carol-burnett-show",
+      "logoUrl": "https://i.imgur.com/1a03FlX.png",
+      "modality": "FAST",
+      "epgId": "TheCarolBurnettShow.us",
+      "accessStatus": "approved_direct",
+      "note": "Programa clássico de humor e variedades FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "are-we-there-yet",
+      "feedId": "ARE_WE_THERE_YET-HD",
+      "iptvOrgId": "AreWeThereYet.us",
+      "name": "Are We There Yet?",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Amagi)",
+      "website": "https://lionsgatechannels.com/channel/are-we-there-yet",
+      "logoUrl": "https://i.imgur.com/3BJQiHP.png",
+      "modality": "FAST",
+      "epgId": "AreWeThereYet.us",
+      "accessStatus": "approved_direct",
+      "note": "Sitcom familiar Are We There Yet? FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "hersphere",
+      "feedId": "HERSPHERE-HD",
+      "iptvOrgId": "HerSphere.us",
+      "name": "HerSphere",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Lionsgate / Amagi)",
+      "website": "https://lionsgatechannels.com/her-sphere",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/3ed082aa-5659-4fd0-8775-22613a65f924/HerSphere_1500x1000_Logo_Dark.png",
+      "modality": "FAST",
+      "epgId": "HerSphere.us",
+      "accessStatus": "approved_direct",
+      "note": "Filmes e séries de protagonismo feminino Lionsgate FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "fr-quence-novelas",
+      "feedId": "FR_QUENCE_NOVELAS-HD",
+      "iptvOrgId": "FrequenceNovelas.fr",
+      "name": "Fréquence Novelas",
+      "aliases": [
+        "Frequence Novelas"
+      ],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Séries",
+      "languages": [
+        "fra"
+      ],
+      "network": "Canal FAST oficial (CloudFront)",
+      "website": "https://communityzylo7.wixsite.com/frequence-novelas",
+      "logoUrl": "https://i.imgur.com/fEjNAps.png",
+      "modality": "FAST",
+      "epgId": "FrequenceNovelas.fr",
+      "accessStatus": "approved_direct",
+      "note": "Novelas e dramas românticos FAST via CloudFront.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tyc-sports",
+      "feedId": "TYC_SPORTS-HD",
+      "iptvOrgId": "TyCSports.ar",
+      "name": "TyC Sports",
+      "aliases": [],
+      "country": "AR",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (TyC Sports / Amagi)",
+      "website": "https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/TyC_Sports_logo.svg/960px-TyC_Sports_logo.svg.png",
+      "modality": "FAST",
+      "epgId": "TyCSports.ar",
+      "accessStatus": "approved_direct",
+      "note": "Futebol argentino e esportes sul-americanos FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "sportitalia",
+      "feedId": "SPORTITALIA-HD",
+      "iptvOrgId": "Sportitalia.it",
+      "name": "Sportitalia",
+      "aliases": [],
+      "country": "IT",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "ita"
+      ],
+      "network": "Canal FAST oficial (Sportitalia / Amagi)",
+      "website": "https://www.sportitalia.com/",
+      "logoUrl": "https://i.imgur.com/0CJGGgd.png",
+      "modality": "FAST",
+      "epgId": "Sportitalia.it",
+      "accessStatus": "approved_direct",
+      "note": "Cobertura esportiva italiana e futebol europeu FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "sportitalia-solocalcio",
+      "feedId": "SPORTITALIA_SOLOCALCIO-HD",
+      "iptvOrgId": "SportitaliaSolocalcio.it",
+      "name": "Sportitalia Solocalcio",
+      "aliases": [],
+      "country": "IT",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "ita"
+      ],
+      "network": "Canal FAST oficial (Sportitalia / Amagi)",
+      "website": "https://italiansport-solocalcio-samsung.amagi.tv",
+      "logoUrl": "https://i.imgur.com/hu56Ya5.png",
+      "modality": "FAST",
+      "epgId": "SportitaliaSolocalcio.it",
+      "accessStatus": "approved_direct",
+      "note": "Canal linear FAST dedicado ao futebol italiano.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "inter-tv",
+      "feedId": "INTER_TV-HD",
+      "iptvOrgId": "InterTV.it",
+      "name": "Inter TV",
+      "aliases": [],
+      "country": "IT",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "ita"
+      ],
+      "network": "Canal FAST oficial (FC Internazionale / CloudFront)",
+      "website": "https://www.inter.it/it/intertv",
+      "logoUrl": "https://i.imgur.com/FUTqh2L.png",
+      "modality": "FAST",
+      "epgId": "InterTV.it",
+      "accessStatus": "approved_direct",
+      "note": "Canal oficial FAST do clube Inter de Milão.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tennis-channel",
+      "feedId": "TENNIS_CHANNEL-HD",
+      "iptvOrgId": "TennisChannel.us",
+      "name": "Tennis Channel",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Sinclair / Amagi)",
+      "website": "https://www.tennischannel.app/",
+      "logoUrl": "https://i.imgur.com/tsljAnY.png",
+      "modality": "FAST",
+      "epgId": "TennisChannel.us",
+      "accessStatus": "approved_direct",
+      "note": "Tênis profissional, análises e partidas clássicas FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "pfl-mma",
+      "feedId": "PFL_MMA-HD",
+      "iptvOrgId": "PFLMMA.us",
+      "name": "PFL MMA",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Professional Fighters League / Wurl)",
+      "website": "https://pflmma.com/fast-channels",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/96dd0531-b500-4bd4-93ca-763cbf46defe/1500x1000_PFL_SHIELD_DARK_BG_-_Allie_Dinsmore.png",
+      "modality": "FAST",
+      "epgId": "PFLMMA.us",
+      "accessStatus": "approved_direct",
+      "note": "Artes marciais mistas PFL em canal FAST via Wurl.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "pga-tour",
+      "feedId": "PGA_TOUR-HD",
+      "iptvOrgId": "PGATour.us",
+      "name": "PGA Tour",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/pga-tour",
+      "logoUrl": "https://i.imgur.com/J0TY9dG.png",
+      "modality": "FAST",
+      "epgId": "PGATour.us",
+      "accessStatus": "approved_direct",
+      "note": "Golfe profissional e melhores momentos PGA Tour FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "tsn-the-ocho",
+      "feedId": "TSN_THE_OCHO-HD",
+      "iptvOrgId": "TSNTheOcho.ca",
+      "name": "TSN The Ocho",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (TSN / CloudFront)",
+      "website": "https://www.samsung.com/ca/tvs/tvplus/",
+      "logoUrl": "https://tvpnlogopus.samsungcloud.tv/platform/image/sourcelogo/vc/00/02/34/CA1400003R3_20240709T002034SQUARE.png",
+      "modality": "FAST",
+      "epgId": "TSNTheOcho.ca",
+      "accessStatus": "approved_direct",
+      "note": "Esportes alternativos e competições inusitadas FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "cricket-gold",
+      "feedId": "CRICKET_GOLD-HD",
+      "iptvOrgId": "CricketGold.au",
+      "name": "Cricket Gold",
+      "aliases": [],
+      "country": "AU",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Cricket Australia / CloudFront)",
+      "website": "https://www.cricket.com.au/cricket-gold",
+      "logoUrl": "https://resources.cricket-australia.pulselive.com/cricket-australia/photo/2025/07/25/836eddae-4329-4542-ad17-dcd37e9d951a/Cricket-Gold-1920x1080_noBG.png",
+      "modality": "FAST",
+      "epgId": "CricketGold.au",
+      "accessStatus": "approved_direct",
+      "note": "Críquete internacional e clássicos FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "world-of-freesports",
+      "feedId": "WORLD_OF_FREESPORTS-HD",
+      "iptvOrgId": "WorldofFreesports.de",
+      "name": "World of Freesports",
+      "aliases": [],
+      "country": "DE",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Mainstream Media / Amagi)",
+      "website": "https://www.worldoffreesports-tv.com/",
+      "logoUrl": "https://i.imgur.com/lta5Mog.png",
+      "modality": "FAST",
+      "epgId": "WorldofFreesports.de",
+      "accessStatus": "approved_direct",
+      "note": "Esportes radicais e outdoor FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "world-poker-tour",
+      "feedId": "WORLD_POKER_TOUR-HD",
+      "iptvOrgId": "WorldPokerTour.us",
+      "name": "World Poker Tour",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Esportes",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (WPT / CloudFront)",
+      "website": "https://www.worldpokertour.tv/watch/channel/live/live/hFz9XetVSqRy-pluto",
+      "logoUrl": "https://i.imgur.com/98kLMjj.png",
+      "modality": "FAST",
+      "epgId": "WorldPokerTour.us",
+      "accessStatus": "approved_direct",
+      "note": "Torneios de pôquer profissional 24h FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "bloomberg-originals",
+      "feedId": "BLOOMBERG_ORIGINALS-HD",
+      "iptvOrgId": "BloombergOriginals.us",
+      "name": "Bloomberg Originals",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Bloomberg",
+      "website": "https://www.bloomberg.com/originals/live",
+      "logoUrl": "https://provider-static.plex.tv/epg/cms/production/a69341a2-fce3-4a05-af2e-469540b25d73/BBOriginals_2023_Plex_Stacked_WHTrdx.png",
+      "modality": "FAST",
+      "epgId": "BloombergOriginals.us",
+      "accessStatus": "approved_direct",
+      "note": "Documentários de negócios, tecnologia e cultura Bloomberg FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "waterbear",
+      "feedId": "WATERBEAR-HD",
+      "iptvOrgId": "WaterBear.ch",
+      "name": "WaterBear",
+      "aliases": [],
+      "country": "CH",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (WaterBear Network / Amagi)",
+      "website": "https://www.waterbear.com/",
+      "logoUrl": "https://framerusercontent.com/images/41VQQ7F0fYlp1MX1N4Ixog5QnPI.png",
+      "modality": "FAST",
+      "epgId": "WaterBear.ch",
+      "accessStatus": "approved_direct",
+      "note": "Documentários sobre natureza, clima e sustentabilidade FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "inwild",
+      "feedId": "INWILD-HD",
+      "iptvOrgId": "INWILD.nl",
+      "name": "INWILD",
+      "aliases": [],
+      "country": "NL",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Insight TV",
+      "website": "https://www.in.tv/channel/inwild",
+      "logoUrl": "https://cdn.uc.assets.prezly.com/92770c71-9d6f-400f-8311-38e9cfec52c2/InWild_landscape-green.png",
+      "modality": "FAST",
+      "epgId": "INWILD.nl",
+      "accessStatus": "approved_direct",
+      "note": "Natureza e vida selvagem em alta definição FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "law-crime",
+      "feedId": "LAW_CRIME-HD",
+      "iptvOrgId": "LawCrime.us",
+      "name": "Law & Crime",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Law&Crime / Wurl)",
+      "website": "https://lawandcrime.com/",
+      "logoUrl": "https://yt3.googleusercontent.com/CRP3YudPa55QypbDnIvuh3erLZTsn2HK8ESR-2fJFFiLJVf7US2CKQELCKK_UowmHA3wCjAdxg=s512-c-k-c0x00ffffff-no-rj",
+      "modality": "FAST",
+      "epgId": "LawCrime.us",
+      "accessStatus": "approved_direct",
+      "note": "Cobertura jurídica ao vivo e documentários investigativos FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "court-tv",
+      "feedId": "COURT_TV-HD",
+      "iptvOrgId": "CourtTV.us",
+      "name": "Court TV",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Scripps Networks",
+      "website": "https://www.courttv.com/",
+      "logoUrl": "https://i.imgur.com/K5yrF0b.png",
+      "modality": "FAST",
+      "epgId": "CourtTV.us",
+      "accessStatus": "approved_direct",
+      "note": "Tribunais e jornalismo investigativo americano FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "deadly-women",
+      "feedId": "DEADLY_WOMEN-HD",
+      "iptvOrgId": "DeadlyWomen.us",
+      "name": "Deadly Women",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/deadly-women-gb",
+      "logoUrl": "https://i.imgur.com/dDVZ5Vd.png",
+      "modality": "FAST",
+      "epgId": "DeadlyWomen.us",
+      "accessStatus": "approved_direct",
+      "note": "Série documental true crime FAST validada em HLS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "love-pets",
+      "feedId": "LOVE_PETS-HD",
+      "iptvOrgId": "LovePets.ca",
+      "name": "Love Pets",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Blue Ant Media / Amagi)",
+      "website": "https://lovepetstv.com/",
+      "logoUrl": "https://lovepetstv.com/wp-content/uploads/2022/12/LovePets_Logo_SecondaryColor.png",
+      "modality": "FAST",
+      "epgId": "LovePets.ca",
+      "accessStatus": "approved_direct",
+      "note": "Documentários sobre animais domésticos e veterinária FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "inwonder",
+      "feedId": "INWONDER-HD",
+      "iptvOrgId": "InWonder.nl",
+      "name": "InWonder",
+      "aliases": [],
+      "country": "NL",
+      "state": null,
+      "city": null,
+      "category": "Documentários",
+      "languages": [
+        "eng"
+      ],
+      "network": "Insight TV",
+      "website": "https://in.tv/channel/inwonder",
+      "logoUrl": "https://cdn.uc.assets.prezly.com/6e2afeeb-8f24-42ed-a6ed-8e2819e1a446/InWonder_portrait-white.png",
+      "modality": "FAST",
+      "epgId": "InWonder.nl",
+      "accessStatus": "approved_direct",
+      "note": "Ciência, tecnologia e descobertas FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "trace-brazuca",
+      "feedId": "TRACE_BRAZUCA-HD",
+      "iptvOrgId": "TraceBrazuca.fr",
+      "name": "Trace Brazuca",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "por"
+      ],
+      "network": "Canal FAST oficial (Trace TV / Amagi)",
+      "website": "https://trace.company/activities/television/trace-brazuca/",
+      "logoUrl": "https://i.imgur.com/DFBocPu.png",
+      "modality": "FAST",
+      "epgId": "TraceBrazuca.fr",
+      "accessStatus": "approved_direct",
+      "note": "Música urbana, cultura afro-brasileira e clipes em português FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "trace-latina",
+      "feedId": "TRACE_LATINA-HD",
+      "iptvOrgId": "TraceLatina.fr",
+      "name": "Trace Latina",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (Trace TV / Amagi)",
+      "website": "https://trace.company/television/trace-latina",
+      "logoUrl": "https://i.imgur.com/CUVAi4u.png",
+      "modality": "FAST",
+      "epgId": "TraceLatina.fr",
+      "accessStatus": "approved_direct",
+      "note": "Música latina, reggaeton e sucessos FAST via Amagi.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "vevo-pop",
+      "feedId": "VEVO_POP-HD",
+      "iptvOrgId": "VevoPop.us",
+      "name": "Vevo Pop",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "eng"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/vevo-pop",
+      "logoUrl": "https://i.imgur.com/dZHktKR.png",
+      "modality": "FAST",
+      "epgId": "VevoPop.us",
+      "accessStatus": "approved_direct",
+      "note": "Videoclipes pop oficiais Vevo em transmissão linear 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "vevo-latino",
+      "feedId": "VEVO_LATINO-HD",
+      "iptvOrgId": "VevoLatino.us",
+      "name": "Vevo Latino",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "spa"
+      ],
+      "network": "Pluto TV",
+      "website": "https://pluto.tv/en/live-tv/vevo-latino",
+      "logoUrl": "https://i.imgur.com/D7SwmuB.png",
+      "modality": "FAST",
+      "epgId": "VevoLatino.us",
+      "accessStatus": "approved_direct",
+      "note": "Videoclipes latinos oficiais Vevo FAST 1080p.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "qwest-tv",
+      "feedId": "QWEST_TV-HD",
+      "iptvOrgId": "QwestTV.fr",
+      "name": "Qwest TV",
+      "aliases": [],
+      "country": "FR",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "eng",
+        "fra"
+      ],
+      "network": "Canal FAST oficial (Qwest TV / Amagi)",
+      "website": "https://www.qwest.tv/",
+      "logoUrl": "https://i.imgur.com/DjgNNHK.png",
+      "modality": "FAST",
+      "epgId": "QwestTV.fr",
+      "accessStatus": "approved_direct",
+      "note": "Jazz, soul, funk e música do mundo curada por Quincy Jones FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "sol-m-sica",
+      "feedId": "SOL_M_SICA-HD",
+      "iptvOrgId": "SolMusica.es",
+      "name": "Sol Música",
+      "aliases": [
+        "Sol Musica"
+      ],
+      "country": "ES",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "spa"
+      ],
+      "network": "Canal FAST oficial (CloudFront)",
+      "website": "https://tuamc.tv/sol-musica",
+      "logoUrl": "https://i.imgur.com/rbJrmPw.png",
+      "modality": "FAST",
+      "epgId": "SolMusica.es",
+      "accessStatus": "approved_direct",
+      "note": "Clipes e shows de música espanhola e pop FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "radio-italia-tv",
+      "feedId": "RADIO_ITALIA_TV-HD",
+      "iptvOrgId": "RadioItaliaTV.it",
+      "name": "Radio Italia TV",
+      "aliases": [],
+      "country": "IT",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "ita"
+      ],
+      "network": "Emissora musical aberta (Radio Italia / Akamai)",
+      "website": "https://www.radioitalia.it/info/radio-italia-tv",
+      "logoUrl": "https://i.imgur.com/XqNhQp6.png",
+      "modality": "aberta",
+      "epgId": "RadioItaliaTV.it",
+      "accessStatus": "approved_direct",
+      "note": "Música italiana contemporânea e shows via Akamai.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "stingray-classic-rock",
+      "feedId": "STINGRAY_CLASSIC_ROCK-HD",
+      "iptvOrgId": "StingrayClassicRock.ca",
+      "name": "Stingray Classic Rock",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Stingray)",
+      "website": "https://lotus.stingray.com",
+      "logoUrl": "https://i.imgur.com/FBgu8yB.png",
+      "modality": "FAST",
+      "epgId": "StingrayClassicRock.ca",
+      "accessStatus": "approved_direct",
+      "note": "Clássicos do rock internacional 24h FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "stingray-everything-80s",
+      "feedId": "STINGRAY_EVERYTHING_80S-HD",
+      "iptvOrgId": "StingrayEverything80s.ca",
+      "name": "Stingray Everything '80s",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Stingray)",
+      "website": "https://music.stingray.com/en/BS/channels/128/everything-80s",
+      "logoUrl": "https://i.imgur.com/6E3wYrb.png",
+      "modality": "FAST",
+      "epgId": "StingrayEverything80s.ca",
+      "accessStatus": "approved_direct",
+      "note": "Sucessos dos anos 1980 24h FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "stingray-today-s-k-pop",
+      "feedId": "STINGRAY_TODAY_S_K_POP-HD",
+      "iptvOrgId": "StingrayTodaysKPop.ca",
+      "name": "Stingray Today's K-Pop",
+      "aliases": [],
+      "country": "CA",
+      "state": null,
+      "city": null,
+      "category": "Música",
+      "languages": [
+        "kor",
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Stingray)",
+      "website": "https://music.stingray.com/en/channels/317/todays-k-pop",
+      "logoUrl": "https://i.imgur.com/mMbntB5.png",
+      "modality": "FAST",
+      "epgId": "StingrayTodaysKPop.ca",
+      "accessStatus": "approved_direct",
+      "note": "Sucessos atuais de K-Pop 24h FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "pbs",
+      "feedId": "PBS-HD",
+      "iptvOrgId": "PBS.us",
+      "name": "PBS",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Educação & Cultura",
+      "languages": [
+        "eng"
+      ],
+      "network": "Emissora pública educativa americana (PBS CDN)",
+      "website": "https://www.pbs.org/",
+      "logoUrl": "https://i.imgur.com/8c8isLj.png",
+      "modality": "aberta",
+      "epgId": "PBS.us",
+      "accessStatus": "approved_direct",
+      "note": "Sinal público institucional da PBS em 1080p com HTTPS + CORS.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "classic-arts-showcase",
+      "feedId": "CLASSIC_ARTS_SHOWCASE-HD",
+      "iptvOrgId": "ClassicArtsShowcase.us",
+      "name": "Classic Arts Showcase",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Educação & Cultura",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal cultural sem fins lucrativos (Akamai)",
+      "website": "https://www.classicartsshowcase.org/",
+      "logoUrl": "https://i.imgur.com/M6FFkc3.png",
+      "modality": "aberta",
+      "epgId": "ClassicArtsShowcase.us",
+      "accessStatus": "approved_direct",
+      "note": "Ópera, dança, cinema clássico e artes visuais 24h via Akamai.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "the-jamie-oliver-channel",
+      "feedId": "THE_JAMIE_OLIVER_CHANNEL-HD",
+      "iptvOrgId": "TheJamieOliverChannel.us",
+      "name": "The Jamie Oliver Channel",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (Fremantle / CloudFront)",
+      "website": "https://www.xumo.tv/live-guide/the-jamie-oliver-channel",
+      "logoUrl": "https://i.imgur.com/4v93XUB.png",
+      "modality": "FAST",
+      "epgId": "TheJamieOliverChannel.us",
+      "accessStatus": "approved_direct",
+      "note": "Culinária e gastronomia com Jamie Oliver FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
+    },
+    {
+      "channelId": "america-s-test-kitchen",
+      "feedId": "AMERICA_S_TEST_KITCHEN-HD",
+      "iptvOrgId": "AmericasTestKitchen.us",
+      "name": "America's Test Kitchen",
+      "aliases": [],
+      "country": "US",
+      "state": null,
+      "city": null,
+      "category": "Entretenimento",
+      "languages": [
+        "eng"
+      ],
+      "network": "Canal FAST oficial (ATK / Akamai)",
+      "website": "https://www.americastestkitchen.com/",
+      "logoUrl": "https://i.imgur.com/prMkTsZ.png",
+      "modality": "FAST",
+      "epgId": "AmericasTestKitchen.us",
+      "accessStatus": "approved_direct",
+      "note": "Receitas, técnicas culinárias e ciência da cozinha FAST.",
+      "sources": [
+        "iptv-org/api",
+        "r08-3stage-hls-probe"
+      ],
+      "updatedAt": "2027-01-02T00:40:00Z"
     },
     {
       "channelId": "cartoon-network",
@@ -3889,7 +5894,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Cartoon_Network_HD_logo.svg/960px-Cartoon_Network_HD_logo.svg.png"
     },
     {
       "channelId": "tooncast",
@@ -3914,7 +5920,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://static.wikia.nocookie.net/bravopedia/images/c/c7/Tooncast_%28green%29.png/revision/latest?cb=20230520025058"
     },
     {
       "channelId": "cartoonito",
@@ -3939,7 +5946,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png"
     },
     {
       "channelId": "nickelodeon",
@@ -3964,7 +5972,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/E84jnP8.png"
     },
     {
       "channelId": "hbo",
@@ -3989,7 +5998,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/HBO_logo.svg/960px-HBO_logo.svg.png"
     },
     {
       "channelId": "hbo-family",
@@ -4014,7 +6024,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/HBO_Family.svg/960px-HBO_Family.svg.png"
     },
     {
       "channelId": "telecine-premium",
@@ -4039,7 +6050,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/uVFgIr8.png"
     },
     {
       "channelId": "tnt",
@@ -4064,7 +6076,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/TNT_Logo_2016.svg/960px-TNT_Logo_2016.svg.png"
     },
     {
       "channelId": "warner-channel",
@@ -4089,7 +6102,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b0/Warner_Channel_2026.svg/960px-Warner_Channel_2026.svg.png"
     },
     {
       "channelId": "axn",
@@ -4114,7 +6128,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/AXN_logo_%282015%29.svg/960px-AXN_logo_%282015%29.svg.png"
     },
     {
       "channelId": "sony-channel",
@@ -4139,7 +6154,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b9/Sony_Channel_Logo.png/960px-Sony_Channel_Logo.png"
     },
     {
       "channelId": "discovery-channel",
@@ -4164,7 +6180,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://i.imgur.com/T07gvEb.png"
     },
     {
       "channelId": "animal-planet",
@@ -4189,7 +6206,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/2018_Animal_Planet_logo.svg/960px-2018_Animal_Planet_logo.svg.png"
     },
     {
       "channelId": "national-geographic",
@@ -4214,7 +6232,8 @@
         "iptv-org/api",
         "r07-commercial-brand-audit"
       ],
-      "updatedAt": "2027-01-01T23:55:00Z"
+      "updatedAt": "2027-01-01T23:55:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fc/Natgeologo.svg/960px-Natgeologo.svg.png"
     },
     {
       "channelId": "aula-parana",
@@ -4239,7 +6258,8 @@
         "iptv-org/api (channels.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/7Gm9Xo5.png"
     },
     {
       "channelId": "band-curitiba",
@@ -4265,7 +6285,8 @@
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/SOfcdFf.png"
     },
     {
       "channelId": "bandsports",
@@ -4291,7 +6312,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/EuPvzJe.png"
     },
     {
       "channelId": "canal-futura",
@@ -4316,7 +6338,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/LgynEBC.png"
     },
     {
       "channelId": "canal-saude",
@@ -4340,7 +6363,8 @@
       "sources": [
         "iptv-org/api (channels.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/ht4tUOc.png"
     },
     {
       "channelId": "cazetv",
@@ -4364,7 +6388,8 @@
       "sources": [
         "iptv-org/api (channels.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/en/thumb/6/64/Caz%C3%A9TV_logo.svg/1280px-Caz%C3%A9TV_logo.svg.png"
     },
     {
       "channelId": "combate",
@@ -4390,7 +6415,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/ZPYK5jr.png"
     },
     {
       "channelId": "espn-brasil",
@@ -4418,7 +6444,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/ESPN_wordmark.svg/960px-ESPN_wordmark.svg.png"
     },
     {
       "channelId": "globonews",
@@ -4444,7 +6471,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/3yZyaCm.png"
     },
     {
       "channelId": "gloob",
@@ -4470,7 +6498,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/N1BUULh.png"
     },
     {
       "channelId": "gnt",
@@ -4496,7 +6525,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/XymcvMy.png"
     },
     {
       "channelId": "jovem-pan-news",
@@ -4522,7 +6552,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Jovem_Pan_logo_2018.svg/960px-Jovem_Pan_logo_2018.svg.png"
     },
     {
       "channelId": "multishow",
@@ -4548,7 +6579,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/bqVg8nT.png"
     },
     {
       "channelId": "premiere-clubes",
@@ -4574,7 +6606,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/20/Premiere_(2017)_logo.png/960px-Premiere_(2017)_logo.png"
     },
     {
       "channelId": "record-tv",
@@ -4603,7 +6636,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/sz9gTTr.png"
     },
     {
       "channelId": "rede-massa-pr",
@@ -4629,7 +6663,8 @@
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/yFRqXIx.png"
     },
     {
       "channelId": "rpc-tv-curitiba",
@@ -4655,7 +6690,8 @@
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/qdVFjKz.png"
     },
     {
       "channelId": "rpc-tv-foz-do-iguacu",
@@ -4681,7 +6717,8 @@
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/pBJOLAj.png"
     },
     {
       "channelId": "rpc-tv-maringa",
@@ -4707,7 +6744,8 @@
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/cY67xOU.png"
     },
     {
       "channelId": "sbt-kids-fast",
@@ -4731,7 +6769,8 @@
       "sources": [
         "iptv-org/api (channels.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://upload.wikimedia.org/wikipedia/pt/1/19/SBTKids2026.png"
     },
     {
       "channelId": "sbt-nacional",
@@ -4756,7 +6795,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/tc1ALuu.png"
     },
     {
       "channelId": "sportv",
@@ -4782,7 +6822,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.postimg.cc/gr9x3z71/Spor-TV-2021.png"
     },
     {
       "channelId": "sportv-2",
@@ -4808,7 +6849,8 @@
         "iptv-org/api (guides.json)",
         "ANCINE / BrazilTVEPG (referência de classificação/EPG)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/pBiUnb2.png"
     },
     {
       "channelId": "tv-assembleia-pr",
@@ -4833,7 +6875,8 @@
         "iptv-org/api (channels.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/3jo4Wfd.png"
     },
     {
       "channelId": "tv-camara-2",
@@ -4857,7 +6900,8 @@
       "sources": [
         "iptv-org/api (channels.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/dHrUG1R.png"
     },
     {
       "channelId": "tv-justica",
@@ -4882,7 +6926,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/rOQKiMO.png"
     },
     {
       "channelId": "tv-parana-turismo",
@@ -4908,7 +6953,8 @@
         "iptv-org/api (guides.json)",
         "MCom SCR / Curadoria Regional PR"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/I6pKoBd.png"
     },
     {
       "channelId": "euronews-en",
@@ -4933,7 +6979,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/8t9mdg9.png"
     },
     {
       "channelId": "nasa-tv-legacy",
@@ -4958,7 +7005,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://i.imgur.com/ECPgLf6.png"
     },
     {
       "channelId": "rtp-africa",
@@ -4983,7 +7031,8 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://cdn-images.rtp.pt/common/img/channels/logos/color/horizontal/rtpafrica_2026.png"
     },
     {
       "channelId": "sky-news-uk",
@@ -5008,8 +7057,9 @@
         "iptv-org/api (channels.json)",
         "iptv-org/api (guides.json)"
       ],
-      "updatedAt": "2027-01-01T14:45:00Z"
+      "updatedAt": "2027-01-01T14:45:00Z",
+      "logoUrl": "https://d2n0069hmnqmmx.cloudfront.net/epgdata/1.0/newchanlogos/512/512/skychb1404.png"
     }
   ],
-  "version": "2027.01.01-r07-catalog-expansion"
+  "version": "2027.01.02-r08-catalog-expansion"
 }
