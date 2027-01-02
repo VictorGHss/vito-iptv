@@ -24,11 +24,11 @@ const REQUIRED_COMMERCIAL_BRAND_IDS = [
   'sony-channel',
 ];
 
-describe('expanded entertainment & commercial metadata catalog (R07)', () => {
+describe('expanded entertainment & commercial metadata catalog (R07 baseline + R08 expansion)', () => {
   it('keeps broad metadata separate from curated playback allowlist with zero duplicates', () => {
     const ids = [...curated.channels, ...extended.channels].map((channel) => channel.channelId);
-    expect(curated.channels).toHaveLength(195);
-    expect(extended.channels).toHaveLength(9677);
+    expect(curated.channels).toHaveLength(265);
+    expect(extended.channels).toHaveLength(9620);
     expect(new Set(ids).size).toBe(ids.length);
     expect(
       extended.channels.every(
@@ -38,8 +38,8 @@ describe('expanded entertainment & commercial metadata catalog (R07)', () => {
   });
 
   it('expands deep-verified playable entertainment channels across all priority categories', () => {
-    expect(playback.approved).toHaveLength(150);
-    expect(playback.approved.filter((p) => p.mode === 'direct-hls')).toHaveLength(149);
+    expect(playback.approved).toHaveLength(220);
+    expect(playback.approved.filter((p) => p.mode === 'direct-hls')).toHaveLength(219);
     expect(playback.approved.filter((p) => p.mode === 'official-embed')).toHaveLength(1);
     expect(playback.approved.every((p) => p.validatedUrl.startsWith('https://'))).toBe(true);
 
@@ -65,7 +65,7 @@ describe('expanded entertainment & commercial metadata catalog (R07)', () => {
     const r07SegmentVerified = playback.approved.filter(
       (p) => (p.technicalValidation as { segmentVerified?: boolean })?.segmentVerified === true,
     );
-    expect(r07SegmentVerified.length).toBeGreaterThanOrEqual(101);
+    expect(r07SegmentVerified.length).toBeGreaterThanOrEqual(171);
   });
 
   it('catalogs all 16 required commercial pay-TV brands with official portals and zero unauthorized streams', () => {
@@ -86,6 +86,6 @@ describe('expanded entertainment & commercial metadata catalog (R07)', () => {
     expect(
       restricted.restricted.every((r) => !r.officialReference.toLowerCase().includes('.m3u8')),
     ).toBe(true);
-    expect(epg.entries).toHaveLength(144);
+    expect(epg.entries).toHaveLength(201);
   });
 });
