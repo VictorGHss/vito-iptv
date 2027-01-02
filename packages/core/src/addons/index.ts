@@ -50,3 +50,13 @@ export {
   createFixtureStremioAdapter,
   createHybridStremioAdapter,
 } from './sampleStremioFixture.js';
+
+export {
+  AUTHORIZED_MEDIA_SOURCES_SUMMARY,
+  FENIXFLIX_PROTOCOL_EVALUATION,
+  OFFICIAL_ADDON_PRESETS,
+  THIRD_PARTY_PROTOCOL_REFERENCES,
+  type AuthorizedMediaSourceInfo,
+  type OfficialAddonPreset,
+  type ProtocolReferenceAddonEvaluation,
+} from './addonPresets.js';

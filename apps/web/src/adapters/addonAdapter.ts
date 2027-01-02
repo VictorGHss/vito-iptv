@@ -1,15 +1,30 @@
 import {
+  AUTHORIZED_MEDIA_SOURCES_SUMMARY,
   INSTALLED_ADDONS_STORAGE_KEY,
+  OFFICIAL_ADDON_PRESETS,
   SAMPLE_PUBLIC_DOMAIN_ADDON,
+  THIRD_PARTY_PROTOCOL_REFERENCES,
   addonMetaToMediaItem,
   addonStreamToPlaybackSource,
   createHybridStremioAdapter,
   loadInstalledAddons,
   normalizeAndValidateManifestUrl,
   saveInstalledAddons,
+  type AuthorizedMediaSourceInfo,
   type MediaItem,
+  type OfficialAddonPreset,
   type PlaybackSource,
+  type ProtocolReferenceAddonEvaluation,
 } from '../../../../packages/core/src/index.js';
+import {
+  AUTHORIZED_VOD_PROVIDER_ID,
+  getAuthorizedVodEpisodePlaybackSources,
+  resolveInternetArchiveItem,
+  searchInternetArchiveVod,
+  type InternetArchiveRequestOptions,
+  type InternetArchiveResolveResult,
+  type InternetArchiveSearchResult,
+} from '../../../../packages/core/src/vod/index.js';
 import type {
   AddonError,
   AddonMetaDetail,
@@ -22,6 +37,7 @@ import type {
 export const STREMIO_ADDONS_STORAGE_KEY = INSTALLED_ADDONS_STORAGE_KEY;
 export const STREMIO_FIXTURE_ENABLED_KEY = 'vito_iptv_stremio_fixture_enabled_v1';
 export const FIXTURE_ADDON_ID = SAMPLE_PUBLIC_DOMAIN_ADDON.id;
+export { AUTHORIZED_VOD_PROVIDER_ID };
 
 export interface NormalizedManifestUrlResult {
   readonly ok: true;
@@ -43,6 +59,9 @@ export interface SafeResolvedSources {
 export interface AddonAdapterBundle {
   readonly storageKey: string;
   readonly port: CatalogAddonPort;
+  readonly officialPresets: readonly OfficialAddonPreset[];
+  readonly authorizedSources: readonly AuthorizedMediaSourceInfo[];
+  readonly protocolReferences: readonly ProtocolReferenceAddonEvaluation[];
   normalizeManifestUrl(input: string): NormalizedManifestUrlResult | NormalizedManifestUrlError;
   loadInstalledAddons(): InstalledAddonRecord[];
   saveInstalledAddons(addons: readonly InstalledAddonRecord[]): boolean;
@@ -55,6 +74,15 @@ export interface AddonAdapterBundle {
     addon: InstalledAddonRecord,
     isLive: boolean,
   ): SafeResolvedSources;
+  getAuthorizedVodEpisodeSources(itemId: string, episodeId: string): PlaybackSource[];
+  searchInternetArchive(
+    query: string,
+    options?: InternetArchiveRequestOptions,
+  ): Promise<InternetArchiveSearchResult>;
+  resolveInternetArchive(
+    identifier: string,
+    options?: InternetArchiveRequestOptions,
+  ): Promise<InternetArchiveResolveResult>;
 }
 
 function getStorage(): Storage | null {
@@ -143,14 +171,17 @@ function resolveSafeStreamCandidates(
 let cachedBundle: AddonAdapterBundle | null = null;
 
 /**
- * Ponto único de integração entre a UI Web/TV e o motor Stremio Addon real
- * implementado em `packages/core/src/addons/`.
+ * Ponto único de integração entre a UI Web/TV, o motor Stremio Addon
+ * (`packages/core/src/addons/`) e o provedor VOD autorizado (`packages/core/src/vod/`).
  */
 export function getAddonAdapterBundle(): AddonAdapterBundle {
   if (cachedBundle) return cachedBundle;
   cachedBundle = {
     storageKey: STREMIO_ADDONS_STORAGE_KEY,
     port: createHybridStremioAdapter(),
+    officialPresets: OFFICIAL_ADDON_PRESETS,
+    authorizedSources: AUTHORIZED_MEDIA_SOURCES_SUMMARY,
+    protocolReferences: THIRD_PARTY_PROTOCOL_REFERENCES,
     normalizeManifestUrl,
     loadInstalledAddons: () => loadInstalledAddons(),
     saveInstalledAddons: (addons) => saveInstalledAddons(addons),
@@ -159,6 +190,9 @@ export function getAddonAdapterBundle(): AddonAdapterBundle {
     createFixtureAddon,
     addonMetaToMediaItem,
     resolveSafeStreamCandidates,
+    getAuthorizedVodEpisodeSources: getAuthorizedVodEpisodePlaybackSources,
+    searchInternetArchive: searchInternetArchiveVod,
+    resolveInternetArchive: resolveInternetArchiveItem,
   };
   return cachedBundle;
 }

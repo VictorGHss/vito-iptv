@@ -53,7 +53,14 @@ export function normalizeAddonKind(type: string): MediaKind {
     normalized === 'séries' ||
     normalized === 'novela' ||
     normalized === 'novelas' ||
-    normalized === 'dorama'
+    normalized === 'telenovela' ||
+    normalized === 'telenovelas' ||
+    normalized === 'dorama' ||
+    normalized === 'doramas' ||
+    normalized === 'k-drama' ||
+    normalized === 'kdrama' ||
+    normalized === 'asian drama' ||
+    normalized === 'asian-drama'
   ) {
     return 'series';
   }
@@ -61,7 +68,10 @@ export function normalizeAddonKind(type: string): MediaKind {
     normalized === 'tv' ||
     normalized === 'channel' ||
     normalized === 'channels' ||
-    normalized === 'live'
+    normalized === 'live' ||
+    normalized === 'canal' ||
+    normalized === 'canais' ||
+    normalized === 'ao vivo'
   ) {
     return 'live';
   }
@@ -243,6 +253,40 @@ export function addonMetaToMediaItem(
   };
 }
 
+function extractStreamQualityTag(text: string): string | null {
+  const match = text.match(/\b(4k|2160p|1440p|1080p|720p|480p|360p|fhd|uhd|hd)\b/i);
+  if (!match?.[1]) return null;
+  const raw = match[1].toUpperCase();
+  if (raw === 'FHD') return '1080p';
+  if (/^\d+P$/.test(raw)) return raw.toLowerCase();
+  return raw;
+}
+
+function extractStreamAudioLanguages(text: string): string[] {
+  const langs: string[] = [];
+  const lower = text.toLowerCase();
+  if (
+    /\bpt[-_\s]?br\b/.test(lower) ||
+    lower.includes('dublado') ||
+    lower.includes('português') ||
+    lower.includes('portugues') ||
+    lower.includes('áudio br') ||
+    lower.includes('audio br')
+  ) {
+    langs.push('pt-BR');
+  }
+  if (/\b(en|eng|english|inglês|ingles)\b/.test(lower)) {
+    langs.push('en');
+  }
+  if (/\b(es|spa|spanish|espanhol|español)\b/.test(lower)) {
+    langs.push('es');
+  }
+  if (/\b(ja|jpn|japanese|japonês|japones)\b/.test(lower)) {
+    langs.push('ja');
+  }
+  return Array.from(new Set(langs));
+}
+
 /**
  * Converte um candidato seguro de stream em `PlaybackSource`.
  * Candidatos bloqueados pela política de segurança retornam `null`.
@@ -263,6 +307,9 @@ export function addonStreamToPlaybackSource(
 
   const sourceId = makeAddonMediaId(addon.id, 'stream', candidate.id);
   const fallbackLabel = candidate.name ?? candidate.description ?? addon.manifest.name;
+  const combinedHint = [candidate.name, candidate.description].filter(Boolean).join(' ');
+  const quality = combinedHint ? extractStreamQualityTag(combinedHint) : null;
+  const audioLanguages = combinedHint ? extractStreamAudioLanguages(combinedHint) : [];
 
   if (candidate.url) {
     const isProgressive =
@@ -272,12 +319,14 @@ export function addonStreamToPlaybackSource(
       kind: isProgressive ? 'direct-mp4' : 'direct-hls',
       url: candidate.url,
       label: fallbackLabel,
+      ...(quality ? { quality } : {}),
       mimeType: candidate.mimeType ?? null,
       sourceType: 'addon_stream',
       providerId: addon.id,
       providerName: addon.manifest.name,
       isLive,
       ...(subtitles.length > 0 ? { subtitles } : {}),
+      ...(audioLanguages.length > 0 ? { audioLanguages } : {}),
       bingeGroup: candidate.bingeGroup ?? null,
       blockedReason: null,
     };
@@ -289,12 +338,14 @@ export function addonStreamToPlaybackSource(
       kind: 'external-link',
       url: candidate.externalUrl,
       label: candidate.name ?? 'Abrir link externo HTTPS',
+      ...(quality ? { quality } : {}),
       mimeType: null,
       sourceType: 'addon_stream',
       providerId: addon.id,
       providerName: addon.manifest.name,
       isLive: false,
       ...(subtitles.length > 0 ? { subtitles } : {}),
+      ...(audioLanguages.length > 0 ? { audioLanguages } : {}),
       bingeGroup: candidate.bingeGroup ?? null,
       blockedReason: null,
     };
@@ -306,12 +357,14 @@ export function addonStreamToPlaybackSource(
       kind: 'official-embed',
       url: `https://www.youtube-nocookie.com/embed/${candidate.ytId}`,
       label: candidate.name ?? 'Reprodução YouTube (embed)',
+      ...(quality ? { quality } : {}),
       mimeType: null,
       sourceType: 'addon_stream',
       providerId: addon.id,
       providerName: addon.manifest.name,
       isLive: false,
       ...(subtitles.length > 0 ? { subtitles } : {}),
+      ...(audioLanguages.length > 0 ? { audioLanguages } : {}),
       bingeGroup: candidate.bingeGroup ?? null,
       blockedReason: null,
     };
