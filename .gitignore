@@ -29,3 +29,7 @@ native/android-capacitor/www-staging/
 .DS_Store
 Thumbs.db
 *.log
+
+# Artefatos de release e QA
+artifacts/
+Vito-IPTV-R08-FINAL.zip

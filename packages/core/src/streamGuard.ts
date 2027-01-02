@@ -66,8 +66,8 @@ export function buildApprovedOrigins(
  * Valida URL de transmissão antes de invocar HLS.js ou Media3 nativo.
  * - Sempre exige HTTPS e bloqueia hosts privados/loopback (anti-SSRF).
  * - Para catálogo integrado: exige correspondência estrita na allowlist oficial.
- * - Para playlists particulares do usuário: permite streams HTTPS públicos autorizados pelo usuário,
- *   sem cabeçalhos arbitrários nem contorno de DRM.
+ * - Para playlists particulares do usuário e streams de addons: permite apenas HTTPS públicos
+ *   (anti-SSRF), sem cabeçalhos arbitrários nem contorno de DRM.
  */
 export function validateStreamUrl(
   channelId: string,

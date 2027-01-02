@@ -43,6 +43,7 @@ export interface ChannelMetadataRecord {
   readonly languages: readonly string[];
   readonly network?: string | null;
   readonly website?: string | null;
+  readonly logoUrl?: string | null;
   readonly modality: ChannelModality;
   readonly epgId?: string | null;
   readonly accessStatus: Exclude<ChannelAccessStatus, 'user_playlist'>;
@@ -199,7 +200,7 @@ export function composeCatalog(
       languages: m.languages,
       modality: m.modality,
       network: m.network,
-      logoUrl: null,
+      logoUrl: m.logoUrl ?? null,
       isLive: isDirect || isEmbed,
       sourceType: 'builtin_catalog',
       playlistId: null,

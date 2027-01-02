@@ -44,6 +44,7 @@ export interface VitoMedia3Plugin {
   pause(): Promise<void>;
   resume(): Promise<void>;
   stop(): Promise<void>;
+  seek?(options: { positionMs: number }): Promise<void>;
   setMuted(options: { muted: boolean }): Promise<void>;
   setVolume(options: { volume: number }): Promise<void>;
   getState(): Promise<PlayerStateSnapshot>;

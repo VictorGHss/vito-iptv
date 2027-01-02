@@ -15,7 +15,14 @@ export type PlaybackState =
 
 export type PlayerCloseReason = 'user-back' | 'ended' | 'error' | 'replaced' | 'stopped';
 
-export type StreamSourceType = 'builtin_catalog' | 'user_playlist';
+export type StreamSourceType = 'builtin_catalog' | 'user_playlist' | 'addon_stream';
+
+export interface SubtitleTrackRef {
+  readonly id: string;
+  readonly lang: string;
+  readonly label: string;
+  readonly url: string;
+}
 
 export type PlayerErrorCode =
   | 'INVALID_URL'
@@ -54,14 +61,20 @@ export interface ApprovedChannelOrigin {
   readonly allowedPathPrefixes?: readonly string[];
 }
 
-/** Referência enxuta ao stream para reprodução unificada em Web (HLS.js) ou Android (Media3). */
+/** Referência enxuta ao stream para reprodução unificada em Web (HLS.js / MP4) ou Android (Media3). */
 export interface MediaStreamRef {
   readonly channelId: string;
+  readonly itemId?: string;
   readonly title: string;
   readonly streamUrl: string;
   readonly isLive: boolean;
+  readonly mediaKind?: 'live' | 'movie' | 'series' | 'anime';
   readonly sourceType?: StreamSourceType;
-  readonly mimeType?: 'application/x-mpegURL' | 'video/mp2t';
+  readonly mimeType?: 'application/x-mpegURL' | 'video/mp2t' | 'video/mp4' | 'video/webm';
+  readonly startPositionMs?: number;
+  readonly posterUrl?: string | null;
+  readonly subtitleUrls?: readonly SubtitleTrackRef[];
+  readonly addonId?: string | null;
 }
 
 export interface PlayerStateSnapshot {
@@ -83,6 +96,7 @@ export interface PlayerPort {
   pause(): Promise<void>;
   resume(): Promise<void>;
   stop(): Promise<void>;
+  seek?(positionMs: number): Promise<void>;
   setMuted(muted: boolean): Promise<void>;
   setVolume(volume: number): Promise<void>;
   getState(): Promise<PlayerStateSnapshot>;

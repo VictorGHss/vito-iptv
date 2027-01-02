@@ -29,6 +29,7 @@ export interface DeviceCapabilities {
   readonly androidApiLevel?: number;
   readonly webViewMajorVersion?: number;
   readonly hardwareDecoders?: HardwareDecoderSupport;
+  readonly recommendedMaxVideoHeight?: number;
 }
 
 export interface DevicePort {
