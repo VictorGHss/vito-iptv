@@ -27,18 +27,184 @@ const INITIAL_SNAPSHOT: PlayerStateSnapshot = {
   volume: 1,
 };
 
+export type HlsErrorInput = Pick<ErrorData, 'type' | 'details' | 'response'> &
+  Partial<Pick<ErrorData, 'reason' | 'networkDetails' | 'error'>>;
+
+const GEO_KEYWORD_REGEX =
+  /(?:^|[^a-z])geo(?:[^a-z]|$)|geoblock|georestricted|region|country|territory|not available in your|blocked in your/i;
+
+const AUTH_KEYWORD_REGEX =
+  /login|unauthorized|subscription|paywall|entitlement|token required|sign in/i;
+
+const NON_RETRYABLE_HTTP_STATUSES = new Set([401, 403, 404, 410, 451]);
+
+const MAX_RAW_REASON_LENGTH = 240;
+
 /**
- * Classifica falhas do HLS.js na taxonomia unificada R04 (espelhada no Android Media3):
- * rede, CORS, codecs, autenticação, DRM e indisponibilidade.
+ * Sanitiza mensagens técnicas antes de anexá-las em `rawReason`, removendo query strings,
+ * fragmentos e possíveis credenciais/tokens em linha.
  */
-export function classifyHlsError(
-  data: Pick<ErrorData, 'type' | 'details' | 'response'>,
-  channelId: string,
-): PlayerError {
+export function sanitizeRawReason(raw: unknown): string | null {
+  if (typeof raw !== 'string') return null;
+  let cleaned = raw.trim();
+  if (!cleaned) return null;
+
+  cleaned = cleaned.replace(/https?:\/\/[^\s"'<>]+/gi, (match) => {
+    try {
+      const parsed = new URL(match);
+      return `${parsed.protocol}//${parsed.host}${parsed.pathname}`;
+    } catch {
+      return match.split(/[?#]/)[0] ?? match;
+    }
+  });
+  cleaned = cleaned.replace(/([?&])(token|sig|signature|key|auth|access_token)=[^&\s]*/gi, '$1$2=[redacted]');
+  cleaned = cleaned.replace(/\bauthorization\s*[:=]\s*(?:(?:bearer|basic)\s+)?[^\s,;]+/gi, 'authorization=[redacted]');
+  cleaned = cleaned.replace(/\b(bearer|basic)\s+[^\s,;]+/gi, '$1 [redacted]');
+  cleaned = cleaned.replace(/\b(token|sig|signature|access_token)\s*[:=]\s*[^\s,;]+/gi, '$1=[redacted]');
+  cleaned = cleaned.replace(/\s+/g, ' ').trim();
+
+  if (!cleaned) return null;
+  return cleaned.length > MAX_RAW_REASON_LENGTH
+    ? `${cleaned.slice(0, MAX_RAW_REASON_LENGTH)}…`
+    : cleaned;
+}
+
+function isErrorWithName(error: unknown, name: string): boolean {
+  if (!error) return false;
+  if (typeof DOMException !== 'undefined' && error instanceof DOMException && error.name === name) {
+    return true;
+  }
+  return typeof error === 'object' && (error as { name?: unknown }).name === name;
+}
+
+export function isAbortError(error: unknown): boolean {
+  if (isErrorWithName(error, 'AbortError')) return true;
+  if (typeof error === 'object' && error !== null) {
+    const message = (error as { message?: unknown }).message;
+    if (typeof message === 'string' && /aborted/i.test(message)) return true;
+  }
+  if (typeof error === 'string' && /aborted/i.test(error)) return true;
+  return false;
+}
+
+function isNotAllowedError(error: unknown): boolean {
+  return isErrorWithName(error, 'NotAllowedError');
+}
+
+function extractHeaderValue(networkDetails: unknown, headerName: string): string | null {
+  if (!networkDetails || typeof networkDetails !== 'object') return null;
+  const target = headerName.toLowerCase();
+  const candidate = networkDetails as {
+    headers?: unknown;
+    getResponseHeader?: (name: string) => string | null;
+  };
+
+  if (typeof candidate.getResponseHeader === 'function') {
+    try {
+      const value = candidate.getResponseHeader(headerName);
+      if (value && value.trim()) return value.trim();
+    } catch {
+      // XHR pode lançar caso não esteja em estado adequado para ler headers
+    }
+  }
+
+  const headers = candidate.headers;
+  if (headers && typeof headers === 'object') {
+    const withGet = headers as { get?: (name: string) => string | null };
+    if (typeof withGet.get === 'function') {
+      try {
+        const value = withGet.get(headerName);
+        if (value && value.trim()) return value.trim();
+      } catch {
+        // Ignora implementação incompatível de Headers
+      }
+    } else {
+      for (const [key, value] of Object.entries(headers as Record<string, unknown>)) {
+        if (key.toLowerCase() === target && typeof value === 'string' && value.trim()) {
+          return value.trim();
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+function collectResponseHeaderText(networkDetails: unknown): string {
+  if (!networkDetails || typeof networkDetails !== 'object') return '';
+  const values: string[] = [];
+  const candidate = networkDetails as {
+    headers?: unknown;
+    getAllResponseHeaders?: () => string;
+  };
+
+  if (typeof candidate.getAllResponseHeaders === 'function') {
+    try {
+      const raw = candidate.getAllResponseHeaders();
+      if (raw && raw.trim()) values.push(raw.slice(0, 2048));
+    } catch {
+      // Ignora falha ao ler headers do XHR
+    }
+  } else if (candidate.headers && typeof candidate.headers === 'object') {
+    const headersObj = candidate.headers as {
+      forEach?: (cb: (value: string, key: string) => void) => void;
+    };
+    if (typeof headersObj.forEach === 'function') {
+      try {
+        headersObj.forEach((value, key) => {
+          if (typeof value === 'string') values.push(`${key}: ${value}`);
+        });
+      } catch {
+        // Ignora falha ao iterar Headers
+      }
+    } else {
+      for (const [key, value] of Object.entries(candidate.headers as Record<string, unknown>)) {
+        if (typeof value === 'string') values.push(`${key}: ${value}`);
+      }
+    }
+  }
+
+  return values.join('\n').slice(0, 2048);
+}
+
+function buildErrorSearchContext(data: HlsErrorInput): {
+  searchText: string;
+  rawReason: string | null;
+  wwwAuthenticate: string | null;
+} {
+  const details = String(data.details ?? '');
+  const responseText = typeof data.response?.text === 'string' ? data.response.text : '';
+  const responseDataText =
+    typeof data.response?.data === 'string' ? data.response.data.slice(0, 2048) : '';
+  const reasonText = typeof data.reason === 'string' ? data.reason : '';
+  const errorMsg = data.error instanceof Error ? data.error.message : '';
+  const wwwAuthenticate = extractHeaderValue(data.networkDetails, 'www-authenticate');
+  const headerText = collectResponseHeaderText(data.networkDetails);
+
+  const searchText = [responseText, responseDataText, reasonText, errorMsg, headerText]
+    .filter(Boolean)
+    .join(' ');
+
+  const rawReason = sanitizeRawReason(
+    [details, responseText, reasonText, errorMsg].filter(Boolean).join(' | '),
+  );
+
+  return { searchText, rawReason, wwwAuthenticate };
+}
+
+/**
+ * Classifica falhas do HLS.js na taxonomia unificada R09 (espelhada no Android Media3):
+ * rede, timeout, formato incompatível, codec, acesso negado (403 genérico),
+ * restrição regional (451 / 403 geo), autenticação (401 / 403 com desafio),
+ * abort e DRM.
+ */
+export function classifyHlsError(data: HlsErrorInput, channelId: string): PlayerError {
   const status = data.response?.code ?? null;
   const details = String(data.details ?? '');
+  const detailsLower = details.toLowerCase();
+  const { searchText, rawReason, wwwAuthenticate } = buildErrorSearchContext(data);
 
-  if (details.toLowerCase().includes('keysystem') || data.type === Hls.ErrorTypes.KEY_SYSTEM_ERROR) {
+  if (detailsLower.includes('keysystem') || data.type === Hls.ErrorTypes.KEY_SYSTEM_ERROR) {
     return {
       code: 'DRM_PROTECTED',
       message: 'Esta transmissão exige proteção DRM não disponível neste player.',
@@ -46,17 +212,72 @@ export function classifyHlsError(
       channelId,
       httpStatus: status,
       suggestion: 'O Vito IPTV não contorna DRM. Utilize o aplicativo ou portal oficial da emissora.',
+      rawReason,
     };
   }
 
-  if (status === 401 || status === 403) {
+  if (
+    isAbortError(data.error) ||
+    detailsLower.includes('abort') ||
+    (typeof data.reason === 'string' && /aborted/i.test(data.reason))
+  ) {
+    return {
+      code: 'PLAYBACK_ABORTED',
+      message: 'Reprodução cancelada ou interrompida antes de iniciar.',
+      recoverable: true,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Toque em Reproduzir ou tente selecionar o canal novamente.',
+      rawReason,
+    };
+  }
+
+  if (status === 401) {
     return {
       code: 'AUTH_REQUIRED',
-      message: `Acesso negado pelo servidor (HTTP ${status}). Autenticação ou assinatura necessária.`,
+      message: 'Autenticação exigida pelo servidor (HTTP 401).',
       recoverable: false,
       channelId,
       httpStatus: status,
       suggestion: 'Verifique sua autorização no provedor ou acesse pelo serviço oficial.',
+      rawReason,
+    };
+  }
+
+  if (status === 451 || (status === 403 && GEO_KEYWORD_REGEX.test(searchText))) {
+    return {
+      code: 'GEO_BLOCKED',
+      message: 'Transmissão com restrição regional no servidor de origem.',
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Este conteúdo não está disponível para a sua região segundo o servidor de origem.',
+      rawReason,
+    };
+  }
+
+  if (status === 403) {
+    if (wwwAuthenticate || AUTH_KEYWORD_REGEX.test(searchText)) {
+      return {
+        code: 'AUTH_REQUIRED',
+        message: 'Autenticação exigida pelo servidor (HTTP 403).',
+        recoverable: false,
+        channelId,
+        httpStatus: status,
+        suggestion: 'Verifique sua autorização no provedor ou acesse pelo serviço oficial.',
+        rawReason,
+      };
+    }
+    return {
+      code: 'ACCESS_DENIED',
+      message:
+        'Acesso recusado pelo servidor de origem (HTTP 403). Isso não comprova exigência de assinatura.',
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion:
+        'O servidor recusou a solicitação (CDN/WAF/referer/hotlink). Tente abrir no portal oficial da emissora.',
+      rawReason,
     };
   }
 
@@ -68,10 +289,11 @@ export function classifyHlsError(
       channelId,
       httpStatus: status,
       suggestion: 'O sinal pode estar temporariamente fora do ar. Tente novamente em instantes.',
+      rawReason,
     };
   }
 
-  if (details.toLowerCase().includes('timeout')) {
+  if (detailsLower.includes('timeout')) {
     return {
       code: 'NETWORK_TIMEOUT',
       message: 'Tempo limite esgotado ao aguardar resposta da transmissão.',
@@ -79,6 +301,24 @@ export function classifyHlsError(
       channelId,
       httpStatus: status,
       suggestion: 'Verifique sua conexão de rede e tente reconectar.',
+      rawReason,
+    };
+  }
+
+  if (
+    details === Hls.ErrorDetails.MANIFEST_INCOMPATIBLE_CODECS_ERROR ||
+    details === Hls.ErrorDetails.MANIFEST_PARSING_ERROR ||
+    detailsLower === 'manifestincompatiblecodecserror' ||
+    detailsLower === 'manifestparsingerror'
+  ) {
+    return {
+      code: 'FORMAT_UNSUPPORTED',
+      message: `Formato ou manifesto da transmissão incompatível com este player (${details}).`,
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Experimente reproduzir no app Android/TV Box (Media3) ou no portal oficial.',
+      rawReason,
     };
   }
 
@@ -92,6 +332,7 @@ export function classifyHlsError(
         httpStatus: status,
         suggestion:
           'Verifique a conexão. Para confirmar CORS, consulte o diagnóstico de rede do navegador.',
+        rawReason,
       };
     }
     return {
@@ -101,13 +342,14 @@ export function classifyHlsError(
       channelId,
       httpStatus: status,
       suggestion: 'Verifique a conexão de internet e tente novamente.',
+      rawReason,
     };
   }
 
   if (
     data.type === Hls.ErrorTypes.MEDIA_ERROR ||
-    details.toLowerCase().includes('codec') ||
-    details.toLowerCase().includes('buffer')
+    detailsLower.includes('codec') ||
+    detailsLower.includes('buffer')
   ) {
     return {
       code: 'CODEC_UNSUPPORTED',
@@ -116,6 +358,7 @@ export function classifyHlsError(
       channelId,
       httpStatus: status,
       suggestion: 'Experimente reproduzir no app Android/TV Box com decodificação Media3.',
+      rawReason,
     };
   }
 
@@ -126,7 +369,34 @@ export function classifyHlsError(
     channelId,
     httpStatus: status,
     suggestion: 'Tente recarregar o canal ou escolher outra transmissão.',
+    rawReason,
   };
+}
+
+/**
+ * Decide se devemos preferir HLS nativo do `<video>` em vez de HLS.js:
+ * - Retorna `true` em iOS/iPadOS (incluindo modo desktop via `maxTouchPoints > 1`) e Safari WebKit
+ *   sem Chrome/Chromium/CriOS/FxiOS/EdgiOS/Firefox/Android.
+ * - Mantém HLS.js em Chrome/Firefox/Edge desktop e Android WebView.
+ */
+export function shouldPreferNativeHls(
+  video: Pick<HTMLVideoElement, 'canPlayType'> | null | undefined,
+  userAgent: string = typeof navigator !== 'undefined' ? navigator.userAgent : '',
+  maxTouchPoints: number = typeof navigator !== 'undefined' ? navigator.maxTouchPoints ?? 0 : 0,
+): boolean {
+  if (!video || typeof video.canPlayType !== 'function') return false;
+  if (video.canPlayType('application/vnd.apple.mpegurl') === '') return false;
+
+  const ua = userAgent || '';
+  if (/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Firefox|Android/i.test(ua)) {
+    return false;
+  }
+
+  const isIosDevice =
+    /iPhone|iPad|iPod/i.test(ua) || (maxTouchPoints > 1 && /Macintosh/i.test(ua));
+  const isSafari = /Safari/i.test(ua);
+
+  return isIosDevice || isSafari;
 }
 
 /**
@@ -158,21 +428,50 @@ function mapNativeMediaError(
   formatLabel: string,
 ): PlayerError {
   const mediaErrCode = video.error?.code ?? 0;
-  if (mediaErrCode === 3 || mediaErrCode === 4) {
+  const rawReason = sanitizeRawReason(
+    video.error?.message || (mediaErrCode > 0 ? `HTMLMediaError code ${mediaErrCode}` : null),
+  );
+
+  if (mediaErrCode === 1) {
+    return {
+      code: 'PLAYBACK_ABORTED',
+      message: 'Reprodução cancelada ou interrompida antes de iniciar.',
+      recoverable: true,
+      channelId,
+      suggestion: 'Toque em Reproduzir ou tente selecionar o canal novamente.',
+      rawReason,
+    };
+  }
+
+  if (mediaErrCode === 3) {
     return {
       code: 'CODEC_UNSUPPORTED',
-      message: `Formato ou codec de vídeo não suportado pelo player ${formatLabel}.`,
+      message: `Codec de áudio ou vídeo incompatível no player ${formatLabel}.`,
       recoverable: false,
       channelId,
       suggestion: 'Teste no app Android/TV Box (Media3) ou em navegador compatível.',
+      rawReason,
     };
   }
+
+  if (mediaErrCode === 4) {
+    return {
+      code: 'FORMAT_UNSUPPORTED',
+      message: `Formato de transmissão não suportado pelo player ${formatLabel}.`,
+      recoverable: false,
+      channelId,
+      suggestion: 'Teste no app Android/TV Box (Media3) ou no portal oficial da emissora.',
+      rawReason,
+    };
+  }
+
   return {
     code: 'SOURCE_UNAVAILABLE',
     message: `Não foi possível carregar a transmissão no player ${formatLabel}.`,
     recoverable: true,
     channelId,
     suggestion: 'Verifique a conexão de rede ou tente novamente.',
+    rawReason,
   };
 }
 
@@ -220,7 +519,25 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     playbackWatchdog = null;
   };
 
-  const destroyWebHls = () => {
+  const clearVideoEventHandlers = (video: HTMLVideoElement) => {
+    video.onplaying = null;
+    video.onwaiting = null;
+    video.onpause = null;
+    video.onended = null;
+    video.onerror = null;
+    video.onloadedmetadata = null;
+    video.oncanplay = null;
+    video.ontimeupdate = null;
+  };
+
+  const ensureInlinePlaybackAttrs = (video: HTMLVideoElement) => {
+    video.playsInline = true;
+    if (typeof video.setAttribute === 'function') {
+      video.setAttribute('webkit-playsinline', 'true');
+    }
+  };
+
+  const teardownWebSession = (releaseMediaElement: boolean) => {
     playbackGeneration += 1;
     lastProgressEmitAt = 0;
     clearPlaybackWatchdog();
@@ -230,25 +547,42 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       previous.destroy();
     }
     if (videoEl) {
-      videoEl.onplaying = null;
-      videoEl.onwaiting = null;
-      videoEl.onpause = null;
-      videoEl.onended = null;
-      videoEl.onerror = null;
-      videoEl.onloadedmetadata = null;
-      videoEl.ontimeupdate = null;
-      videoEl.pause();
-      videoEl.removeAttribute('src');
-      videoEl.load();
+      clearVideoEventHandlers(videoEl);
+      if (releaseMediaElement) {
+        videoEl.pause();
+        videoEl.removeAttribute('src');
+        videoEl.load();
+      }
     }
   };
 
+  const attachNativeSrcPlayback = (
+    v: HTMLVideoElement,
+    stream: MediaStreamRef,
+    formatLabel: string,
+    isCurrent: () => boolean,
+    requestPlayback: () => void,
+  ) => {
+    v.onerror = () => {
+      if (!isCurrent()) return;
+      clearPlaybackWatchdog();
+      emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+      emitError(mapNativeMediaError(v, stream.channelId, formatLabel));
+    };
+    v.src = stream.streamUrl;
+    requestPlayback();
+  };
+
   const startWebPlayback = (stream: MediaStreamRef, v: HTMLVideoElement) => {
-    destroyWebHls();
+    // Nunca chamar v.load() imediatamente antes de atribuir v.src na troca de canal;
+    // apenas incrementar geração, destruir HLS anterior e limpar listeners.
+    teardownWebSession(false);
     const generation = playbackGeneration;
+    ensureInlinePlaybackAttrs(v);
     v.muted = snapshot.isMuted;
     v.volume = snapshot.volume;
 
+    let abortRetried = false;
     let pendingStartSec =
       !stream.isLive &&
       typeof stream.startPositionMs === 'number' &&
@@ -260,22 +594,61 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     const isCurrent = () => generation === playbackGeneration && videoEl === v;
     const reportPlayFailure = (error: unknown) => {
       if (!isCurrent()) return;
+      if (isAbortError(error)) {
+        if (!abortRetried) {
+          abortRetried = true;
+          requestPlayback();
+          return;
+        }
+        clearPlaybackWatchdog();
+        emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
+        emitError({
+          code: 'PLAYBACK_ABORTED',
+          message: 'Reprodução cancelada ou interrompida antes de iniciar.',
+          recoverable: true,
+          channelId: stream.channelId,
+          suggestion: 'Toque em Reproduzir ou tente selecionar o canal novamente.',
+          rawReason: sanitizeRawReason(error instanceof Error ? error.message : String(error)),
+        });
+        return;
+      }
+
       clearPlaybackWatchdog();
-      const blocked = error instanceof DOMException && error.name === 'NotAllowedError';
-      const message = blocked
-        ? 'O navegador bloqueou o início automático. Use Reproduzir no controle do vídeo para continuar.'
-        : `O navegador não conseguiu iniciar o vídeo${error instanceof Error ? ` (${error.message})` : ''}.`;
+      if (isNotAllowedError(error)) {
+        emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
+        emitError({
+          code: 'AUTOPLAY_BLOCKED',
+          message: 'Toque em Reproduzir para iniciar com áudio.',
+          recoverable: true,
+          channelId: stream.channelId,
+          suggestion: 'O navegador exige interação do usuário para iniciar a reprodução com áudio.',
+          rawReason: sanitizeRawReason(error instanceof Error ? error.message : String(error)),
+        });
+        return;
+      }
+
+      const rawReason = sanitizeRawReason(error instanceof Error ? error.message : String(error));
       emitState({ ...snapshot, state: 'paused', channelId: stream.channelId });
       emitError({
         code: 'UNKNOWN',
-        message,
+        message: `O navegador não conseguiu iniciar o vídeo${rawReason ? ` (${rawReason})` : ''}.`,
         recoverable: true,
         channelId: stream.channelId,
-        suggestion: 'A reprodução só começa após uma ação explícita quando o navegador exige interação.',
+        suggestion: 'Tente novamente ou verifique se o formato é compatível com este navegador.',
+        rawReason,
       });
     };
+
     const requestPlayback = () => {
-      void v.play().catch(reportPlayFailure);
+      if (!isCurrent()) return;
+      try {
+        const playResult = v.play();
+        if (playResult && typeof playResult.catch === 'function') {
+          playResult.catch(reportPlayFailure);
+        }
+      } catch (error) {
+        reportPlayFailure(error);
+      }
     };
 
     playbackWatchdog = setTimeout(() => {
@@ -367,18 +740,19 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     };
 
     if (isDirectVideoStream(stream)) {
-      v.onerror = () => {
-        if (!isCurrent()) return;
-        clearPlaybackWatchdog();
-        emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
-        emitError(mapNativeMediaError(v, stream.channelId, 'HTML5 nativo'));
-      };
-      v.src = stream.streamUrl;
-      requestPlayback();
+      attachNativeSrcPlayback(v, stream, 'HTML5 nativo', isCurrent, requestPlayback);
+      return;
+    }
+
+    if (shouldPreferNativeHls(v)) {
+      attachNativeSrcPlayback(v, stream, 'HLS nativo', isCurrent, requestPlayback);
       return;
     }
 
     if (Hls.isSupported()) {
+      let networkRecoveryAttempts = 0;
+      let mediaRecoveryAttempts = 0;
+
       const hls = new Hls({
         lowLatencyMode: false,
         enableWorker: true,
@@ -391,26 +765,49 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
       });
       hlsInstance = hls;
       hls.on(Hls.Events.ERROR, (_evt, data) => {
-        if (isCurrent() && hlsInstance === hls && data.fatal) {
-          clearPlaybackWatchdog();
-          emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
-          emitError(classifyHlsError(data, stream.channelId));
+        if (!isCurrent() || hlsInstance !== hls || !data.fatal) return;
+
+        const httpStatus = data.response?.code ?? null;
+        const details = String(data.details ?? '');
+        const detailsLower = details.toLowerCase();
+        const isManifestFormatError =
+          details === Hls.ErrorDetails.MANIFEST_INCOMPATIBLE_CODECS_ERROR ||
+          details === Hls.ErrorDetails.MANIFEST_PARSING_ERROR ||
+          detailsLower === 'manifestincompatiblecodecserror' ||
+          detailsLower === 'manifestparsingerror';
+
+        if (
+          data.type === Hls.ErrorTypes.NETWORK_ERROR &&
+          !isManifestFormatError &&
+          (httpStatus === null || !NON_RETRYABLE_HTTP_STATUSES.has(httpStatus)) &&
+          networkRecoveryAttempts < 1
+        ) {
+          networkRecoveryAttempts += 1;
+          hls.startLoad();
+          return;
         }
+
+        if (
+          data.type === Hls.ErrorTypes.MEDIA_ERROR &&
+          !isManifestFormatError &&
+          mediaRecoveryAttempts < 1
+        ) {
+          mediaRecoveryAttempts += 1;
+          hls.recoverMediaError();
+          return;
+        }
+
+        clearPlaybackWatchdog();
+        emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
+        emitError(classifyHlsError(data, stream.channelId));
       });
       hls.attachMedia(v);
       hls.on(Hls.Events.MANIFEST_PARSED, () => {
         if (isCurrent() && hlsInstance === hls) requestPlayback();
       });
       hls.loadSource(stream.streamUrl);
-    } else if (typeof v.canPlayType === 'function' && v.canPlayType('application/vnd.apple.mpegurl')) {
-      v.onerror = () => {
-        if (!isCurrent()) return;
-        clearPlaybackWatchdog();
-        emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
-        emitError(mapNativeMediaError(v, stream.channelId, 'HLS nativo'));
-      };
-      v.src = stream.streamUrl;
-      requestPlayback();
+    } else if (typeof v.canPlayType === 'function' && v.canPlayType('application/vnd.apple.mpegurl') !== '') {
+      attachNativeSrcPlayback(v, stream, 'HLS nativo', isCurrent, requestPlayback);
     } else {
       emitState({ ...snapshot, state: 'error', channelId: stream.channelId });
       emitError({
@@ -440,10 +837,11 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
     attachVideoElement(video: HTMLVideoElement | null): void {
       if (video === videoEl) return;
       if (videoEl) {
-        destroyWebHls();
+        teardownWebSession(true);
       }
       videoEl = video;
       if (videoEl) {
+        ensureInlinePlaybackAttrs(videoEl);
         videoEl.muted = snapshot.isMuted;
         videoEl.volume = snapshot.volume;
         if (pendingStream && !isNative) {
@@ -507,24 +905,49 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
 
     async resume(): Promise<void> {
       if (isNative) return VitoMedia3.resume();
-      if (!videoEl) return;
+      const targetVideo = videoEl;
+      if (!targetVideo) return;
+      const generation = playbackGeneration;
+      const channelId = snapshot.channelId;
       try {
-        await videoEl.play();
+        await targetVideo.play();
       } catch (error) {
-        const channelId = snapshot.channelId;
-        if (channelId) {
-          const blocked = error instanceof DOMException && error.name === 'NotAllowedError';
+        if (generation !== playbackGeneration || videoEl !== targetVideo) return;
+        if (!channelId) return;
+        const rawReason = sanitizeRawReason(error instanceof Error ? error.message : String(error));
+        if (isAbortError(error)) {
           emitState({ ...snapshot, state: 'paused', channelId });
           emitError({
-            code: 'UNKNOWN',
-            message: blocked
-              ? 'O navegador bloqueou a reprodução automática. Pressione Reproduzir no vídeo.'
-              : `Não foi possível retomar o vídeo${error instanceof Error ? ` (${error.message})` : ''}.`,
+            code: 'PLAYBACK_ABORTED',
+            message: 'Reprodução cancelada ou interrompida antes de iniciar.',
             recoverable: true,
             channelId,
-            suggestion: 'Use os controles do vídeo ou tente novamente.',
+            suggestion: 'Toque em Reproduzir ou tente selecionar o canal novamente.',
+            rawReason,
           });
+          return;
         }
+        if (isNotAllowedError(error)) {
+          emitState({ ...snapshot, state: 'paused', channelId });
+          emitError({
+            code: 'AUTOPLAY_BLOCKED',
+            message: 'Toque em Reproduzir para iniciar com áudio.',
+            recoverable: true,
+            channelId,
+            suggestion: 'O navegador exige interação do usuário para iniciar a reprodução com áudio.',
+            rawReason,
+          });
+          return;
+        }
+        emitState({ ...snapshot, state: 'paused', channelId });
+        emitError({
+          code: 'UNKNOWN',
+          message: `Não foi possível retomar o vídeo${rawReason ? ` (${rawReason})` : ''}.`,
+          recoverable: true,
+          channelId,
+          suggestion: 'Use os controles do vídeo ou tente novamente.',
+          rawReason,
+        });
       }
     },
 
@@ -535,7 +958,7 @@ export function createUnifiedPlayerAdapter(): UnifiedPlayerController {
         await VitoMedia3.stop();
         return;
       }
-      destroyWebHls();
+      teardownWebSession(true);
       emitClosed({ reason: 'stopped', channelId: prev });
     },
 

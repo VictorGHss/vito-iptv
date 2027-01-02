@@ -2,6 +2,7 @@ package br.com.vito.iptv.player
 
 import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -40,11 +41,12 @@ import br.com.vito.iptv.security.UrlValidationResult
 import java.io.IOException
 import java.net.URI
 import java.util.Locale
+import org.json.JSONArray
 
 /**
- * Activity dedicada de reprodução fullscreen com AndroidX Media3 (ExoPlayer + SurfaceView) — R08.
- * Taxonomia de erros unificada com o player web, política de codecs por RAM, retomada VOD,
- * telemetria periódica de posição e controles D-pad aprimorados para TV Boxes.
+ * Activity dedicada de reprodução fullscreen com AndroidX Media3 (ExoPlayer + SurfaceView) — R08/R09.
+ * Taxonomia de erros unificada com o player web, suporte a legendas validadas por política HTTPS/anti-SSRF,
+ * política de codecs por RAM, retomada VOD, telemetria periódica de posição e controles D-pad para TV Boxes.
  */
 @UnstableApi
 class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
@@ -60,6 +62,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         private const val EXTRA_START_POSITION_MS = "extra_start_position_ms"
         private const val EXTRA_MIME_TYPE = "extra_mime_type"
         private const val EXTRA_MEDIA_KIND = "extra_media_kind"
+        const val EXTRA_SUBTITLE_URLS = "extra_subtitle_urls"
 
         private const val POSITION_UPDATE_INTERVAL_MS = 3_000L
         private const val DPAD_SEEK_STEP_MS = 10_000L
@@ -77,6 +80,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             startPositionMs: Long = 0L,
             mimeType: String? = null,
             mediaKind: String? = null,
+            subtitleUrlsJson: String? = null,
         ): Intent {
             return Intent(context, Media3PlayerActivity::class.java).apply {
                 putExtra(EXTRA_CHANNEL_ID, channelId)
@@ -88,6 +92,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 putExtra(EXTRA_START_POSITION_MS, startPositionMs.coerceAtLeast(0L))
                 if (!mimeType.isNullOrBlank()) putExtra(EXTRA_MIME_TYPE, mimeType)
                 if (!mediaKind.isNullOrBlank()) putExtra(EXTRA_MEDIA_KIND, mediaKind)
+                if (!subtitleUrlsJson.isNullOrBlank()) putExtra(EXTRA_SUBTITLE_URLS, subtitleUrlsJson)
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
         }
@@ -114,6 +119,76 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 else -> null
             }
         }
+
+        internal fun resolveSubtitleMimeType(subtitleUrl: String): String {
+            val path = try {
+                URI(subtitleUrl.trim()).rawPath?.lowercase(Locale.US)
+            } catch (_: Exception) {
+                subtitleUrl.substringBefore('?').substringBefore('#').lowercase(Locale.US)
+            }.orEmpty()
+
+            return when {
+                path.endsWith(".srt") -> MimeTypes.APPLICATION_SUBRIP
+                path.endsWith(".ttml") || path.endsWith(".xml") || path.endsWith(".dfxp") -> MimeTypes.APPLICATION_TTML
+                path.endsWith(".ssa") || path.endsWith(".ass") -> MimeTypes.TEXT_SSA
+                else -> MimeTypes.TEXT_VTT
+            }
+        }
+
+        internal fun buildSubtitleConfigurations(
+            rawJson: String?,
+            channelId: String,
+            sourceType: String,
+            securityPolicy: StreamSecurityPolicy,
+        ): List<MediaItem.SubtitleConfiguration> {
+            if (rawJson.isNullOrBlank()) return emptyList()
+            val array = try {
+                JSONArray(rawJson)
+            } catch (_: Exception) {
+                Log.w(TAG, "Lista de legendas inválida (JSON malformado) ignorada para canal=$channelId")
+                return emptyList()
+            }
+
+            val configs = mutableListOf<MediaItem.SubtitleConfiguration>()
+            for (i in 0 until array.length()) {
+                val obj = array.optJSONObject(i) ?: continue
+                val url = obj.optString("url", "").trim()
+                if (url.isEmpty()) continue
+                when (val check = securityPolicy.validateRedirectOrSubordinateUrl(channelId, url, sourceType)) {
+                    is UrlValidationResult.Rejected -> {
+                        Log.w(
+                            TAG,
+                            "Legenda bloqueada [${check.code}]: ${StreamSecurityPolicy.sanitizeForLog(url)}",
+                        )
+                    }
+                    is UrlValidationResult.Allowed -> {
+                        val builder = MediaItem.SubtitleConfiguration.Builder(Uri.parse(check.normalizedUrl))
+                            .setMimeType(resolveSubtitleMimeType(check.normalizedUrl))
+                        val id = obj.optString("id", "").trim()
+                        if (id.isNotEmpty()) builder.setId(id)
+                        val lang = obj.optString("lang", "").trim()
+                        if (lang.isNotEmpty()) builder.setLanguage(lang)
+                        val label = obj.optString("label", "").trim()
+                        if (label.isNotEmpty()) builder.setLabel(label)
+                        configs.add(builder.build())
+                    }
+                }
+            }
+            return configs
+        }
+
+        private fun findHttpCause(error: Throwable): HttpDataSource.InvalidResponseCodeException? {
+            var current: Throwable? = error
+            var depth = 0
+            while (current != null && depth < 5) {
+                if (current is HttpDataSource.InvalidResponseCodeException) {
+                    return current
+                }
+                current = current.cause
+                depth += 1
+            }
+            return null
+        }
     }
 
     private lateinit var playerView: PlayerView
@@ -139,6 +214,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     private var startPositionMs: Long = 0L
     private var mimeTypeHint: String? = null
     private var mediaKind: String? = null
+    private var subtitleUrlsJson: String? = null
     private var pendingInitialSeekApplied: Boolean = false
     private var fatalErrorActive: Boolean = false
     private var closeReasonEmitted: Boolean = false
@@ -175,6 +251,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         startPositionMs = intent.getLongExtra(EXTRA_START_POSITION_MS, 0L).coerceAtLeast(0L)
         mimeTypeHint = intent.getStringExtra(EXTRA_MIME_TYPE)?.takeIf { it.isNotBlank() }
         mediaKind = intent.getStringExtra(EXTRA_MEDIA_KIND)?.takeIf { it.isNotBlank() }
+        subtitleUrlsJson = intent.getStringExtra(EXTRA_SUBTITLE_URLS)?.takeIf { it.isNotBlank() }
 
         titleText.text = title.ifBlank { channelId }
 
@@ -367,6 +444,15 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         if (resolvedMimeType != null) {
             mediaItemBuilder.setMimeType(resolvedMimeType)
         }
+        val subtitleConfigs = buildSubtitleConfigurations(
+            rawJson = subtitleUrlsJson,
+            channelId = channelId,
+            sourceType = sourceType,
+            securityPolicy = PlayerSessionBus.securityPolicy,
+        )
+        if (subtitleConfigs.isNotEmpty()) {
+            mediaItemBuilder.setSubtitleConfigurations(subtitleConfigs)
+        }
         val mediaItem = mediaItemBuilder.build()
 
         player.setMediaItem(mediaItem)
@@ -379,7 +465,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         Log.i(
             TAG,
             "Iniciando reprodução: channel=$channelId kind=${mediaKind ?: if (isLive) "live" else "vod"} " +
-                "source=$sourceType mime=${resolvedMimeType ?: "auto"} lowRam=${bufferConfig.isLowRam} " +
+                "source=$sourceType mime=${resolvedMimeType ?: "auto"} subs=${subtitleConfigs.size} lowRam=${bufferConfig.isLowRam} " +
                 "maxRes=${codecDecision.maxVideoWidth}x${codecDecision.maxVideoHeight} " +
                 "codecs=${codecDecision.preferredVideoMimeTypes.joinToString(",")} " +
                 "tunneling=${codecDecision.tunnelingEnabled} url=${StreamSecurityPolicy.sanitizeForLog(streamUrl)}",
@@ -439,24 +525,30 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 return
             }
 
-            // Classificação específica para HTTP 401/403 (autenticação) vs 404/410/5xx (indisponibilidade)
-            val httpCause = error.cause as? HttpDataSource.InvalidResponseCodeException
+            // Classificação unificada R09 via PlaybackErrorClassifier (401, 403 genérico/geo/auth, 451, 404/410/5xx)
+            val httpCause = findHttpCause(error)
             if (httpCause != null) {
-                val status = httpCause.responseCode
-                if (status == 401 || status == 403) {
-                    handleFatalError(
-                        "AUTH_REQUIRED",
-                        "Acesso negado pelo servidor (HTTP $status). Autenticação ou assinatura necessária.",
-                    )
-                    return
+                val bodySnippet = try {
+                    httpCause.responseBody
+                        .takeIf { it.isNotEmpty() }
+                        ?.let { bytes -> String(bytes, 0, minOf(bytes.size, 2048), Charsets.UTF_8) }
+                } catch (_: Throwable) {
+                    null
                 }
-                if (status == 404 || status == 410 || status >= 500) {
-                    handleFatalError(
-                        "SOURCE_UNAVAILABLE",
-                        "Transmissão indisponível no servidor de origem (HTTP $status).",
+                val classified = PlaybackErrorClassifier.classifyHttpError(
+                    statusCode = httpCause.responseCode,
+                    headers = httpCause.headerFields,
+                    responseBodySnippet = bodySnippet,
+                    detailMessage = httpCause.responseMessage ?: httpCause.message,
+                )
+                if (classified.rawReason != null) {
+                    Log.w(
+                        TAG,
+                        "Erro HTTP classificado [${classified.code}] status=${classified.httpStatus}: ${classified.rawReason}",
                     )
-                    return
                 }
+                handleFatalError(classified.code, classified.message, classified.recoverable)
+                return
             }
 
             // Classificação específica para DRM (Media3 6000..6999)
@@ -500,6 +592,11 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             }
 
             val (code, message) = when (error.errorCode) {
+                PlaybackException.ERROR_CODE_PARSING_CONTAINER_MALFORMED,
+                PlaybackException.ERROR_CODE_PARSING_CONTAINER_UNSUPPORTED,
+                PlaybackException.ERROR_CODE_PARSING_MANIFEST_MALFORMED,
+                PlaybackException.ERROR_CODE_PARSING_MANIFEST_UNSUPPORTED ->
+                    "FORMAT_UNSUPPORTED" to "Formato ou manifesto da transmissão incompatível com este aparelho."
                 PlaybackException.ERROR_CODE_DECODER_INIT_FAILED,
                 PlaybackException.ERROR_CODE_DECODING_FAILED,
                 PlaybackException.ERROR_CODE_DECODING_FORMAT_UNSUPPORTED ->
@@ -514,11 +611,15 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 else ->
                     "UNKNOWN" to "Falha na reprodução (${error.errorCodeName})."
             }
-            handleFatalError(code, message)
+            handleFatalError(
+                code = code,
+                message = message,
+                recoverable = code == "NETWORK_TIMEOUT" || code == "NETWORK_ERROR" || code == "SOURCE_UNAVAILABLE",
+            )
         }
     }
 
-    private fun handleFatalError(code: String, message: String) {
+    private fun handleFatalError(code: String, message: String, recoverable: Boolean = false) {
         fatalErrorActive = true
         cancelReconnect()
         stopPositionUpdates()
@@ -526,7 +627,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         cancelErrorClose()
         val snap = PlayerSessionBus.stateMachine.markError()
         PlayerSessionBus.emitState(snap)
-        PlayerSessionBus.emitError(code, message, false, channelId)
+        PlayerSessionBus.emitError(code, message, recoverable, channelId)
         statusBanner.text = message
         statusBanner.visibility = View.VISIBLE
         val closeTask = Runnable {
