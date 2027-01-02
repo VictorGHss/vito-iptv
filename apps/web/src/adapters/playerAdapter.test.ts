@@ -279,10 +279,17 @@ describe('playerAdapter R04/R08 — Player Unificado e Taxonomia de Erros', () =
     ]);
   });
 
+  it('preserva HTTP 403 sem inferir autenticação a partir da recusa', () => {
+    expect(classifyHlsError(
+      { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 403, text: 'Forbidden', url: '' } },
+      'ch-1',
+    )).toMatchObject({ code: 'SOURCE_UNAVAILABLE', httpStatus: 403, recoverable: false });
+  });
+
   it('classifica erros HLS.js em códigos específicos (AUTH_REQUIRED, NETWORK_ERROR, CODEC_UNSUPPORTED, DRM_PROTECTED, SOURCE_UNAVAILABLE)', () => {
     expect(
       classifyHlsError(
-        { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 403, text: 'Forbidden', url: '' } },
+        { type: Hls.ErrorTypes.NETWORK_ERROR, details: Hls.ErrorDetails.MANIFEST_LOAD_ERROR, response: { code: 401, text: 'Unauthorized', url: '' } },
         'ch-1',
       ).code,
     ).toBe('AUTH_REQUIRED');

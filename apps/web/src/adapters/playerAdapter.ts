@@ -49,7 +49,7 @@ export function classifyHlsError(
     };
   }
 
-  if (status === 401 || status === 403) {
+  if (status === 401) {
     return {
       code: 'AUTH_REQUIRED',
       message: `Acesso negado pelo servidor (HTTP ${status}). Autenticação ou assinatura necessária.`,
@@ -57,6 +57,17 @@ export function classifyHlsError(
       channelId,
       httpStatus: status,
       suggestion: 'Verifique sua autorização no provedor ou acesse pelo serviço oficial.',
+    };
+  }
+
+  if (status === 403) {
+    return {
+      code: 'SOURCE_UNAVAILABLE',
+      message: 'O servidor recusou o acesso à transmissão (HTTP 403).',
+      recoverable: false,
+      channelId,
+      httpStatus: status,
+      suggestion: 'Consulte as condições de acesso do provedor ou utilize o portal oficial.',
     };
   }
 
