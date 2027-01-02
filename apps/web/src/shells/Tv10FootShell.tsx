@@ -1,24 +1,50 @@
-import React, { useEffect } from 'react';
-import { init } from '@noriginmedia/norigin-spatial-navigation-core';
+import React, { useEffect, useRef, useState } from 'react';
+import {
+  getCurrentFocusKey,
+  init,
+  setFocus,
+} from '@noriginmedia/norigin-spatial-navigation-core';
 import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
-import { isPlayableInApp, type CatalogChannel } from '../../../../packages/core/src/index.js';
-import type { AccessFilter, WorkspaceTab } from '../App.js';
+import type {
+  CatalogItem,
+  ContinueWatchingItem,
+} from '../../../../packages/core/src/index.js';
+import {
+  buildTitleInitials,
+  getItemBadge,
+  SECTION_LABELS,
+  type AccessFilter,
+  type AppSection,
+} from '../utils/streaming.js';
 
 interface Tv10FootShellProps {
-  readonly workspaceTab: WorkspaceTab;
+  readonly workspaceTab: AppSection;
   readonly privatePlaylistsCount: number;
   readonly favoritesCount: number;
-  readonly channels: readonly CatalogChannel[];
-  readonly categories: readonly string[];
-  readonly selectedCategory: string;
+  readonly historyCount: number;
+  readonly activeAddonsCount: number;
+  readonly playableCount: number;
+  readonly totalCatalogCount: number;
+  readonly items: readonly CatalogItem[];
+  readonly homeFeatured: CatalogItem | null;
+  readonly continueWatching: readonly ContinueWatchingItem[];
+  readonly homeLiveRail: readonly CatalogItem[];
+  readonly homeMoviesRail: readonly CatalogItem[];
+  readonly homeSeriesRail: readonly CatalogItem[];
+  readonly homeAnimeRail: readonly CatalogItem[];
   readonly accessFilter: AccessFilter;
+  readonly activeItemId: string | null;
   readonly activeChannelId: string | null;
+  readonly restoreFocusSignal: number;
   readonly playlistPanel: React.ReactNode;
+  readonly addonPanel: React.ReactNode;
+  readonly historyPanel: React.ReactNode;
+  readonly settingsPanel: React.ReactNode;
   readonly videoStage: React.ReactNode;
-  readonly onSelectWorkspaceTab: (tab: WorkspaceTab) => void;
-  readonly onSelectCategory: (cat: string) => void;
+  readonly onSelectWorkspaceTab: (tab: AppSection) => void;
   readonly onSelectAccessFilter: (filter: AccessFilter) => void;
-  readonly onPlayChannel: (channel: CatalogChannel) => void;
+  readonly onPlayItem: (item: CatalogItem) => void;
+  readonly onResumeHistory: (entry: ContinueWatchingItem) => void;
   readonly onExitTvMode: () => void;
 }
 
@@ -32,51 +58,109 @@ function ensureNoriginInitialized(): void {
   noriginInitialized = true;
 }
 
-const TV_STATUS_TAG: Record<CatalogChannel['accessStatus'], string> = {
-  approved_direct: 'APROVADO • HLS',
-  approved_embed: 'EMBED OFICIAL',
-  user_playlist: 'LISTA PARTICULAR',
-  official_link: 'SITE OFICIAL',
-  subscription_required: 'ASSINATURA',
-  pending_review: 'EM REVISÃO',
-  unavailable: 'INDISPONÍVEL',
-};
+const TV_NAV_SECTIONS: readonly AppSection[] = [
+  'home',
+  'live',
+  'movies',
+  'series',
+  'anime',
+  'favorites',
+  'history',
+  'addons',
+  'playlists',
+  'settings',
+];
+
+const CATALOG_SECTIONS: ReadonlySet<AppSection> = new Set([
+  'live',
+  'movies',
+  'series',
+  'anime',
+  'search',
+  'favorites',
+  'playlists',
+]);
 
 interface TvCardProps {
-  readonly channel: CatalogChannel;
+  readonly item: CatalogItem;
+  readonly focusKey: string;
   readonly isActive: boolean;
-  readonly onSelect: (ch: CatalogChannel) => void;
+  readonly onSelect: (item: CatalogItem) => void;
 }
 
-const TvChannelCard: React.FC<TvCardProps> = ({ channel, isActive, onSelect }) => {
+const TvMediaCard: React.FC<TvCardProps> = ({ item, focusKey, isActive, onSelect }) => {
   const { ref, focused } = useFocusable({
-    focusKey: `tv-ch-${channel.channelId}`,
-    onEnterPress: () => onSelect(channel),
+    focusKey,
+    onEnterPress: () => onSelect(item),
   });
-
-  const playable = isPlayableInApp(channel);
+  const badge = getItemBadge(item);
 
   return (
     <button
       ref={ref}
       type="button"
       tabIndex={0}
-      onClick={() => onSelect(channel)}
-      className={`vito-card flex flex-col justify-between p-5 text-left ${
+      onClick={() => onSelect(item)}
+      className={`vito-card flex min-h-[150px] flex-col justify-between p-5 text-left ${
         focused ? 'vito-card--tv-focused' : isActive ? 'vito-card--active' : ''
       }`}
     >
       <div>
-        <span className={`vito-kicker ${focused || playable ? 'vito-kicker--accent' : ''}`}>
-          {isActive && playable ? 'NO AR' : TV_STATUS_TAG[channel.accessStatus]}
-        </span>
-        <div className="mt-3 font-heading text-xl font-bold leading-snug text-white">
-          {channel.title}
+        <div className="flex items-center justify-between gap-2">
+          <span className={`vito-kicker ${focused || badge.accent ? 'vito-kicker--accent' : ''}`}>
+            {isActive && item.isPlayableInApp ? 'NO AR' : badge.label}
+          </span>
+          <span className="font-mono text-xs text-vito-cyan">
+            {buildTitleInitials(item.title)}
+          </span>
+        </div>
+        <div className="mt-3 line-clamp-2 font-heading text-xl font-bold leading-snug text-white">
+          {item.title}
         </div>
       </div>
       <div className="mt-4 font-mono text-xs text-vito-cyan">
-        {channel.modality.toUpperCase()} // {channel.region}{' '}
-        {channel.epg?.available ? `• EPG (${channel.epg.guidesCount})` : ''}
+        {item.channel
+          ? `${item.channel.modality.toUpperCase()} // ${item.channel.region}${
+              item.channel.epg?.available ? ` • EPG (${item.channel.epg.guidesCount})` : ''
+            }`
+          : item.subtitle ?? item.providerName}
+      </div>
+    </button>
+  );
+};
+
+interface TvHistoryCardProps {
+  readonly entry: ContinueWatchingItem;
+  readonly onSelect: (entry: ContinueWatchingItem) => void;
+}
+
+const TvHistoryCard: React.FC<TvHistoryCardProps> = ({ entry, onSelect }) => {
+  const { ref, focused } = useFocusable({
+    focusKey: `tv-hist-${entry.id}`,
+    onEnterPress: () => onSelect(entry),
+  });
+  return (
+    <button
+      ref={ref}
+      type="button"
+      tabIndex={0}
+      onClick={() => onSelect(entry)}
+      className={`vito-card flex flex-col p-5 text-left ${focused ? 'vito-card--tv-focused' : ''}`}
+    >
+      <span className="vito-kicker vito-kicker--accent">
+        {entry.isLive ? 'AO VIVO' : `RETOMAR • ${entry.progressPercent}%`}
+      </span>
+      <div className="mt-2 font-heading text-lg font-bold text-white">
+        {entry.seriesTitle ?? entry.title}
+      </div>
+      <div className="mt-1 font-mono text-xs text-slate-300">
+        {entry.episodeLabel ?? (entry.isLive ? 'Canal recente' : 'Continuar assistindo')}
+      </div>
+      <div className="mt-3 h-1.5 w-full bg-vito-canvas">
+        <div
+          className="h-full bg-vito-accent"
+          style={{ width: `${entry.isLive ? 100 : entry.progressPercent}%` }}
+        />
       </div>
     </button>
   );
@@ -101,7 +185,7 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({ label, focusKey, active, onSe
       type="button"
       tabIndex={0}
       onClick={onSelect}
-      className={`vito-nav-item mb-2 px-4 py-2.5 text-sm ${
+      className={`vito-nav-item mb-1.5 px-4 py-2.5 text-sm ${
         focused
           ? 'vito-nav-item--focused'
           : active
@@ -118,20 +202,41 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   workspaceTab,
   privatePlaylistsCount,
   favoritesCount,
-  channels,
-  categories,
-  selectedCategory,
+  historyCount,
+  activeAddonsCount,
+  playableCount,
+  totalCatalogCount,
+  items,
+  homeFeatured,
+  continueWatching,
+  homeLiveRail,
+  homeMoviesRail,
+  homeSeriesRail,
+  homeAnimeRail,
   accessFilter,
+  activeItemId,
   activeChannelId,
+  restoreFocusSignal,
   playlistPanel,
+  addonPanel,
+  historyPanel,
+  settingsPanel,
   videoStage,
   onSelectWorkspaceTab,
-  onSelectCategory,
   onSelectAccessFilter,
-  onPlayChannel,
+  onPlayItem,
+  onResumeHistory,
   onExitTvMode,
 }) => {
   ensureNoriginInitialized();
+
+  const lastFocusedKeyRef = useRef<string | null>(null);
+  const [tvLimit, setTvLimit] = useState(48);
+
+  useEffect(() => {
+    setTvLimit(48);
+  }, [workspaceTab, accessFilter]);
+
   useEffect(() => {
     const preventArrowScroll = (e: KeyboardEvent) => {
       if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) {
@@ -152,12 +257,45 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
     focusSelf();
   }, [focusSelf]);
 
-  const headerTitle =
-    workspaceTab === 'playlists'
-      ? 'Minhas Listas'
-      : workspaceTab === 'favorites'
-        ? 'Favoritos'
-        : selectedCategory;
+  // Restaura o foco no card anterior quando o player ou modal fecha
+  useEffect(() => {
+    if (restoreFocusSignal <= 0) return;
+    const key = lastFocusedKeyRef.current;
+    if (!key) return;
+    const timer = window.setTimeout(() => {
+      try {
+        setFocus(key);
+      } catch {
+        // Elemento pode ter sido desmontado
+      }
+    }, 40);
+    return () => window.clearTimeout(timer);
+  }, [restoreFocusSignal]);
+
+  const rememberFocusAndRun = (fn: () => void) => {
+    try {
+      const current = getCurrentFocusKey();
+      if (current && current !== 'TV_ROOT') {
+        lastFocusedKeyRef.current = current;
+      }
+    } catch {
+      // Ignora se Norigin ainda não tiver foco ativo
+    }
+    fn();
+  };
+
+  const getNavLabel = (section: AppSection): string => {
+    if (section === 'favorites') return `Favoritos (${favoritesCount})`;
+    if (section === 'history') return `Histórico (${historyCount})`;
+    if (section === 'addons') return `Addons (${activeAddonsCount})`;
+    if (section === 'playlists') return `Listas (${privatePlaylistsCount})`;
+    if (section === 'settings') return 'Config';
+    return SECTION_LABELS[section];
+  };
+
+  const isCatalogView = CATALOG_SECTIONS.has(workspaceTab);
+  const visibleItems = items.slice(0, tvLimit);
+  const headerTitle = SECTION_LABELS[workspaceTab];
 
   return (
     <FocusContext.Provider value={rootFocusKey}>
@@ -165,7 +303,7 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
         ref={rootRef}
         className="vito-tv-overscan relative z-10 flex min-h-screen text-vito-ice"
       >
-        <aside className="vito-surface-block mr-8 w-64 shrink-0 p-5">
+        <aside className="vito-surface-block mr-8 w-64 shrink-0 self-start p-5">
           <div className="mb-5 border-b border-vito-cyan/20 pb-4">
             <div className="vito-brand text-2xl">
               <span className="vito-brand__badge">VITO</span>
@@ -177,29 +315,25 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
           </div>
 
           <nav aria-label="Navegação TV">
-            <TvNavButton
-              label="Catálogo Integrado"
-              focusKey="tv-tab-catalog"
-              active={workspaceTab === 'catalog'}
-              onSelect={() => onSelectWorkspaceTab('catalog')}
-            />
-            <TvNavButton
-              label={`Minhas Listas (${privatePlaylistsCount})`}
-              focusKey="tv-tab-playlists"
-              active={workspaceTab === 'playlists'}
-              onSelect={() => onSelectWorkspaceTab('playlists')}
-            />
-            <TvNavButton
-              label={`Favoritos (${favoritesCount})`}
-              focusKey="tv-tab-favorites"
-              active={workspaceTab === 'favorites'}
-              onSelect={() => onSelectWorkspaceTab('favorites')}
-            />
+            {TV_NAV_SECTIONS.map((section) => (
+              <TvNavButton
+                key={section}
+                label={getNavLabel(section)}
+                focusKey={`tv-tab-${section}`}
+                active={workspaceTab === section}
+                onSelect={() => onSelectWorkspaceTab(section)}
+              />
+            ))}
 
-            {workspaceTab === 'catalog' && (
+            {(workspaceTab === 'live' ||
+              workspaceTab === 'movies' ||
+              workspaceTab === 'series' ||
+              workspaceTab === 'anime') && (
               <div className="my-3 border-t border-vito-cyan/20 pt-3">
                 <TvNavButton
-                  label={accessFilter === 'playable' ? 'Filtro: Só Reproduzíveis' : 'Filtro: Todos'}
+                  label={
+                    accessFilter === 'playable' ? 'Filtro: Só Reproduzíveis' : 'Filtro: Todos'
+                  }
                   focusKey="tv-filter-toggle"
                   active={accessFilter === 'playable'}
                   onSelect={() =>
@@ -209,21 +343,9 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
               </div>
             )}
 
-            <div className="my-3 border-t border-vito-cyan/20 pt-3">
-              {categories.map((cat) => (
-                <TvNavButton
-                  key={cat}
-                  label={cat}
-                  focusKey={`tv-cat-${cat}`}
-                  active={selectedCategory === cat}
-                  onSelect={() => onSelectCategory(cat)}
-                />
-              ))}
-            </div>
-
             <div className="mt-4 border-t border-vito-cyan/20 pt-4">
               <TvNavButton
-                label="Sair do Modo TV"
+                label="Sair TV"
                 focusKey="tv-exit-mode"
                 active={false}
                 onSelect={onExitTvMode}
@@ -232,36 +354,140 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
           </nav>
         </aside>
 
-        <main className="relative flex-1 overflow-hidden">
+        <main className="relative min-w-0 flex-1">
           <div className="vito-watermark" aria-hidden="true">
             {headerTitle}
           </div>
 
-          <header className="vito-section-header relative z-10 mb-6 flex items-end justify-between">
+          <header className="vito-section-header relative z-10 mb-6 flex items-end justify-between gap-4">
             <div>
               <span className="vito-kicker mb-2">D-PAD • CH+ / CH- TROCA RÁPIDA</span>
               <h1 className="vito-display-title text-4xl text-vito-ice">{headerTitle}</h1>
               <p className="mt-2 font-mono text-sm text-slate-300">
-                Use as setas e OK para escolher. PageUp/PageDown ou CH-/CH+ trocam o canal ativo.
+                Setas e OK para navegar. CH-/CH+ ou PageUp/PageDown trocam o canal ativo.
               </p>
             </div>
-            <span className="vito-kicker">{channels.length} CANAIS</span>
+            <div className="text-right font-mono text-xs text-slate-300">
+              <div>
+                Reproduzíveis: <strong className="text-vito-cyan">{playableCount.toLocaleString('pt-BR')}</strong>
+              </div>
+              <div>
+                Total Catalogado: <strong className="text-white">{totalCatalogCount.toLocaleString('pt-BR')}</strong>
+              </div>
+            </div>
           </header>
-
-          {workspaceTab === 'playlists' && <div className="relative z-10">{playlistPanel}</div>}
 
           <div className="relative z-10">{videoStage}</div>
 
-          <div className="relative z-10 grid grid-cols-2 gap-6 lg:grid-cols-3">
-            {channels.map((ch) => (
-              <TvChannelCard
-                key={ch.channelId}
-                channel={ch}
-                isActive={ch.channelId === activeChannelId}
-                onSelect={onPlayChannel}
-              />
-            ))}
-          </div>
+          {workspaceTab === 'home' && (
+            <div className="relative z-10 space-y-8">
+              {homeFeatured && (
+                <section className="vito-hero border border-vito-cyan/35 p-6">
+                  <span className="vito-kicker vito-kicker--accent">DESTAQUE • 10-FOOT</span>
+                  <h2 className="vito-display-title mt-3 text-5xl text-white">
+                    {homeFeatured.title}
+                  </h2>
+                  <p className="mt-2 font-mono text-sm text-slate-200">
+                    {homeFeatured.category} • Reproduzível diretamente no app via HTTPS
+                  </p>
+                  <div className="mt-5 flex gap-4">
+                    <TvNavButton
+                      label="▶ Assistir Agora"
+                      focusKey="tv-hero-play"
+                      active
+                      onSelect={() => rememberFocusAndRun(() => onPlayItem(homeFeatured))}
+                    />
+                    <TvNavButton
+                      label="Explorar Addons"
+                      focusKey="tv-hero-addons"
+                      active={false}
+                      onSelect={() => onSelectWorkspaceTab('addons')}
+                    />
+                  </div>
+                </section>
+              )}
+
+              {continueWatching.length > 0 && (
+                <section>
+                  <h2 className="mb-3 font-display text-3xl uppercase text-white">
+                    Continuar Assistindo
+                  </h2>
+                  <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+                    {continueWatching.slice(0, 6).map((entry) => (
+                      <TvHistoryCard
+                        key={entry.id}
+                        entry={entry}
+                        onSelect={(e) => rememberFocusAndRun(() => onResumeHistory(e))}
+                      />
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {[
+                { title: 'TV ao Vivo Brasil', key: 'live', items: homeLiveRail.slice(0, 6) },
+                { title: 'Filmes', key: 'movies', items: homeMoviesRail.slice(0, 6) },
+                { title: 'Séries', key: 'series', items: homeSeriesRail.slice(0, 6) },
+                { title: 'Anime', key: 'anime', items: homeAnimeRail.slice(0, 6) },
+              ].map((rail) =>
+                rail.items.length > 0 ? (
+                  <section key={rail.key}>
+                    <h2 className="mb-3 font-display text-3xl uppercase text-white">{rail.title}</h2>
+                    <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+                      {rail.items.map((item) => (
+                        <TvMediaCard
+                          key={item.id}
+                          focusKey={`tv-home-${rail.key}-${item.id}`}
+                          item={item}
+                          isActive={
+                            item.id === activeItemId ||
+                            (activeChannelId !== null && item.channel?.channelId === activeChannelId)
+                          }
+                          onSelect={(it) => rememberFocusAndRun(() => onPlayItem(it))}
+                        />
+                      ))}
+                    </div>
+                  </section>
+                ) : null,
+              )}
+            </div>
+          )}
+
+          {workspaceTab === 'addons' && <div className="relative z-10">{addonPanel}</div>}
+          {workspaceTab === 'history' && <div className="relative z-10">{historyPanel}</div>}
+          {workspaceTab === 'settings' && <div className="relative z-10">{settingsPanel}</div>}
+
+          {isCatalogView && (
+            <div className="relative z-10">
+              {workspaceTab === 'playlists' && playlistPanel}
+
+              <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+                {visibleItems.map((item) => (
+                  <TvMediaCard
+                    key={item.id}
+                    focusKey={`tv-ch-${item.id}`}
+                    item={item}
+                    isActive={
+                      item.id === activeItemId ||
+                      (activeChannelId !== null && item.channel?.channelId === activeChannelId)
+                    }
+                    onSelect={(it) => rememberFocusAndRun(() => onPlayItem(it))}
+                  />
+                ))}
+              </div>
+
+              {items.length > tvLimit && (
+                <div className="mt-6">
+                  <TvNavButton
+                    label={`Carregar mais (${visibleItems.length} de ${items.length})`}
+                    focusKey="tv-load-more"
+                    active={false}
+                    onSelect={() => setTvLimit((c) => c + 48)}
+                  />
+                </div>
+              )}
+            </div>
+          )}
         </main>
       </div>
     </FocusContext.Provider>

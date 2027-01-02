@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import metaRaw from '../../../data/catalog.metadata.json';
@@ -7,52 +7,85 @@ import restrictedRaw from '../../../data/catalog.restricted.json';
 import epgRaw from '../../../data/epg.br.json';
 import {
   buildApprovedOrigins,
+  channelToCatalogItem,
+  clearWatchHistory,
   composeCatalog,
+  deriveContinueWatching,
   extractCategories,
   extractCountries,
   extractLanguages,
   isPlayableInApp,
   loadFavorites,
   loadPrivatePlaylists,
+  loadWatchHistory,
+  makeChannelEntityId,
+  mediaItemToCatalogItem,
+  recordWatchProgress,
+  removeWatchHistoryEntry,
   saveFavorites,
   savePrivatePlaylists,
+  saveWatchHistory,
   type CatalogChannel,
+  type CatalogItem,
+  type ContinueWatchingItem,
   type EpgDocument,
+  type MediaItem,
+  type MediaKind,
   type MetadataDocument,
   type PlaybackApprovedDocument,
+  type PlaybackSource,
   type PrivatePlaylistRecord,
   type RestrictedDocument,
+  type SeriesEpisode,
+  type WatchHistoryEntry,
 } from '../../../packages/core/src/index.js';
 import type {
   DeviceCapabilities,
   InputMode,
+  InstalledAddonRecord,
   PlayerError,
   PlayerStateSnapshot,
+  StreamSourceType,
 } from '../../../packages/platform-ports/src/index.js';
-import { SecurityLabPanel } from '../../lab/src/SecurityLabPanel.js';
+import { getAddonAdapterBundle } from './adapters/addonAdapter.js';
 import { createDeviceAdapter, VitoMedia3 } from './adapters/deviceAdapter.js';
 import { createUnifiedPlayerAdapter } from './adapters/playerAdapter.js';
 import { PersonaBackdrop } from './components/PersonaBackdrop.js';
-import { PlaylistManagerPanel } from './components/PlaylistManagerPanel.js';
+import { StreamingHomeView } from './components/StreamingHomeView.js';
 import { WaveTransitionOverlay } from './components/WaveTransitionOverlay.js';
 import { WebVideoStage } from './components/WebVideoStage.js';
 import { DesktopShell } from './shells/DesktopShell.js';
 import { MobileShell } from './shells/MobileShell.js';
 import { Tv10FootShell } from './shells/Tv10FootShell.js';
+import {
+  normalizeSearch,
+  type AccessFilter,
+  type AppSection,
+  type WorkspaceTab,
+} from './utils/streaming.js';
 
-function normalizeSearch(value: string): string {
-  return value.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-}
+export type { AccessFilter, AppSection, WorkspaceTab };
 
-export type WorkspaceTab = 'catalog' | 'playlists' | 'favorites';
+const LazyAddonManagerPanel = lazy(() =>
+  import('./components/AddonManagerPanel.js').then((m) => ({ default: m.AddonManagerPanel })),
+);
+const LazyPlaylistManagerPanel = lazy(() =>
+  import('./components/PlaylistManagerPanel.js').then((m) => ({ default: m.PlaylistManagerPanel })),
+);
+const LazyWatchHistoryPanel = lazy(() =>
+  import('./components/WatchHistoryPanel.js').then((m) => ({ default: m.WatchHistoryPanel })),
+);
+const LazySettingsPanel = lazy(() =>
+  import('./components/SettingsPanel.js').then((m) => ({ default: m.SettingsPanel })),
+);
+const LazyMediaDetailModal = lazy(() =>
+  import('./components/MediaDetailModal.js').then((m) => ({ default: m.MediaDetailModal })),
+);
+const LazySecurityLabPanel = lazy(() =>
+  import('../../lab/src/SecurityLabPanel.js').then((m) => ({ default: m.SecurityLabPanel })),
+);
 
-export type AccessFilter =
-  | 'all'
-  | 'playable'
-  | 'official_link'
-  | 'subscription_required'
-  | 'pending_or_unavailable';
+const LOW_RAM_OVERRIDE_KEY = 'vito_iptv_low_ram_override';
 
 const composedCatalog: readonly CatalogChannel[] = composeCatalog(
   metaRaw as MetadataDocument,
@@ -66,30 +99,206 @@ function isStandaloneLabRequested(): boolean {
   return new URLSearchParams(window.location.search).get('lab') === '1';
 }
 
+function loadLowRamOverride(): boolean {
+  try {
+    return typeof window !== 'undefined' && window.localStorage.getItem(LOW_RAM_OVERRIDE_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+interface ActivePlaybackMeta {
+  readonly id: string;
+  readonly channelId: string;
+  readonly title: string;
+  readonly kind: MediaKind;
+  readonly sourceType: StreamSourceType;
+  readonly streamUrl?: string | null;
+  readonly mimeType?: 'application/x-mpegURL' | 'video/mp2t' | 'video/mp4' | 'video/webm' | null;
+  readonly posterUrl?: string | null;
+  readonly logoUrl?: string | null;
+  readonly seriesTitle?: string | null;
+  readonly episodeLabel?: string | null;
+  readonly episodeId?: string | null;
+  readonly addonId?: string | null;
+  readonly isLive: boolean;
+}
+
+const LazyFallback: React.FC<{ label?: string }> = ({ label = 'Carregando painel...' }) => (
+  <div className="vito-surface-block p-6 font-mono text-xs uppercase tracking-wider text-vito-cyan">
+    {label}
+  </div>
+);
+
+function catalogItemToSyntheticMediaItem(item: CatalogItem): MediaItem {
+  if (item.media) return item.media;
+  const ch = item.channel;
+  return {
+    id: item.id,
+    rawId: ch?.channelId ?? item.id,
+    kind: item.kind,
+    title: item.title,
+    description: ch?.authorizationEvidence ?? null,
+    genres: item.genres,
+    languages: item.languages,
+    country: item.country ?? null,
+    posterUrl: item.posterUrl ?? null,
+    logoUrl: item.logoUrl ?? null,
+    providerId: item.providerId,
+    providerName: item.providerName,
+    providerKind: item.providerKind,
+    isPlayableInApp: item.isPlayableInApp,
+    accessStatus: item.accessStatus,
+    channel: ch,
+  };
+}
+
+function buildSearchText(item: CatalogItem): { names: string[]; metadata: string } {
+  const ch = item.channel;
+  const names = [item.title, ...(ch?.aliases ?? [])].map(normalizeSearch);
+  const metadata = normalizeSearch(
+    [
+      ch?.network ?? '',
+      item.category,
+      item.country ?? '',
+      ch?.region ?? '',
+      item.genres.join(' '),
+      item.providerName,
+    ].join(' '),
+  );
+  return { names, metadata };
+}
+
 export const App: React.FC = () => {
   const devicePort = useMemo(() => createDeviceAdapter(), []);
   const playerPort = useMemo(() => createUnifiedPlayerAdapter(), []);
+  const addonBundle = useMemo(() => getAddonAdapterBundle(), []);
 
-  const [workspaceTab, setWorkspaceTab] = useState<WorkspaceTab>('catalog');
+  const [workspaceTab, setWorkspaceTab] = useState<AppSection>('home');
   const [privatePlaylists, setPrivatePlaylists] = useState<PrivatePlaylistRecord[]>(() =>
     loadPrivatePlaylists(),
   );
   const [selectedPlaylistId, setSelectedPlaylistId] = useState<string | 'all'>('all');
+
+  // Catálogo estendido carregado de forma assíncrona fora do bundle principal (padrão R07)
   const [extendedCatalog, setExtendedCatalog] = useState<CatalogChannel[]>([]);
   useEffect(() => {
     let active = true;
     fetch(new URL('data/catalog.metadata.extended.json', document.baseURI))
-      .then((response) => { if (!response.ok) throw new Error('Catálogo ampliado indisponível'); return response.json() as Promise<MetadataDocument>; })
+      .then((response) => {
+        if (!response.ok) throw new Error('Catálogo ampliado indisponível');
+        return response.json() as Promise<MetadataDocument>;
+      })
       .then((metadata) => {
         if (!active) return;
-        setExtendedCatalog(composeCatalog(metadata, { schemaVersion: '3.0.0', approved: [] }, { schemaVersion: '3.0.0', restricted: [] }, { schemaVersion: '3.0.0', timezone: 'UTC', entries: [] }));
+        setExtendedCatalog(
+          composeCatalog(
+            metadata,
+            { schemaVersion: '3.0.0', approved: [] },
+            { schemaVersion: '3.0.0', restricted: [] },
+            { schemaVersion: '3.0.0', timezone: 'UTC', entries: [] },
+          ),
+        );
       })
-      .catch(() => { /* catálogo curado permanece disponível offline */ });
-    return () => { active = false; };
+      .catch(() => {
+        /* catálogo curado permanece disponível offline */
+      });
+    return () => {
+      active = false;
+    };
   }, []);
-  const catalogChannels = useMemo(() => [...composedCatalog, ...extendedCatalog], [extendedCatalog]);
-  const [renderLimit, setRenderLimit] = useState(80);
 
+  // Addons compatíveis com Stremio (persistência local + fixture QA opcional)
+  const [remoteAddons, setRemoteAddons] = useState<InstalledAddonRecord[]>(() =>
+    addonBundle.loadInstalledAddons(),
+  );
+  const [fixtureEnabled, setFixtureEnabled] = useState<boolean>(() =>
+    addonBundle.loadFixtureEnabled(),
+  );
+  const allInstalledAddons = useMemo<InstalledAddonRecord[]>(
+    () => [addonBundle.createFixtureAddon(fixtureEnabled), ...remoteAddons],
+    [addonBundle, fixtureEnabled, remoteAddons],
+  );
+  const enabledAddons = useMemo(
+    () => allInstalledAddons.filter((a) => a.enabled),
+    [allInstalledAddons],
+  );
+  const [addonCatalogItems, setAddonCatalogItems] = useState<CatalogItem[]>([]);
+  const [addonCatalogLoading, setAddonCatalogLoading] = useState<boolean>(false);
+  const [addonRefreshKey, setAddonRefreshKey] = useState<number>(0);
+
+  useEffect(() => {
+    let active = true;
+    if (enabledAddons.length === 0) {
+      setAddonCatalogItems([]);
+      setAddonCatalogLoading(false);
+      return;
+    }
+    setAddonCatalogLoading(true);
+    const loadAll = async () => {
+      const collected: CatalogItem[] = [];
+      await Promise.all(
+        enabledAddons.map(async (addon) => {
+          const catalogs = addon.manifest.catalogs.slice(0, 6);
+          await Promise.all(
+            catalogs.map(async (cat) => {
+              try {
+                const page = await addonBundle.port.getCatalog(addon, {
+                  type: cat.type,
+                  catalogId: cat.id,
+                });
+                for (const meta of page.metas) {
+                  collected.push(
+                    mediaItemToCatalogItem(addonBundle.addonMetaToMediaItem(addon, meta)),
+                  );
+                }
+              } catch {
+                // Erro individual de catálogo não bloqueia demais addons
+              }
+            }),
+          );
+        }),
+      );
+      if (!active) return;
+      // Deduplica por ID canônico
+      const seen = new Set<string>();
+      setAddonCatalogItems(
+        collected.filter((item) => {
+          if (seen.has(item.id)) return false;
+          seen.add(item.id);
+          return true;
+        }),
+      );
+      setAddonCatalogLoading(false);
+    };
+    void loadAll();
+    return () => {
+      active = false;
+    };
+  }, [enabledAddons, addonBundle, addonRefreshKey]);
+
+  const catalogChannels = useMemo(
+    () => [...composedCatalog, ...extendedCatalog],
+    [extendedCatalog],
+  );
+  const curatedItems = useMemo(
+    () => composedCatalog.map(channelToCatalogItem),
+    [],
+  );
+  const allCatalogItems = useMemo(
+    () => catalogChannels.map(channelToCatalogItem),
+    [catalogChannels],
+  );
+  const allPrivateChannels = useMemo(
+    () => privatePlaylists.flatMap((p) => p.channels),
+    [privatePlaylists],
+  );
+  const allPrivateItems = useMemo(
+    () => allPrivateChannels.map(channelToCatalogItem),
+    [allPrivateChannels],
+  );
+
+  // Filtros
   const [selectedCategory, setSelectedCategory] = useState<string>('Todos');
   const [selectedCountry, setSelectedCountry] = useState<string>('Todos');
   const [selectedLanguage, setSelectedLanguage] = useState<string>('Todos');
@@ -99,15 +308,33 @@ export const App: React.FC = () => {
     loadFavorites(['tv-camara', 'mux-qa-reference', 'rpc-tv-curitiba', 'sportv']),
   );
 
+  // Histórico e Continuar Assistindo
+  const [watchHistory, setWatchHistory] = useState<WatchHistoryEntry[]>(() => loadWatchHistory());
+  const continueWatching = useMemo(
+    () => deriveContinueWatching(watchHistory, 16),
+    [watchHistory],
+  );
+
+  // Dispositivo & UI
   const [capabilities, setCapabilities] = useState<DeviceCapabilities | null>(null);
+  const [manualLowRam, setManualLowRam] = useState<boolean>(() => loadLowRamOverride());
   const [inputMode, setInputMode] = useState<InputMode>('pointer');
   const [showLab, setShowLab] = useState<boolean>(() => isStandaloneLabRequested());
+  const [detailModalItem, setDetailModalItem] = useState<MediaItem | null>(null);
+  const [restoreFocusSignal, setRestoreFocusSignal] = useState<number>(0);
 
   const [waveVisible, setWaveVisible] = useState<boolean>(false);
   const [waveKey, setWaveKey] = useState<number>(0);
   const waveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  // Player state
   const [activeChannel, setActiveChannel] = useState<CatalogChannel | null>(null);
+  const [activeItemId, setActiveItemId] = useState<string | null>(null);
+  const [activeSeriesTitle, setActiveSeriesTitle] = useState<string | null>(null);
+  const [activeEpisodeLabel, setActiveEpisodeLabel] = useState<string | null>(null);
+  const activePlaybackMetaRef = useRef<ActivePlaybackMeta | null>(null);
+  const lastHistorySaveAtRef = useRef<number>(0);
+
   const [playerState, setPlayerState] = useState<PlayerStateSnapshot>({
     state: 'idle',
     channelId: null,
@@ -116,13 +343,63 @@ export const App: React.FC = () => {
     isMuted: false,
     volume: 1,
   });
+  const playerStateRef = useRef<PlayerStateSnapshot>(playerState);
+  playerStateRef.current = playerState;
   const [lastError, setLastError] = useState<PlayerError | null>(null);
 
-  const isLowRam = capabilities?.isLowRamDevice ?? false;
+  const isLowRam = (capabilities?.isLowRamDevice ?? false) || manualLowRam;
 
   useEffect(() => {
     playerPort.setLowMemoryProfile(isLowRam);
   }, [playerPort, isLowRam]);
+
+  const persistProgressSnapshot = useCallback(
+    (meta: ActivePlaybackMeta | null, snap: PlayerStateSnapshot, force: boolean) => {
+      if (!meta || snap.channelId !== meta.channelId) return;
+      const now = Date.now();
+      if (!force && now - lastHistorySaveAtRef.current < 5_000) return;
+      lastHistorySaveAtRef.current = now;
+      setWatchHistory((prev) => {
+        const next = recordWatchProgress(prev, {
+          id: meta.id,
+          channelId: meta.channelId,
+          title: meta.title,
+          kind: meta.kind,
+          sourceType: meta.sourceType,
+          streamUrl: meta.streamUrl,
+          mimeType: meta.mimeType,
+          posterUrl: meta.posterUrl,
+          logoUrl: meta.logoUrl,
+          seriesTitle: meta.seriesTitle,
+          episodeLabel: meta.episodeLabel,
+          episodeId: meta.episodeId,
+          addonId: meta.addonId,
+          isLive: meta.isLive,
+          positionMs: snap.positionMs,
+          durationMs: snap.durationMs,
+        });
+        saveWatchHistory(next);
+        return next;
+      });
+    },
+    [],
+  );
+
+  // Salva progresso ao fechar/ocultar a aba
+  useEffect(() => {
+    const flushNow = () => {
+      persistProgressSnapshot(activePlaybackMetaRef.current, playerStateRef.current, true);
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flushNow();
+    };
+    window.addEventListener('beforeunload', flushNow);
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      window.removeEventListener('beforeunload', flushNow);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [persistProgressSnapshot]);
 
   const runWithWaveTransition = useCallback(
     (action: () => void) => {
@@ -147,65 +424,228 @@ export const App: React.FC = () => {
 
   const allowlist = useMemo(() => buildApprovedOrigins(composedCatalog), []);
 
-  const allPrivateChannels = useMemo(
-    () => privatePlaylists.flatMap((p) => p.channels),
-    [privatePlaylists],
+  // Métricas honestas
+  const metrics = useMemo(() => {
+    const playableBuiltin = catalogChannels.filter(isPlayableInApp).length;
+    const playablePrivate = allPrivateChannels.length;
+    const playableAddons = addonCatalogItems.length;
+    const epgCount = catalogChannels.filter((c) => c.epg?.available).length;
+    return {
+      playableCount: playableBuiltin + playablePrivate + playableAddons,
+      totalCatalogCount: catalogChannels.length + allPrivateChannels.length + addonCatalogItems.length,
+      epgCount,
+      activeAddonsCount: enabledAddons.length,
+    };
+  }, [catalogChannels, allPrivateChannels, addonCatalogItems, enabledAddons]);
+
+  // Trilhos da Home
+  const homeRails = useMemo(() => {
+    const playableCurated = curatedItems.filter((it) => it.isPlayableInApp);
+    const favPlayable = playableCurated.find((it) =>
+      favorites.has(it.channel?.channelId ?? it.id),
+    );
+    const camara = playableCurated.find((it) => it.channel?.channelId === 'tv-camara');
+    const heroItem = favPlayable ?? camara ?? playableCurated[0] ?? null;
+
+    const liveBrazilRail = playableCurated
+      .filter((it) => it.kind === 'live' && it.country?.toUpperCase() === 'BR')
+      .slice(0, 16);
+
+    const sortPlayableFirst = (arr: CatalogItem[]) =>
+      [...arr].sort((a, b) => Number(b.isPlayableInApp) - Number(a.isPlayableInApp));
+
+    const moviesRail = [
+      ...addonCatalogItems.filter((it) => it.kind === 'movie'),
+      ...sortPlayableFirst(curatedItems.filter((it) => it.kind === 'movie')),
+    ].slice(0, 16);
+
+    const seriesRail = [
+      ...addonCatalogItems.filter((it) => it.kind === 'series'),
+      ...sortPlayableFirst(curatedItems.filter((it) => it.kind === 'series')),
+    ].slice(0, 16);
+
+    const animeRail = [
+      ...addonCatalogItems.filter((it) => it.kind === 'anime'),
+      ...sortPlayableFirst(curatedItems.filter((it) => it.kind === 'anime')),
+    ].slice(0, 16);
+
+    const sportsFastRail = playableCurated
+      .filter((it) => {
+        const cat = it.category.toLowerCase();
+        return cat.includes('esporte') || cat.includes('sport') || cat.includes('fast');
+      })
+      .slice(0, 16);
+
+    const docsMusicRail = playableCurated
+      .filter((it) => {
+        const cat = it.category.toLowerCase();
+        return (
+          cat.includes('doc') ||
+          cat.includes('músic') ||
+          cat.includes('music') ||
+          cat.includes('cultura') ||
+          cat.includes('ciência')
+        );
+      })
+      .slice(0, 16);
+
+    return {
+      heroItem,
+      liveBrazilRail,
+      moviesRail,
+      seriesRail,
+      animeRail,
+      sportsFastRail,
+      docsMusicRail,
+      addonRail: addonCatalogItems.slice(0, 20),
+    };
+  }, [curatedItems, addonCatalogItems, favorites]);
+
+  // Fonte de itens para a seção atual
+  const sectionSourceItems = useMemo<readonly CatalogItem[]>(() => {
+    switch (workspaceTab) {
+      case 'live':
+        return allCatalogItems.filter((it) => it.kind === 'live');
+      case 'movies':
+        return [
+          ...addonCatalogItems.filter((it) => it.kind === 'movie'),
+          ...allCatalogItems.filter((it) => it.kind === 'movie'),
+        ];
+      case 'series':
+        return [
+          ...addonCatalogItems.filter((it) => it.kind === 'series'),
+          ...allCatalogItems.filter((it) => it.kind === 'series'),
+        ];
+      case 'anime':
+        return [
+          ...addonCatalogItems.filter((it) => it.kind === 'anime'),
+          ...allCatalogItems.filter((it) => it.kind === 'anime'),
+        ];
+      case 'playlists':
+        if (selectedPlaylistId === 'all') return allPrivateItems;
+        return (
+          privatePlaylists
+            .find((p) => p.id === selectedPlaylistId)
+            ?.channels.map(channelToCatalogItem) ?? []
+        );
+      case 'favorites':
+        return [...addonCatalogItems, ...allCatalogItems, ...allPrivateItems].filter(
+          (it) =>
+            favorites.has(it.id) || (it.channel ? favorites.has(it.channel.channelId) : false),
+        );
+      case 'search':
+        return [...addonCatalogItems, ...allCatalogItems, ...allPrivateItems];
+      default:
+        return allCatalogItems;
+    }
+  }, [
+    workspaceTab,
+    allCatalogItems,
+    addonCatalogItems,
+    allPrivateItems,
+    privatePlaylists,
+    selectedPlaylistId,
+    favorites,
+  ]);
+
+  const sourceChannelsForFacets = useMemo<readonly CatalogChannel[]>(
+    () => sectionSourceItems.flatMap((it) => (it.channel ? [it.channel] : [])),
+    [sectionSourceItems],
+  );
+  const categories = useMemo(
+    () => extractCategories(sourceChannelsForFacets),
+    [sourceChannelsForFacets],
+  );
+  const countries = useMemo(
+    () => extractCountries(sourceChannelsForFacets),
+    [sourceChannelsForFacets],
+  );
+  const languages = useMemo(
+    () => extractLanguages(sourceChannelsForFacets),
+    [sourceChannelsForFacets],
   );
 
-  const sourceChannels = useMemo<readonly CatalogChannel[]>(() => {
-    if (workspaceTab === 'playlists') {
-      if (selectedPlaylistId === 'all') return allPrivateChannels;
-      return privatePlaylists.find((p) => p.id === selectedPlaylistId)?.channels ?? [];
-    }
-    if (workspaceTab === 'favorites') {
-      return [...catalogChannels, ...allPrivateChannels].filter((ch) =>
-        favorites.has(ch.channelId),
-      );
-    }
-    return catalogChannels;
-  }, [workspaceTab, selectedPlaylistId, allPrivateChannels, privatePlaylists, favorites, catalogChannels]);
+  const searchIndex = useMemo(
+    () => sectionSourceItems.map((item) => ({ item, ...buildSearchText(item) })),
+    [sectionSourceItems],
+  );
 
-  const categories = useMemo(() => extractCategories(sourceChannels), [sourceChannels]);
-  const countries = useMemo(() => extractCountries(sourceChannels), [sourceChannels]);
-  const languages = useMemo(() => extractLanguages(sourceChannels), [sourceChannels]);
-
-  const searchIndex = useMemo(() => sourceChannels.map((channel) => ({
-    channel,
-    names: [channel.title, ...(channel.aliases ?? [])].map(normalizeSearch),
-    metadata: normalizeSearch([channel.network, channel.category, channel.country, channel.region].join(' ')),
-  })), [sourceChannels]);
-
-  const filteredChannels = useMemo(() => {
+  const filteredItems = useMemo<readonly CatalogItem[]>(() => {
     const query = normalizeSearch(searchQuery);
     const terms = query ? query.split(' ') : [];
-    const matches = searchIndex.flatMap(({ channel: ch, names, metadata }) => {
-      if (selectedCategory !== 'Todos' && ch.category !== selectedCategory) return [];
-      if (selectedCountry !== 'Todos' && ch.country.toUpperCase() !== selectedCountry) return [];
-      if (selectedLanguage !== 'Todos' && !ch.languages.some((l) => l.toLowerCase() === selectedLanguage.toLowerCase())) return [];
-      const accessOk = workspaceTab !== 'catalog' || Boolean(query) || accessFilter === 'all' ||
-        (accessFilter === 'playable' && isPlayableInApp(ch)) ||
-        accessFilter === ch.accessStatus ||
-        (accessFilter === 'pending_or_unavailable' &&
-          (ch.accessStatus === 'pending_review' || ch.accessStatus === 'unavailable'));
-      if (!accessOk) return [];
-      const text = [...names, metadata].join(' ');
-      if (!terms.every((term) => text.includes(term))) return [];
-      const score = !query ? 0 : names[0] === query ? 5 : names.includes(query) ? 4 :
-        names.some((name) => name.startsWith(query)) ? 3 :
-        names.some((name) => terms.every((term) => name.includes(term))) ? 2 : 1;
-      return [{ ch, score }];
+    const applyAccessFilter =
+      workspaceTab === 'live' ||
+      workspaceTab === 'movies' ||
+      workspaceTab === 'series' ||
+      workspaceTab === 'anime' ||
+      workspaceTab === 'search';
+
+    const matches = searchIndex.flatMap(({ item, names, metadata }) => {
+      if (workspaceTab === 'live' && selectedCategory !== 'Todos' && item.category !== selectedCategory) {
+        return [];
+      }
+      if (
+        selectedCountry !== 'Todos' &&
+        (item.country ?? '').toUpperCase() !== selectedCountry
+      ) {
+        return [];
+      }
+      if (
+        selectedLanguage !== 'Todos' &&
+        !item.languages.some((l) => l.toLowerCase() === selectedLanguage.toLowerCase())
+      ) {
+        return [];
+      }
+      if (applyAccessFilter && !query && accessFilter !== 'all') {
+        const isAddonItem = item.providerKind === 'addon';
+        const ok =
+          (accessFilter === 'playable' && (item.isPlayableInApp || isAddonItem)) ||
+          accessFilter === item.accessStatus ||
+          (accessFilter === 'pending_or_unavailable' &&
+            (item.accessStatus === 'pending_review' || item.accessStatus === 'unavailable'));
+        if (!ok) return [];
+      }
+      if (terms.length > 0) {
+        const fullText = [...names, metadata].join(' ');
+        if (!terms.every((t) => fullText.includes(t))) return [];
+      }
+      const score = !query
+        ? 0
+        : names[0] === query
+          ? 5
+          : names.includes(query)
+            ? 4
+            : names.some((n) => n.startsWith(query))
+              ? 3
+              : names.some((n) => terms.every((t) => n.includes(t)))
+                ? 2
+                : 1;
+      return [{ item, score }];
     });
-    return matches.sort((a, b) => b.score - a.score).map(({ ch }) => ch);
-  }, [searchIndex, selectedCategory, selectedCountry, selectedLanguage, workspaceTab, accessFilter, searchQuery]);
 
-  useEffect(() => { setRenderLimit(80); }, [workspaceTab, selectedCategory, selectedCountry, selectedLanguage, accessFilter, searchQuery, selectedPlaylistId]);
-  const displayedChannels = filteredChannels.slice(0, renderLimit);
+    if (!query) return matches.map((m) => m.item);
+    return matches.sort((a, b) => b.score - a.score).map((m) => m.item);
+  }, [
+    searchIndex,
+    workspaceTab,
+    selectedCategory,
+    selectedCountry,
+    selectedLanguage,
+    accessFilter,
+    searchQuery,
+  ]);
 
-  const playableChannels = useMemo(
-    () => filteredChannels.filter((ch) => isPlayableInApp(ch) && Boolean(ch.streamUrl)),
-    [filteredChannels],
+  const playableLinearChannels = useMemo(
+    () =>
+      filteredItems.flatMap((it) =>
+        it.channel && isPlayableInApp(it.channel) && Boolean(it.channel.streamUrl)
+          ? [it.channel]
+          : [],
+      ),
+    [filteredItems],
   );
 
+  // Device capabilities
   useEffect(() => {
     let active = true;
     devicePort.getCapabilities().then((caps) => {
@@ -225,62 +665,345 @@ export const App: React.FC = () => {
   }, [playerPort, allowlist]);
 
   useEffect(() => {
-    const unsubState = playerPort.onStateChange((snap) => setPlayerState(snap));
+    const unsubState = playerPort.onStateChange((snap) => {
+      setPlayerState(snap);
+      const forceSave = snap.state === 'paused' || snap.state === 'ended';
+      persistProgressSnapshot(activePlaybackMetaRef.current, snap, forceSave);
+    });
     const unsubError = playerPort.onError((err) => setLastError(err));
     const unsubClosed = playerPort.onClosed(() => {
       setActiveChannel(null);
+      setActiveItemId(null);
+      setActiveSeriesTitle(null);
+      setActiveEpisodeLabel(null);
+      activePlaybackMetaRef.current = null;
+      setRestoreFocusSignal((n) => n + 1);
     });
     return () => {
       unsubState();
       unsubError();
       unsubClosed();
     };
-  }, [playerPort]);
+  }, [playerPort, persistProgressSnapshot]);
+
+  const handleStopPlayback = useCallback(() => {
+    persistProgressSnapshot(activePlaybackMetaRef.current, playerStateRef.current, true);
+    activePlaybackMetaRef.current = null;
+    playerPort.stop().catch(() => {});
+    setActiveChannel(null);
+    setActiveItemId(null);
+    setActiveSeriesTitle(null);
+    setActiveEpisodeLabel(null);
+    setRestoreFocusSignal((n) => n + 1);
+  }, [playerPort, persistProgressSnapshot]);
 
   const handleSelectChannel = useCallback(
-    (ch: CatalogChannel) => {
+    (ch: CatalogChannel, itemId?: string, startPositionMs = 0) => {
+      persistProgressSnapshot(activePlaybackMetaRef.current, playerStateRef.current, true);
       setLastError(null);
       setActiveChannel(ch);
+      setActiveItemId(itemId ?? makeChannelEntityId(ch.channelId, ch.sourceType));
+      setActiveSeriesTitle(null);
+      setActiveEpisodeLabel(null);
 
       const canPlayDirect =
-        (ch.accessStatus === 'approved_direct' || ch.accessStatus === 'user_playlist') &&
+        (ch.accessStatus === 'approved_direct' ||
+          ch.accessStatus === 'user_playlist' ||
+          ch.sourceType === 'addon_stream') &&
         Boolean(ch.streamUrl);
 
       if (canPlayDirect && ch.streamUrl) {
+        const meta: ActivePlaybackMeta = {
+          id: itemId ?? makeChannelEntityId(ch.channelId, ch.sourceType),
+          channelId: ch.channelId,
+          title: ch.title,
+          kind: 'live',
+          sourceType: ch.sourceType,
+          streamUrl: ch.streamUrl,
+          mimeType: null,
+          logoUrl: ch.logoUrl ?? null,
+          isLive: ch.isLive,
+        };
+        activePlaybackMetaRef.current = meta;
+        lastHistorySaveAtRef.current = 0;
+
+        // Registra imediatamente no histórico para aparecer em Continuar Assistindo
+        persistProgressSnapshot(
+          meta,
+          {
+            ...playerStateRef.current,
+            channelId: ch.channelId,
+            positionMs: startPositionMs,
+            durationMs: null,
+          },
+          true,
+        );
+
         playerPort
           .play({
             channelId: ch.channelId,
+            itemId: meta.id,
             title: ch.title,
             streamUrl: ch.streamUrl,
             isLive: ch.isLive,
+            mediaKind: 'live',
             sourceType: ch.sourceType,
+            startPositionMs: ch.isLive ? undefined : startPositionMs,
           })
           .catch((err: unknown) => {
             const message = err instanceof Error ? err.message : 'Falha ao iniciar canal.';
             setLastError({ code: 'UNKNOWN', message, recoverable: true, channelId: ch.channelId });
           });
       } else {
+        activePlaybackMetaRef.current = null;
         playerPort.stop().catch(() => {});
         setActiveChannel(ch);
       }
     },
-    [playerPort],
+    [playerPort, persistProgressSnapshot],
+  );
+
+  const handlePlayItem = useCallback(
+    (item: CatalogItem) => {
+      if (item.providerKind === 'addon') {
+        setDetailModalItem(catalogItemToSyntheticMediaItem(item));
+        return;
+      }
+      if (item.channel) {
+        handleSelectChannel(item.channel, item.id);
+        return;
+      }
+      setDetailModalItem(catalogItemToSyntheticMediaItem(item));
+    },
+    [handleSelectChannel],
+  );
+
+  const handleOpenDetails = useCallback((item: CatalogItem) => {
+    setDetailModalItem(catalogItemToSyntheticMediaItem(item));
+  }, []);
+
+  const handlePlayFromModal = useCallback(
+    ({
+      item,
+      source,
+      episode = null,
+      startPositionMs = 0,
+    }: {
+      readonly item: MediaItem;
+      readonly source: PlaybackSource;
+      readonly episode?: SeriesEpisode | null;
+      readonly startPositionMs?: number;
+    }) => {
+      setDetailModalItem(null);
+
+      if (source.kind === 'external-link') {
+        window.open(source.url, '_blank', 'noopener,noreferrer');
+        return;
+      }
+
+      if (item.channel && item.providerKind !== 'addon' && source.sourceType !== 'addon_stream') {
+        handleSelectChannel(item.channel, item.id, startPositionMs);
+        return;
+      }
+
+      persistProgressSnapshot(activePlaybackMetaRef.current, playerStateRef.current, true);
+      setLastError(null);
+
+      const historyId = episode ? episode.id : item.id;
+      const channelId = historyId;
+      const displayTitle = episode ? episode.title : item.title;
+      const episodeLabel = episode
+        ? `T${episode.season} • E${String(episode.episode).padStart(2, '0')}`
+        : null;
+      const seriesTitle = episode ? item.title : null;
+      const isLive = source.isLive;
+
+      const syntheticChannel: CatalogChannel = {
+        channelId,
+        feedId: channelId,
+        title: displayTitle,
+        category: item.genres[0] ?? (item.kind === 'anime' ? 'Anime' : item.kind === 'series' ? 'Séries' : 'Filmes'),
+        country: item.country ?? 'INT',
+        region: item.providerName,
+        languages: item.languages,
+        modality: 'particular',
+        logoUrl: item.posterUrl ?? item.logoUrl ?? null,
+        isLive,
+        sourceType: source.sourceType,
+        accessStatus: source.kind === 'official-embed' ? 'approved_embed' : 'user_playlist',
+        technicalStatus: 'online',
+        authStatus: 'none',
+        authorizationStatus: 'user_provided',
+        streamUrl: source.kind === 'official-embed' ? null : source.url,
+        embedUrl: source.kind === 'official-embed' ? source.url : null,
+        sourceOrigin: source.providerName,
+        authorizationEvidence: `Fonte selecionada do addon ${source.providerName} via HTTPS.`,
+      };
+
+      const meta: ActivePlaybackMeta = {
+        id: historyId,
+        channelId,
+        title: displayTitle,
+        kind: item.kind,
+        sourceType: source.sourceType,
+        streamUrl: source.url,
+        mimeType: source.mimeType ?? null,
+        posterUrl: item.posterUrl ?? null,
+        logoUrl: item.logoUrl ?? null,
+        seriesTitle,
+        episodeLabel,
+        episodeId: episode?.id ?? null,
+        addonId: item.providerKind === 'addon' ? item.providerId : null,
+        isLive,
+      };
+      activePlaybackMetaRef.current = meta;
+      lastHistorySaveAtRef.current = 0;
+
+      setActiveChannel(syntheticChannel);
+      setActiveItemId(item.id);
+      setActiveSeriesTitle(seriesTitle);
+      setActiveEpisodeLabel(episodeLabel);
+
+      if (source.kind !== 'official-embed') {
+        persistProgressSnapshot(
+          meta,
+          {
+            ...playerStateRef.current,
+            channelId,
+            positionMs: startPositionMs,
+            durationMs: null,
+          },
+          true,
+        );
+        playerPort
+          .play({
+            channelId,
+            itemId: historyId,
+            title: displayTitle,
+            streamUrl: source.url,
+            isLive,
+            mediaKind: item.kind,
+            sourceType: source.sourceType,
+            mimeType: source.mimeType ?? undefined,
+            startPositionMs: isLive ? undefined : startPositionMs,
+            posterUrl: item.posterUrl ?? null,
+            subtitleUrls: source.subtitles,
+            addonId: meta.addonId,
+          })
+          .catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : 'Falha ao iniciar reprodução.';
+            setLastError({ code: 'UNKNOWN', message, recoverable: true, channelId });
+          });
+      }
+    },
+    [handleSelectChannel, playerPort, persistProgressSnapshot],
+  );
+
+  const handleResumeHistory = useCallback(
+    (entry: WatchHistoryEntry | ContinueWatchingItem) => {
+      const existingChannel = [...catalogChannels, ...allPrivateChannels].find(
+        (c) => c.channelId === entry.channelId,
+      );
+      if (existingChannel) {
+        handleSelectChannel(
+          existingChannel,
+          entry.id,
+          entry.isLive || entry.completed ? 0 : entry.positionMs,
+        );
+        return;
+      }
+
+      if (entry.streamUrl) {
+        persistProgressSnapshot(activePlaybackMetaRef.current, playerStateRef.current, true);
+        setLastError(null);
+        const startPositionMs = entry.isLive || entry.completed ? 0 : entry.positionMs;
+        const syntheticChannel: CatalogChannel = {
+          channelId: entry.channelId,
+          feedId: entry.channelId,
+          title: entry.title,
+          category: entry.kind === 'anime' ? 'Anime' : entry.kind === 'series' ? 'Séries' : 'Filmes',
+          country: 'INT',
+          region: 'Retomado do histórico',
+          languages: ['und'],
+          modality: 'particular',
+          logoUrl: entry.posterUrl ?? entry.logoUrl ?? null,
+          isLive: entry.isLive,
+          sourceType: entry.sourceType,
+          accessStatus: 'user_playlist',
+          technicalStatus: 'online',
+          authStatus: 'none',
+          authorizationStatus: 'user_provided',
+          streamUrl: entry.streamUrl,
+          sourceOrigin: entry.sourceType === 'addon_stream' ? 'Addon HTTPS' : 'Lista Particular',
+          authorizationEvidence: 'Retomado do histórico local salvo neste dispositivo.',
+        };
+        const meta: ActivePlaybackMeta = {
+          id: entry.id,
+          channelId: entry.channelId,
+          title: entry.title,
+          kind: entry.kind,
+          sourceType: entry.sourceType,
+          streamUrl: entry.streamUrl,
+          mimeType: entry.mimeType ?? null,
+          posterUrl: entry.posterUrl ?? null,
+          logoUrl: entry.logoUrl ?? null,
+          seriesTitle: entry.seriesTitle ?? null,
+          episodeLabel: entry.episodeLabel ?? null,
+          episodeId: entry.episodeId ?? null,
+          addonId: entry.addonId ?? null,
+          isLive: entry.isLive,
+        };
+        activePlaybackMetaRef.current = meta;
+        lastHistorySaveAtRef.current = 0;
+
+        setActiveChannel(syntheticChannel);
+        setActiveItemId(entry.id);
+        setActiveSeriesTitle(entry.seriesTitle ?? null);
+        setActiveEpisodeLabel(entry.episodeLabel ?? null);
+
+        playerPort
+          .play({
+            channelId: entry.channelId,
+            itemId: entry.id,
+            title: entry.title,
+            streamUrl: entry.streamUrl,
+            isLive: entry.isLive,
+            mediaKind: entry.kind,
+            sourceType: entry.sourceType,
+            mimeType: entry.mimeType ?? undefined,
+            startPositionMs: entry.isLive ? undefined : startPositionMs,
+            posterUrl: entry.posterUrl ?? null,
+            addonId: entry.addonId ?? null,
+          })
+          .catch((err: unknown) => {
+            const message = err instanceof Error ? err.message : 'Falha ao retomar reprodução.';
+            setLastError({ code: 'UNKNOWN', message, recoverable: true, channelId: entry.channelId });
+          });
+        return;
+      }
+
+      const addonItem = addonCatalogItems.find((it) => it.id === entry.id);
+      if (addonItem) {
+        setDetailModalItem(catalogItemToSyntheticMediaItem(addonItem));
+      }
+    },
+    [catalogChannels, allPrivateChannels, addonCatalogItems, handleSelectChannel, playerPort, persistProgressSnapshot],
   );
 
   const handleZapChannel = useCallback(
     (delta: -1 | 1) => {
-      if (playableChannels.length === 0) return;
+      if (playableLinearChannels.length === 0) return;
       const currentIdx = activeChannel
-        ? playableChannels.findIndex((c) => c.channelId === activeChannel.channelId)
+        ? playableLinearChannels.findIndex((c) => c.channelId === activeChannel.channelId)
         : -1;
       const nextIdx =
         currentIdx < 0
           ? 0
-          : (currentIdx + delta + playableChannels.length) % playableChannels.length;
-      const next = playableChannels[nextIdx];
+          : (currentIdx + delta + playableLinearChannels.length) % playableLinearChannels.length;
+      const next = playableLinearChannels[nextIdx];
       if (next) handleSelectChannel(next);
     },
-    [playableChannels, activeChannel, handleSelectChannel],
+    [playableLinearChannels, activeChannel, handleSelectChannel],
   );
 
   // Atalhos de troca rápida de canal (teclado + controle remoto TV)
@@ -312,13 +1035,17 @@ export const App: React.FC = () => {
       else if (evt.action === 'channelDown') handleZapChannel(-1);
     });
     const backPromise = CapApp.addListener('backButton', () => {
+      if (detailModalItem) {
+        setDetailModalItem(null);
+        setRestoreFocusSignal((n) => n + 1);
+        return;
+      }
       if (showLab) {
         setShowLab(false);
         return;
       }
       if (activeChannel) {
-        playerPort.stop().catch(() => {});
-        setActiveChannel(null);
+        handleStopPlayback();
         return;
       }
       CapApp.exitApp();
@@ -327,16 +1054,23 @@ export const App: React.FC = () => {
       remotePromise.then((h) => h.remove()).catch(() => {});
       backPromise.then((h) => h.remove()).catch(() => {});
     };
-  }, [handleZapChannel, showLab, activeChannel, playerPort]);
+  }, [handleZapChannel, detailModalItem, showLab, activeChannel, handleStopPlayback]);
 
-  const handleToggleFavorite = useCallback((channelId: string) => {
+  // Handlers de favoritos, playlists, addons, histórico e configurações
+  const handleToggleFavorite = useCallback((favKey: string) => {
     setFavorites((prev) => {
       const next = new Set(prev);
-      if (next.has(channelId)) next.delete(channelId);
-      else next.add(channelId);
+      if (next.has(favKey)) next.delete(favKey);
+      else next.add(favKey);
       saveFavorites(next);
       return next;
     });
+  }, []);
+
+  const handleClearFavorites = useCallback(() => {
+    const empty = new Set<string>();
+    setFavorites(empty);
+    saveFavorites(empty);
   }, []);
 
   const handleImportPlaylist = useCallback((record: PrivatePlaylistRecord) => {
@@ -361,7 +1095,61 @@ export const App: React.FC = () => {
     [selectedPlaylistId],
   );
 
-  const handleSelectWorkspaceTab = useCallback((tab: WorkspaceTab) => {
+  const handleInstallAddon = useCallback(
+    (record: InstalledAddonRecord) => {
+      setRemoteAddons((prev) => {
+        const next = [record, ...prev.filter((a) => a.id !== record.id)];
+        addonBundle.saveInstalledAddons(next);
+        return next;
+      });
+    },
+    [addonBundle],
+  );
+
+  const handleToggleAddon = useCallback(
+    (addonId: string, enabled: boolean) => {
+      setRemoteAddons((prev) => {
+        const next = prev.map((a) => (a.id === addonId ? { ...a, enabled } : a));
+        addonBundle.saveInstalledAddons(next);
+        return next;
+      });
+    },
+    [addonBundle],
+  );
+
+  const handleRemoveAddon = useCallback(
+    (addonId: string) => {
+      setRemoteAddons((prev) => {
+        const next = prev.filter((a) => a.id !== addonId);
+        addonBundle.saveInstalledAddons(next);
+        return next;
+      });
+    },
+    [addonBundle],
+  );
+
+  const handleToggleFixture = useCallback(
+    (enabled: boolean) => {
+      setFixtureEnabled(enabled);
+      addonBundle.saveFixtureEnabled(enabled);
+    },
+    [addonBundle],
+  );
+
+  const handleRemoveHistory = useCallback((id: string) => {
+    setWatchHistory((prev) => {
+      const next = removeWatchHistoryEntry(prev, id);
+      saveWatchHistory(next);
+      return next;
+    });
+  }, []);
+
+  const handleClearHistory = useCallback(() => {
+    clearWatchHistory();
+    setWatchHistory([]);
+  }, []);
+
+  const handleSelectWorkspaceTab = useCallback((tab: AppSection) => {
     setWorkspaceTab(tab);
     setSelectedCategory('Todos');
     setSelectedCountry('Todos');
@@ -375,6 +1163,18 @@ export const App: React.FC = () => {
     });
   }, [capabilities, devicePort, runWithWaveTransition]);
 
+  const handleToggleManualLowRam = useCallback(() => {
+    setManualLowRam((prev) => {
+      const next = !prev;
+      try {
+        window.localStorage.setItem(LOW_RAM_OVERRIDE_KEY, next ? '1' : '0');
+      } catch {
+        // Ignora ambientes sem storage
+      }
+      return next;
+    });
+  }, []);
+
   // Keep the DOM attachment callback stable: changing it would run the stage
   // effect cleanup and tear down the active HLS session on every player render.
   const handleAttachVideo = useCallback(
@@ -382,15 +1182,103 @@ export const App: React.FC = () => {
     [playerPort],
   );
 
+  const handleSeek = useCallback(
+    (positionMs: number) => {
+      playerPort.seek?.(positionMs).catch(() => {});
+    },
+    [playerPort],
+  );
+
+  const handleTogglePlayPause = useCallback(() => {
+    if (playerStateRef.current.state === 'playing') {
+      playerPort.pause().catch(() => {});
+    } else {
+      playerPort.resume().catch(() => {});
+    }
+  }, [playerPort]);
+
   const formFactor = capabilities?.formFactor ?? 'desktop';
 
   const playlistPanel = (
-    <PlaylistManagerPanel
-      playlists={privatePlaylists}
-      selectedPlaylistId={selectedPlaylistId}
-      onSelectPlaylist={setSelectedPlaylistId}
-      onImportPlaylist={handleImportPlaylist}
-      onDeletePlaylist={handleDeletePlaylist}
+    <Suspense fallback={<LazyFallback label="Carregando playlists..." />}>
+      <LazyPlaylistManagerPanel
+        playlists={privatePlaylists}
+        selectedPlaylistId={selectedPlaylistId}
+        onSelectPlaylist={setSelectedPlaylistId}
+        onImportPlaylist={handleImportPlaylist}
+        onDeletePlaylist={handleDeletePlaylist}
+      />
+    </Suspense>
+  );
+
+  const addonPanel = (
+    <Suspense fallback={<LazyFallback label="Carregando addons..." />}>
+      <LazyAddonManagerPanel
+        installedAddons={allInstalledAddons}
+        fixtureEnabled={fixtureEnabled}
+        catalogLoading={addonCatalogLoading}
+        onInstallAddon={handleInstallAddon}
+        onToggleAddon={handleToggleAddon}
+        onRemoveAddon={handleRemoveAddon}
+        onToggleFixture={handleToggleFixture}
+        onRefreshCatalogs={() => setAddonRefreshKey((k) => k + 1)}
+      />
+    </Suspense>
+  );
+
+  const historyPanel = (
+    <Suspense fallback={<LazyFallback label="Carregando histórico..." />}>
+      <LazyWatchHistoryPanel
+        watchHistory={watchHistory}
+        continueWatching={continueWatching}
+        onResume={handleResumeHistory}
+        onRemoveEntry={handleRemoveHistory}
+        onClearAll={handleClearHistory}
+      />
+    </Suspense>
+  );
+
+  const settingsPanel = (
+    <Suspense fallback={<LazyFallback label="Carregando configurações..." />}>
+      <LazySettingsPanel
+        capabilities={capabilities}
+        isLowRamEffective={isLowRam}
+        manualLowRam={manualLowRam}
+        playableCount={metrics.playableCount}
+        totalCatalogCount={metrics.totalCatalogCount}
+        historyCount={watchHistory.length}
+        favoritesCount={favorites.size}
+        onToggleManualTv={handleToggleManualTv}
+        onToggleManualLowRam={handleToggleManualLowRam}
+        onClearHistory={handleClearHistory}
+        onClearFavorites={handleClearFavorites}
+        onOpenLab={() => setShowLab(true)}
+      />
+    </Suspense>
+  );
+
+  const homeView = (
+    <StreamingHomeView
+      heroItem={homeRails.heroItem}
+      metrics={metrics}
+      continueWatching={continueWatching}
+      liveBrazilRail={homeRails.liveBrazilRail}
+      moviesRail={homeRails.moviesRail}
+      seriesRail={homeRails.seriesRail}
+      animeRail={homeRails.animeRail}
+      sportsFastRail={homeRails.sportsFastRail}
+      docsMusicRail={homeRails.docsMusicRail}
+      addonRail={homeRails.addonRail}
+      activeItemId={activeItemId}
+      activeChannelId={activeChannel?.channelId ?? null}
+      favorites={favorites}
+      mobile={formFactor === 'mobile'}
+      onPlayItem={handlePlayItem}
+      onOpenDetails={handleOpenDetails}
+      onResumeHistory={handleResumeHistory}
+      onRemoveHistory={handleRemoveHistory}
+      onToggleFavorite={handleToggleFavorite}
+      onNavigateSection={handleSelectWorkspaceTab}
     />
   );
 
@@ -400,18 +1288,19 @@ export const App: React.FC = () => {
       playerState={playerState}
       lastError={lastError}
       isNativeMedia3={playerPort.isNativeMedia3}
-      canZap={playableChannels.length > 1}
+      canZap={playableLinearChannels.length > 1}
+      seriesTitle={activeSeriesTitle}
+      episodeLabel={activeEpisodeLabel}
       onAttachVideo={handleAttachVideo}
       onToggleMute={() => playerPort.setMuted(!playerState.isMuted)}
+      onTogglePlayPause={handleTogglePlayPause}
+      onSeek={handleSeek}
       onRetry={() => {
-        if (activeChannel) handleSelectChannel(activeChannel);
+        if (activeChannel) handleSelectChannel(activeChannel, activeItemId ?? undefined);
       }}
       onPrevChannel={() => handleZapChannel(-1)}
       onNextChannel={() => handleZapChannel(1)}
-      onStop={() => {
-        playerPort.stop().catch(() => {});
-        setActiveChannel(null);
-      }}
+      onStop={handleStopPlayback}
     />
   );
 
@@ -422,37 +1311,55 @@ export const App: React.FC = () => {
 
       {showLab ? (
         <div className="relative z-10 min-h-screen p-4 md:p-8">
-          <SecurityLabPanel
-            capabilities={capabilities}
-            inputMode={inputMode}
-            allowlist={allowlist}
-            onToggleManualTv={handleToggleManualTv}
-            onClose={() => setShowLab(false)}
-          />
+          <Suspense fallback={<LazyFallback label="Carregando laboratório de segurança..." />}>
+            <LazySecurityLabPanel
+              capabilities={capabilities}
+              inputMode={inputMode}
+              allowlist={allowlist}
+              onToggleManualTv={handleToggleManualTv}
+              onClose={() => setShowLab(false)}
+            />
+          </Suspense>
         </div>
       ) : formFactor === 'tv' ? (
         <Tv10FootShell
           workspaceTab={workspaceTab}
           privatePlaylistsCount={privatePlaylists.length}
           favoritesCount={favorites.size}
-          channels={displayedChannels}
-          categories={categories}
-          selectedCategory={selectedCategory}
+          historyCount={watchHistory.length}
+          activeAddonsCount={enabledAddons.length}
+          playableCount={metrics.playableCount}
+          totalCatalogCount={metrics.totalCatalogCount}
+          items={filteredItems}
+          homeFeatured={homeRails.heroItem}
+          continueWatching={continueWatching}
+          homeLiveRail={homeRails.liveBrazilRail}
+          homeMoviesRail={homeRails.moviesRail}
+          homeSeriesRail={homeRails.seriesRail}
+          homeAnimeRail={homeRails.animeRail}
           accessFilter={accessFilter}
+          activeItemId={activeItemId}
           activeChannelId={activeChannel?.channelId ?? null}
+          restoreFocusSignal={restoreFocusSignal}
           playlistPanel={playlistPanel}
+          addonPanel={addonPanel}
+          historyPanel={historyPanel}
+          settingsPanel={settingsPanel}
           videoStage={videoStage}
           onSelectWorkspaceTab={handleSelectWorkspaceTab}
-          onSelectCategory={setSelectedCategory}
           onSelectAccessFilter={setAccessFilter}
-          onPlayChannel={handleSelectChannel}
+          onPlayItem={handlePlayItem}
+          onResumeHistory={handleResumeHistory}
           onExitTvMode={handleToggleManualTv}
         />
       ) : formFactor === 'mobile' ? (
         <MobileShell
           workspaceTab={workspaceTab}
           privatePlaylistsCount={privatePlaylists.length}
-          channels={displayedChannels}
+          favoritesCount={favorites.size}
+          historyCount={watchHistory.length}
+          activeAddonsCount={enabledAddons.length}
+          items={filteredItems}
           categories={categories}
           countries={countries}
           languages={languages}
@@ -461,9 +1368,14 @@ export const App: React.FC = () => {
           selectedLanguage={selectedLanguage}
           accessFilter={accessFilter}
           searchQuery={searchQuery}
+          activeItemId={activeItemId}
           activeChannelId={activeChannel?.channelId ?? null}
           favorites={favorites}
+          homeView={homeView}
           playlistPanel={playlistPanel}
+          addonPanel={addonPanel}
+          historyPanel={historyPanel}
+          settingsPanel={settingsPanel}
           videoStage={videoStage}
           onSelectWorkspaceTab={handleSelectWorkspaceTab}
           onSelectCategory={setSelectedCategory}
@@ -471,7 +1383,8 @@ export const App: React.FC = () => {
           onSelectLanguage={setSelectedLanguage}
           onSelectAccessFilter={setAccessFilter}
           onSearchChange={setSearchQuery}
-          onPlayChannel={handleSelectChannel}
+          onPlayItem={handlePlayItem}
+          onOpenDetails={handleOpenDetails}
           onToggleFavorite={handleToggleFavorite}
           onSwitchToTv={handleToggleManualTv}
         />
@@ -480,7 +1393,11 @@ export const App: React.FC = () => {
           workspaceTab={workspaceTab}
           privatePlaylistsCount={privatePlaylists.length}
           favoritesCount={favorites.size}
-          channels={displayedChannels}
+          historyCount={watchHistory.length}
+          activeAddonsCount={enabledAddons.length}
+          playableCount={metrics.playableCount}
+          totalCatalogCount={metrics.totalCatalogCount}
+          items={filteredItems}
           categories={categories}
           countries={countries}
           languages={languages}
@@ -489,9 +1406,14 @@ export const App: React.FC = () => {
           selectedLanguage={selectedLanguage}
           accessFilter={accessFilter}
           searchQuery={searchQuery}
+          activeItemId={activeItemId}
           activeChannelId={activeChannel?.channelId ?? null}
           favorites={favorites}
+          homeView={homeView}
           playlistPanel={playlistPanel}
+          addonPanel={addonPanel}
+          historyPanel={historyPanel}
+          settingsPanel={settingsPanel}
           videoStage={videoStage}
           onSelectWorkspaceTab={handleSelectWorkspaceTab}
           onSelectCategory={setSelectedCategory}
@@ -499,15 +1421,33 @@ export const App: React.FC = () => {
           onSelectLanguage={setSelectedLanguage}
           onSelectAccessFilter={setAccessFilter}
           onSearchChange={setSearchQuery}
-          onPlayChannel={handleSelectChannel}
+          onPlayItem={handlePlayItem}
+          onOpenDetails={handleOpenDetails}
           onToggleFavorite={handleToggleFavorite}
           onSwitchToTv={handleToggleManualTv}
         />
       )}
-      {filteredChannels.length > renderLimit && (
-        <button type="button" className="relative z-40 mx-auto my-6 block vito-btn-secondary px-5 py-3 text-sm" onClick={() => setRenderLimit((count) => count + 80)}>
-          Mostrar mais canais ({renderLimit} de {filteredChannels.length})
-        </button>
+
+      {detailModalItem && (
+        <Suspense fallback={null}>
+          <LazyMediaDetailModal
+            item={detailModalItem}
+            installedAddons={allInstalledAddons}
+            watchHistory={watchHistory}
+            isFavorite={
+              favorites.has(detailModalItem.id) ||
+              (detailModalItem.channel
+                ? favorites.has(detailModalItem.channel.channelId)
+                : false)
+            }
+            onClose={() => {
+              setDetailModalItem(null);
+              setRestoreFocusSignal((n) => n + 1);
+            }}
+            onToggleFavorite={handleToggleFavorite}
+            onPlaySource={handlePlayFromModal}
+          />
+        </Suspense>
       )}
     </div>
   );

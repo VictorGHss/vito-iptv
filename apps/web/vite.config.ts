@@ -16,6 +16,22 @@ export default defineConfig({
     outDir: 'dist',
     cssTarget: 'chrome61',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined;
+          if (id.includes('/hls.js/')) return 'vendor-hls';
+          if (id.includes('/@noriginmedia/')) return 'vendor-spatial';
+          if (id.includes('/@tanstack/react-virtual/') || id.includes('/@tanstack/virtual-core/')) {
+            return 'vendor-virtual';
+          }
+          if (id.includes('/react/') || id.includes('/react-dom/') || id.includes('/scheduler/')) {
+            return 'vendor-react';
+          }
+          return undefined;
+        },
+      },
+    },
   },
   test: {
     environment: 'node',

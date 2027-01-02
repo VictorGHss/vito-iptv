@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vito-iptv-shell-r07';
+const CACHE_NAME = 'vito-iptv-shell-r08';
 const SHELL_ASSETS = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
@@ -17,11 +17,11 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-  // HLS permanece na origem autorizada. O SW não deve interceptar nem tentar
-  // servir via cache manifests, segmentos ou outros recursos de outra origem.
+  // Streams permanecem na origem autorizada. O SW não deve interceptar nem tentar
+  // servir via cache manifests, segmentos, addons ou outros recursos de outra origem.
   if (url.origin !== self.location.origin) return;
-  // Nunca fazer cache de playlists ou segmentos de vídeo ao vivo do app.
-  if (url.pathname.endsWith('.m3u8') || url.pathname.endsWith('.ts')) return;
+  // Nunca fazer cache de playlists, segmentos ou vídeos diretos no app.
+  if (/\.(m3u8|ts|mp4|webm)$/i.test(url.pathname)) return;
   if (event.request.method !== 'GET') return;
 
   event.respondWith(
