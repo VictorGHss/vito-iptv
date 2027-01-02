@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import type { CatalogItem } from '../../../../packages/core/src/index.js';
 import {
@@ -113,6 +113,13 @@ export const MobileShell: React.FC<MobileShellProps> = ({
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
+
+  useLayoutEffect(() => {
+    if (!activeChannelId || window.scrollY <= 0) return;
+    // The stage opens above the catalog in the document's scroll container.
+    setHeaderHidden(false);
+    window.scrollTo(0, 0);
+  }, [activeChannelId, activeItemId]);
 
   const openSearch = () => {
     flushSync(() => {
