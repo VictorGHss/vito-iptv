@@ -8,12 +8,14 @@ interface PlayerSessionListener {
     fun onStateChanged(snapshot: PlayerSnapshot)
     fun onError(code: String, message: String, recoverable: Boolean, channelId: String?)
     fun onClosed(reason: String, channelId: String?)
+    fun onRemoteAction(action: String)
 }
 
 interface ActivePlayerController {
     fun pausePlayback()
     fun resumePlayback()
     fun stopPlayback(reason: String)
+    fun seekTo(positionMs: Long)
     fun applyMute(muted: Boolean)
     fun applyVolume(volume: Float)
 }
@@ -63,5 +65,9 @@ object PlayerSessionBus {
     fun emitClosed(reason: String, channelId: String?) {
         stateMachine.resetToIdle()
         listener?.onClosed(reason, channelId)
+    }
+
+    fun emitRemoteAction(action: String) {
+        listener?.onRemoteAction(action)
     }
 }

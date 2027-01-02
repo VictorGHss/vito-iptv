@@ -13,7 +13,7 @@ data class ApprovedOriginRule(
 )
 
 /**
- * Códigos de erro alinhados ao contrato PlayerErrorCode de packages/platform-ports (R04).
+ * Códigos de erro alinhados ao contrato PlayerErrorCode de packages/platform-ports (R04/R08).
  */
 enum class SecurityErrorCode {
     INVALID_URL,
@@ -30,7 +30,8 @@ sealed class UrlValidationResult {
 
 /**
  * Política de segurança nativa para validação de URLs de mídia, origens aprovadas,
- * playlists particulares HTTPS do usuário (anti-SSRF), redirecionamentos e sanitização de logs.
+ * playlists particulares HTTPS do usuário e streams de addons (anti-SSRF),
+ * redirecionamentos e sanitização de logs.
  */
 class StreamSecurityPolicy(
     private val allowDebugLoopback: Boolean = false,
@@ -117,9 +118,26 @@ class StreamSecurityPolicy(
             )
         }
 
+        val isDebugLoopbackHost = isDebugLoopbackHost(host)
+
+        if (sourceType == "addon_stream") {
+            if (scheme != "https") {
+                return UrlValidationResult.Rejected(
+                    SecurityErrorCode.CLEARTEXT_BLOCKED,
+                    "Streams de addon exigem HTTPS; tráfego HTTP bloqueado pela política de segurança.",
+                )
+            }
+            if (isPrivateOrLoopbackHost(host)) {
+                return UrlValidationResult.Rejected(
+                    SecurityErrorCode.PRIVATE_NETWORK_BLOCKED,
+                    "Endereço de rede privada ou loopback ($host) bloqueado para stream de addon.",
+                )
+            }
+            return UrlValidationResult.Allowed(trimmedUrl, buildOrigin(scheme, host, uri.port))
+        }
+
         if (scheme == "http") {
-            val isLoopback = host == "127.0.0.1" || host == "localhost" || host == "10.0.2.2"
-            if (!allowDebugLoopback || !isLoopback) {
+            if (!allowDebugLoopback || !isDebugLoopbackHost) {
                 return UrlValidationResult.Rejected(
                     SecurityErrorCode.CLEARTEXT_BLOCKED,
                     "Tráfego HTTP em texto plano bloqueado pela política de segurança.",
@@ -130,7 +148,7 @@ class StreamSecurityPolicy(
         val origin = buildOrigin(scheme, host, uri.port)
 
         if (sourceType == "user_playlist") {
-            if (isPrivateOrLoopbackHost(host) && !allowDebugLoopback) {
+            if (isPrivateOrLoopbackHost(host) && !(allowDebugLoopback && isDebugLoopbackHost)) {
                 return UrlValidationResult.Rejected(
                     SecurityErrorCode.PRIVATE_NETWORK_BLOCKED,
                     "Endereço de rede privada ou loopback ($host) bloqueado por segurança.",
@@ -179,17 +197,31 @@ class StreamSecurityPolicy(
     companion object {
         private val IPV4_REGEX = Regex("^(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})\\.(\\d{1,3})$")
 
+        private fun isDebugLoopbackHost(hostname: String): Boolean {
+            val host = hostname.lowercase(Locale.US).trimEnd('.')
+            return host == "127.0.0.1" || host == "localhost" || host == "10.0.2.2"
+        }
+
         fun isPrivateOrLoopbackHost(hostname: String): Boolean {
-            val host = hostname.lowercase(Locale.US).removePrefix("[").removeSuffix("]")
+            val host = hostname.lowercase(Locale.US)
+                .removePrefix("[")
+                .removeSuffix("]")
+                .trimEnd('.')
             if (host.isBlank()) return true
             if (
                 host == "localhost" ||
                 host == "0.0.0.0" ||
                 host == "::1" ||
+                host == "::" ||
+                host == "0:0:0:0:0:0:0:1" ||
                 host.endsWith(".local") ||
                 host.endsWith(".internal")
             ) {
                 return true
+            }
+            if (host.startsWith("::ffff:")) {
+                val mapped = host.removePrefix("::ffff:")
+                return isPrivateOrLoopbackHost(mapped)
             }
             val match = IPV4_REGEX.matchEntire(host)
             if (match != null) {

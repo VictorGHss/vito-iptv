@@ -2,6 +2,7 @@ package br.com.vito.iptv.player
 
 import android.content.Context
 import android.content.Intent
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -18,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.MimeTypes
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionOverride
@@ -36,10 +38,13 @@ import br.com.vito.iptv.device.DeviceCapabilitiesDetector
 import br.com.vito.iptv.security.StreamSecurityPolicy
 import br.com.vito.iptv.security.UrlValidationResult
 import java.io.IOException
+import java.net.URI
+import java.util.Locale
 
 /**
- * Activity dedicada de reprodução fullscreen com AndroidX Media3 (ExoPlayer + SurfaceView) — R04.
- * Taxonomia de erros unificada com o player web HLS.js (rede, codecs, autenticação, DRM e indisponibilidade).
+ * Activity dedicada de reprodução fullscreen com AndroidX Media3 (ExoPlayer + SurfaceView) — R08.
+ * Taxonomia de erros unificada com o player web, política de codecs por RAM, retomada VOD,
+ * telemetria periódica de posição e controles D-pad aprimorados para TV Boxes.
  */
 @UnstableApi
 class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
@@ -52,6 +57,14 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         private const val EXTRA_IS_LIVE = "extra_is_live"
         private const val EXTRA_LOW_MEMORY = "extra_low_memory"
         private const val EXTRA_SOURCE_TYPE = "extra_source_type"
+        private const val EXTRA_START_POSITION_MS = "extra_start_position_ms"
+        private const val EXTRA_MIME_TYPE = "extra_mime_type"
+        private const val EXTRA_MEDIA_KIND = "extra_media_kind"
+
+        private const val POSITION_UPDATE_INTERVAL_MS = 3_000L
+        private const val DPAD_SEEK_STEP_MS = 10_000L
+        private const val TRANSIENT_BANNER_DURATION_MS = 1_500L
+        private const val ERROR_AUTO_CLOSE_DELAY_MS = 1_800L
 
         fun createIntent(
             context: Context,
@@ -61,6 +74,9 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             isLive: Boolean,
             lowMemoryProfile: Boolean,
             sourceType: String = "builtin_catalog",
+            startPositionMs: Long = 0L,
+            mimeType: String? = null,
+            mediaKind: String? = null,
         ): Intent {
             return Intent(context, Media3PlayerActivity::class.java).apply {
                 putExtra(EXTRA_CHANNEL_ID, channelId)
@@ -69,7 +85,33 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 putExtra(EXTRA_IS_LIVE, isLive)
                 putExtra(EXTRA_LOW_MEMORY, lowMemoryProfile)
                 putExtra(EXTRA_SOURCE_TYPE, sourceType)
+                putExtra(EXTRA_START_POSITION_MS, startPositionMs.coerceAtLeast(0L))
+                if (!mimeType.isNullOrBlank()) putExtra(EXTRA_MIME_TYPE, mimeType)
+                if (!mediaKind.isNullOrBlank()) putExtra(EXTRA_MEDIA_KIND, mediaKind)
                 addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP)
+            }
+        }
+
+        internal fun resolveMimeType(streamUrl: String, explicitMimeType: String?): String? {
+            when (explicitMimeType?.trim()?.lowercase(Locale.US)) {
+                "application/x-mpegurl", "application/vnd.apple.mpegurl" -> return MimeTypes.APPLICATION_M3U8
+                "video/mp4", "application/mp4" -> return MimeTypes.VIDEO_MP4
+                "video/webm" -> return MimeTypes.VIDEO_WEBM
+                "video/mp2t" -> return MimeTypes.VIDEO_MP2T
+            }
+
+            val path = try {
+                URI(streamUrl.trim()).rawPath?.lowercase(Locale.US)
+            } catch (_: Exception) {
+                streamUrl.substringBefore('?').substringBefore('#').lowercase(Locale.US)
+            }.orEmpty()
+
+            return when {
+                path.endsWith(".m3u8") -> MimeTypes.APPLICATION_M3U8
+                path.endsWith(".mp4") || path.endsWith(".m4v") -> MimeTypes.VIDEO_MP4
+                path.endsWith(".webm") -> MimeTypes.VIDEO_WEBM
+                path.endsWith(".ts") -> MimeTypes.VIDEO_MP2T
+                else -> null
             }
         }
     }
@@ -85,6 +127,8 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     private var trackSelector: DefaultTrackSelector? = null
     private val mainHandler = Handler(Looper.getMainLooper())
     private var pendingReconnect: Runnable? = null
+    private var pendingBannerHide: Runnable? = null
+    private var pendingErrorClose: Runnable? = null
 
     private var channelId: String = ""
     private var title: String = ""
@@ -92,8 +136,23 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     private var isLive: Boolean = true
     private var forceLowMemory: Boolean = false
     private var sourceType: String = "builtin_catalog"
+    private var startPositionMs: Long = 0L
+    private var mimeTypeHint: String? = null
+    private var mediaKind: String? = null
+    private var pendingInitialSeekApplied: Boolean = false
+    private var fatalErrorActive: Boolean = false
     private var closeReasonEmitted: Boolean = false
     private var pendingCloseReason: String = "user-back"
+
+    private val positionUpdateRunnable = object : Runnable {
+        override fun run() {
+            val p = exoPlayer ?: return
+            if (p.isPlaying) {
+                emitCurrentPlaybackSnapshot("playing", p)
+                mainHandler.postDelayed(this, POSITION_UPDATE_INTERVAL_MS)
+            }
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -113,6 +172,9 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         isLive = intent.getBooleanExtra(EXTRA_IS_LIVE, true)
         forceLowMemory = intent.getBooleanExtra(EXTRA_LOW_MEMORY, false)
         sourceType = intent.getStringExtra(EXTRA_SOURCE_TYPE)?.takeIf { it.isNotBlank() } ?: "builtin_catalog"
+        startPositionMs = intent.getLongExtra(EXTRA_START_POSITION_MS, 0L).coerceAtLeast(0L)
+        mimeTypeHint = intent.getStringExtra(EXTRA_MIME_TYPE)?.takeIf { it.isNotBlank() }
+        mediaKind = intent.getStringExtra(EXTRA_MEDIA_KIND)?.takeIf { it.isNotBlank() }
 
         titleText.text = title.ifBlank { channelId }
 
@@ -148,12 +210,12 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
 
     override fun onStop() {
         super.onStop()
-        cancelReconnect()
+        cancelPendingRunnables()
         releasePlayer()
     }
 
     override fun onDestroy() {
-        cancelReconnect()
+        cancelPendingRunnables()
         releasePlayer()
         PlayerSessionBus.detachController(this)
         if (!closeReasonEmitted) {
@@ -166,23 +228,50 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
         if (event.action == KeyEvent.ACTION_DOWN) {
             when (event.keyCode) {
+                KeyEvent.KEYCODE_DPAD_LEFT -> {
+                    if (!isLive && !playerView.isControllerFullyVisible) {
+                        seekRelative(-DPAD_SEEK_STEP_MS)
+                        return true
+                    }
+                }
+                KeyEvent.KEYCODE_DPAD_RIGHT -> {
+                    if (!isLive && !playerView.isControllerFullyVisible) {
+                        seekRelative(DPAD_SEEK_STEP_MS)
+                        return true
+                    }
+                }
                 KeyEvent.KEYCODE_DPAD_CENTER,
                 KeyEvent.KEYCODE_ENTER -> {
                     if (!playerView.isControllerFullyVisible) {
-                        playerView.showController()
+                        if (event.repeatCount == 0) {
+                            togglePlayPauseWithFeedback()
+                        }
                         return true
                     }
                 }
                 KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
-                    val p = exoPlayer
-                    if (p != null) {
-                        if (p.isPlaying) pausePlayback() else resumePlayback()
+                    if (event.repeatCount == 0) {
+                        togglePlayPauseWithFeedback()
+                        return true
+                    }
+                }
+                KeyEvent.KEYCODE_CHANNEL_UP -> {
+                    if (event.repeatCount == 0) {
+                        PlayerSessionBus.emitRemoteAction("channelUp")
+                        return true
+                    }
+                }
+                KeyEvent.KEYCODE_CHANNEL_DOWN -> {
+                    if (event.repeatCount == 0) {
+                        PlayerSessionBus.emitRemoteAction("channelDown")
                         return true
                     }
                 }
                 KeyEvent.KEYCODE_VOLUME_MUTE -> {
-                    applyMute(!PlayerSessionBus.stateMachine.current().isMuted)
-                    return true
+                    if (event.repeatCount == 0) {
+                        applyMute(!PlayerSessionBus.stateMachine.current().isMuted)
+                        return true
+                    }
                 }
             }
         }
@@ -191,6 +280,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
 
     private fun initializePlayer() {
         if (exoPlayer != null) return
+        fatalErrorActive = false
 
         val initialValidation = PlayerSessionBus.securityPolicy.validateInitialUrl(channelId, streamUrl, sourceType)
         if (initialValidation is UrlValidationResult.Rejected) {
@@ -198,23 +288,29 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             return
         }
 
-        val isLowRam = forceLowMemory || DeviceCapabilitiesDetector.isLowRamDevice(this)
+        // Usa a flag bruta do sistema para preservar a diferenciação 1 GB (<= 1536 MB) vs 2 GB (1537..2048 MB)
+        val systemLowRamFlag = forceLowMemory || DeviceCapabilitiesDetector.isLowRamSystemFlag(this)
         val totalMb = DeviceCapabilitiesDetector.totalMemoryMb(this)
-        val bufferConfig = LowRamBufferProfile.resolve(isLowRam, totalMb)
+        val bufferConfig = LowRamBufferProfile.resolve(systemLowRamFlag, totalMb)
         val loadControl = LowRamBufferProfile.buildLoadControl(bufferConfig)
+        val hardwareFlags = DeviceCapabilitiesDetector.detectHardwareDecoderFlags()
+        val codecDecision = CodecSelectionPolicy.resolve(
+            profile = bufferConfig,
+            apiLevel = Build.VERSION.SDK_INT,
+            avcHardware = hardwareFlags.avcH264,
+            hevcHardware = hardwareFlags.hevcH265,
+            vp9Hardware = hardwareFlags.vp9,
+            av1Hardware = hardwareFlags.av1,
+        )
 
         val selector = DefaultTrackSelector(this).apply {
-            val builder = buildUponParameters()
-                .setPreferredAudioLanguage("pt")
-            if (bufferConfig.isLowRam) {
-                builder.setMaxVideoSize(1920, 1080)
-            }
-            setParameters(builder)
+            setParameters(buildUponParameters().setPreferredAudioLanguage("pt"))
         }
+        CodecSelectionPolicy.applyToTrackSelector(selector, codecDecision)
         trackSelector = selector
 
         val baseHttpFactory = DefaultHttpDataSource.Factory()
-            .setUserAgent("VitoIPTV-Android/0.4")
+            .setUserAgent("VitoIPTV-Android/0.8")
             .setConnectTimeoutMs(10_000)
             .setReadTimeoutMs(15_000)
             .setAllowCrossProtocolRedirects(false)
@@ -240,7 +336,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
 
         val renderersFactory = DefaultRenderersFactory(this)
             .setExtensionRendererMode(DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF)
-            .setEnableDecoderFallback(true)
+            .setEnableDecoderFallback(codecDecision.enableDecoderFallback)
 
         val audioAttributes = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)
@@ -264,15 +360,30 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
         playerView.player = player
         exoPlayer = player
 
-        val mediaItem = MediaItem.Builder()
+        val resolvedMimeType = resolveMimeType(streamUrl, mimeTypeHint)
+        val mediaItemBuilder = MediaItem.Builder()
             .setMediaId(channelId)
             .setUri(streamUrl)
-            .build()
+        if (resolvedMimeType != null) {
+            mediaItemBuilder.setMimeType(resolvedMimeType)
+        }
+        val mediaItem = mediaItemBuilder.build()
 
         player.setMediaItem(mediaItem)
         player.prepare()
+        if (!isLive && startPositionMs > 0L && !pendingInitialSeekApplied) {
+            pendingInitialSeekApplied = true
+            player.seekTo(startPositionMs)
+        }
         player.playWhenReady = true
-        Log.i(TAG, "Iniciando reprodução: channel=$channelId source=$sourceType url=${StreamSecurityPolicy.sanitizeForLog(streamUrl)} lowRam=${bufferConfig.isLowRam}")
+        Log.i(
+            TAG,
+            "Iniciando reprodução: channel=$channelId kind=${mediaKind ?: if (isLive) "live" else "vod"} " +
+                "source=$sourceType mime=${resolvedMimeType ?: "auto"} lowRam=${bufferConfig.isLowRam} " +
+                "maxRes=${codecDecision.maxVideoWidth}x${codecDecision.maxVideoHeight} " +
+                "codecs=${codecDecision.preferredVideoMimeTypes.joinToString(",")} " +
+                "tunneling=${codecDecision.tunnelingEnabled} url=${StreamSecurityPolicy.sanitizeForLog(streamUrl)}",
+        )
     }
 
     private val playerListener = object : Player.Listener {
@@ -285,14 +396,22 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
                 Player.STATE_ENDED -> "ended"
                 else -> "idle"
             }
-            val duration = p.duration.takeIf { it != C.TIME_UNSET }
-            val snap = PlayerSessionBus.stateMachine.updatePlayback(mappedState, p.currentPosition, duration)
-            PlayerSessionBus.emitState(snap)
+            emitCurrentPlaybackSnapshot(mappedState, p)
 
             if (playbackState == Player.STATE_READY) {
-                statusBanner.visibility = View.GONE
-            } else if (playbackState == Player.STATE_ENDED && !isLive) {
-                stopPlayback("ended")
+                if (!fatalErrorActive && pendingBannerHide == null) {
+                    statusBanner.visibility = View.GONE
+                }
+                if (p.isPlaying) {
+                    startPositionUpdates()
+                } else {
+                    stopPositionUpdates()
+                }
+            } else {
+                stopPositionUpdates()
+                if (playbackState == Player.STATE_ENDED && !isLive) {
+                    stopPlayback("ended")
+                }
             }
         }
 
@@ -300,13 +419,17 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             val p = exoPlayer ?: return
             if (p.playbackState == Player.STATE_READY) {
                 val mappedState = if (isPlaying) "playing" else "paused"
-                val duration = p.duration.takeIf { it != C.TIME_UNSET }
-                val snap = PlayerSessionBus.stateMachine.updatePlayback(mappedState, p.currentPosition, duration)
-                PlayerSessionBus.emitState(snap)
+                emitCurrentPlaybackSnapshot(mappedState, p)
+            }
+            if (isPlaying) {
+                startPositionUpdates()
+            } else {
+                stopPositionUpdates()
             }
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            stopPositionUpdates()
             val causeMsg = error.cause?.message.orEmpty()
             if (causeMsg.startsWith("SECURITY_POLICY_BLOCKED:")) {
                 val parts = causeMsg.split(":", limit = 3)
@@ -354,6 +477,7 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             if (isTransientNetwork) {
                 val delayMs = PlayerSessionBus.stateMachine.nextReconnectDelayMs()
                 if (delayMs != null) {
+                    cancelBannerHide()
                     statusBanner.text = "Reconectando transmissão..."
                     statusBanner.visibility = View.VISIBLE
                     PlayerSessionBus.emitError(
@@ -395,17 +519,24 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     }
 
     private fun handleFatalError(code: String, message: String) {
+        fatalErrorActive = true
         cancelReconnect()
+        stopPositionUpdates()
+        cancelBannerHide()
+        cancelErrorClose()
         val snap = PlayerSessionBus.stateMachine.markError()
         PlayerSessionBus.emitState(snap)
         PlayerSessionBus.emitError(code, message, false, channelId)
         statusBanner.text = message
         statusBanner.visibility = View.VISIBLE
-        mainHandler.postDelayed({
-            if (!isFinishing) {
+        val closeTask = Runnable {
+            pendingErrorClose = null
+            if (!isFinishing && !isDestroyed) {
                 stopPlayback("error")
             }
-        }, 1800L)
+        }
+        pendingErrorClose = closeTask
+        mainHandler.postDelayed(closeTask, ERROR_AUTO_CLOSE_DELAY_MS)
     }
 
     private fun openTrackSelectionDialog() {
@@ -447,14 +578,119 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
             .show()
     }
 
+    private fun togglePlayPauseWithFeedback() {
+        val p = exoPlayer ?: return
+        if (p.isPlaying) {
+            pausePlayback()
+            showTransientBanner("Pausado")
+        } else {
+            resumePlayback()
+            showTransientBanner("Reproduzindo")
+        }
+    }
+
+    private fun seekRelative(deltaMs: Long) {
+        val p = exoPlayer ?: return
+        val targetMs = clampSeekPosition(p, p.currentPosition + deltaMs)
+        p.seekTo(targetMs)
+        emitPlaybackSnapshotAtPosition(currentMappedState(p), p, targetMs)
+        val deltaSec = deltaMs / 1000L
+        val prefix = if (deltaSec >= 0L) "+${deltaSec}s" else "${deltaSec}s"
+        showTransientBanner("$prefix • ${formatTimeMs(targetMs)}")
+    }
+
+    private fun clampSeekPosition(player: ExoPlayer, targetMs: Long): Long {
+        val duration = player.duration.takeIf { it != C.TIME_UNSET && it > 0L }
+        return if (duration != null) targetMs.coerceIn(0L, duration) else targetMs.coerceAtLeast(0L)
+    }
+
+    private fun currentMappedState(player: ExoPlayer): String {
+        return when (player.playbackState) {
+            Player.STATE_IDLE -> "idle"
+            Player.STATE_BUFFERING -> "buffering"
+            Player.STATE_READY -> if (player.playWhenReady) "playing" else "paused"
+            Player.STATE_ENDED -> "ended"
+            else -> "idle"
+        }
+    }
+
+    private fun emitCurrentPlaybackSnapshot(mappedState: String, player: ExoPlayer) {
+        emitPlaybackSnapshotAtPosition(mappedState, player, player.currentPosition.coerceAtLeast(0L))
+    }
+
+    private fun emitPlaybackSnapshotAtPosition(mappedState: String, player: ExoPlayer, positionMs: Long) {
+        val duration = player.duration.takeIf { it != C.TIME_UNSET && it >= 0L }
+        val snap = PlayerSessionBus.stateMachine.updatePlayback(mappedState, positionMs, duration)
+        PlayerSessionBus.emitState(snap)
+    }
+
+    private fun showTransientBanner(message: String) {
+        if (fatalErrorActive) return
+        cancelBannerHide()
+        statusBanner.text = message
+        statusBanner.visibility = View.VISIBLE
+        val hideTask = Runnable {
+            pendingBannerHide = null
+            if (!fatalErrorActive) {
+                statusBanner.visibility = View.GONE
+            }
+        }
+        pendingBannerHide = hideTask
+        mainHandler.postDelayed(hideTask, TRANSIENT_BANNER_DURATION_MS)
+    }
+
+    private fun formatTimeMs(ms: Long): String {
+        val totalSeconds = (ms / 1000L).coerceAtLeast(0L)
+        val hours = totalSeconds / 3600L
+        val minutes = (totalSeconds % 3600L) / 60L
+        val seconds = totalSeconds % 60L
+        return if (hours > 0L) {
+            String.format(Locale.US, "%d:%02d:%02d", hours, minutes, seconds)
+        } else {
+            String.format(Locale.US, "%02d:%02d", minutes, seconds)
+        }
+    }
+
+    private fun startPositionUpdates() {
+        stopPositionUpdates()
+        mainHandler.postDelayed(positionUpdateRunnable, POSITION_UPDATE_INTERVAL_MS)
+    }
+
+    private fun stopPositionUpdates() {
+        mainHandler.removeCallbacks(positionUpdateRunnable)
+    }
+
     private fun cancelReconnect() {
         pendingReconnect?.let { mainHandler.removeCallbacks(it) }
         pendingReconnect = null
     }
 
+    private fun cancelBannerHide() {
+        pendingBannerHide?.let { mainHandler.removeCallbacks(it) }
+        pendingBannerHide = null
+    }
+
+    private fun cancelErrorClose() {
+        pendingErrorClose?.let { mainHandler.removeCallbacks(it) }
+        pendingErrorClose = null
+    }
+
+    private fun cancelPendingRunnables() {
+        stopPositionUpdates()
+        cancelReconnect()
+        cancelBannerHide()
+        cancelErrorClose()
+    }
+
     private fun releasePlayer() {
         exoPlayer?.let { p ->
+            if (!isLive && p.currentPosition > 0L) {
+                startPositionMs = p.currentPosition
+                pendingInitialSeekApplied = false
+            }
             p.removeListener(playerListener)
+            p.stop()
+            p.clearMediaItems()
             playerView.player = null
             p.release()
         }
@@ -467,17 +703,42 @@ class Media3PlayerActivity : AppCompatActivity(), ActivePlayerController {
     }
 
     override fun pausePlayback() {
-        runOnUiThread { exoPlayer?.pause() }
+        runOnUiThread {
+            val p = exoPlayer ?: return@runOnUiThread
+            p.pause()
+            stopPositionUpdates()
+            emitCurrentPlaybackSnapshot("paused", p)
+        }
     }
 
     override fun resumePlayback() {
-        runOnUiThread { exoPlayer?.play() }
+        runOnUiThread {
+            val p = exoPlayer ?: return@runOnUiThread
+            p.play()
+            if (p.isPlaying) {
+                emitCurrentPlaybackSnapshot("playing", p)
+                startPositionUpdates()
+            }
+        }
+    }
+
+    override fun seekTo(positionMs: Long) {
+        runOnUiThread {
+            val p = exoPlayer ?: return@runOnUiThread
+            val clamped = clampSeekPosition(p, positionMs)
+            p.seekTo(clamped)
+            emitPlaybackSnapshotAtPosition(currentMappedState(p), p, clamped)
+        }
     }
 
     override fun stopPlayback(reason: String) {
         runOnUiThread {
             pendingCloseReason = reason
-            cancelReconnect()
+            cancelPendingRunnables()
+            val p = exoPlayer
+            if (p != null && reason != "ended" && reason != "error") {
+                emitCurrentPlaybackSnapshot("paused", p)
+            }
             releasePlayer()
             if (!closeReasonEmitted) {
                 closeReasonEmitted = true

@@ -8,8 +8,9 @@ import com.getcapacitor.BridgeActivity
 
 /**
  * Activity principal do Vito IPTV (Capacitor 8).
- * Registra o plugin VitoMedia3, detecta alternância D-pad vs. ponteiro/toque e
- * suspende timers da WebView enquanto o player nativo fullscreen está em primeiro plano.
+ * Registra o plugin VitoMedia3, detecta alternância D-pad vs. ponteiro/toque,
+ * suspende timers da WebView enquanto o player nativo fullscreen está em primeiro plano
+ * e recupera o foco D-pad para a WebView após o retorno do Media3PlayerActivity.
  */
 class MainActivity : BridgeActivity() {
 
@@ -28,8 +29,10 @@ class MainActivity : BridgeActivity() {
 
     override fun onResume() {
         super.onResume()
-        bridge?.webView?.resumeTimers()
-        bridge?.webView?.requestFocus()
+        bridge?.webView?.let { webView ->
+            webView.resumeTimers()
+            webView.post { webView.requestFocus() }
+        }
     }
 
     override fun dispatchKeyEvent(event: KeyEvent): Boolean {
