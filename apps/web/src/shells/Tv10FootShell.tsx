@@ -7,15 +7,19 @@ import {
 import { FocusContext, useFocusable } from '@noriginmedia/norigin-spatial-navigation-react';
 import type {
   CatalogItem,
+  CatalogRegionScope,
   ContinueWatchingItem,
 } from '../../../../packages/core/src/index.js';
+import { isImageBlocked, recordImageFailure } from '../utils/imageFallbackCache.js';
 import {
   buildTitleInitials,
   getItemBadge,
+  getRegionScopeLabel,
   SECTION_LABELS,
   type AccessFilter,
   type AppSection,
 } from '../utils/streaming.js';
+import { GlobeIcon, PlayIcon, SectionIcon, TvIcon } from '../components/SectionIcons.js';
 
 interface Tv10FootShellProps {
   readonly workspaceTab: AppSection;
@@ -41,6 +45,8 @@ interface Tv10FootShellProps {
   readonly historyPanel: React.ReactNode;
   readonly settingsPanel: React.ReactNode;
   readonly videoStage: React.ReactNode;
+  readonly regionScope?: CatalogRegionScope;
+  readonly onChangeRegionScope?: (scope: CatalogRegionScope) => void;
   readonly onSelectWorkspaceTab: (tab: AppSection) => void;
   readonly onSelectAccessFilter: (filter: AccessFilter) => void;
   readonly onPlayItem: (item: CatalogItem) => void;
@@ -52,8 +58,7 @@ let noriginInitialized = false;
 
 function ensureNoriginInitialized(): void {
   if (noriginInitialized) return;
-  // Run synchronously in this shell's render, before React mounts child
-  // useFocusable effects. A parent useEffect runs too late for those effects.
+  // Executa de forma síncrona antes da montagem dos efeitos useFocusable filhos.
   init({
     debug: false,
     visualDebug: false,
@@ -99,7 +104,16 @@ const TvMediaCard: React.FC<TvCardProps> = ({ item, focusKey, isActive, onSelect
     focusKey,
     onEnterPress: () => onSelect(item),
   });
+  const [, setImageFailureTick] = useState(0);
   const badge = getItemBadge(item);
+  const isVod = item.kind === 'movie' || item.kind === 'series' || item.kind === 'anime';
+  const posterUrl = item.posterUrl ?? null;
+  const hasPoster = Boolean(posterUrl) && !isImageBlocked(posterUrl);
+  const logoUrl = item.logoUrl ?? (!isVod ? item.imageUrl ?? null : null);
+  const hasLogo = Boolean(logoUrl) && !hasPoster && !isImageBlocked(logoUrl);
+  const isLiveNow =
+    (isActive && item.isPlayableInApp && item.kind === 'live') ||
+    (badge.tone === 'live' && item.kind === 'live');
 
   return (
     <button
@@ -110,29 +124,80 @@ const TvMediaCard: React.FC<TvCardProps> = ({ item, focusKey, isActive, onSelect
         if (getCurrentFocusKey() !== focusKey) setFocus(focusKey);
       }}
       onClick={() => onSelect(item)}
-      className={`vito-card flex min-h-[150px] flex-col justify-between p-5 text-left ${
+      className={`vito-card flex flex-col overflow-hidden text-left outline-none ${
         focused ? 'vito-card--tv-focused' : isActive ? 'vito-card--active' : ''
       }`}
     >
-      <div>
-        <div className="flex items-center justify-between gap-2">
-          <span className={`vito-kicker ${focused || badge.accent ? 'vito-kicker--accent' : ''}`}>
-            {isActive && item.isPlayableInApp ? 'NO AR' : badge.label}
+      <div
+        className={`relative w-full overflow-hidden bg-[#081324] ${
+          isVod ? 'aspect-[2/3]' : 'aspect-[16/9]'
+        }`}
+      >
+        {hasPoster ? (
+          <>
+            <img
+              src={posterUrl!}
+              alt={item.title}
+              loading="lazy"
+              referrerPolicy="no-referrer"
+              onError={() => {
+                recordImageFailure(posterUrl);
+                setImageFailureTick((tick) => tick + 1);
+              }}
+              className="h-full w-full object-cover"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#050c18]/95 to-transparent"
+            />
+          </>
+        ) : hasLogo ? (
+          <div className="flex h-full w-full items-center justify-center p-5">
+            <div
+              className={`vito-logo-plate ${isVod ? 'h-[36%] w-[78%]' : 'h-[72%] w-[76%]'}`}
+            >
+              <img
+                src={logoUrl!}
+                alt={item.title}
+                loading="lazy"
+                referrerPolicy="no-referrer"
+                onError={() => {
+                  recordImageFailure(logoUrl);
+                  setImageFailureTick((tick) => tick + 1);
+                }}
+                className="max-h-full max-w-full object-contain"
+              />
+            </div>
+          </div>
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-[#0d1f3c]">
+            <span className="vito-card-initials !text-2xl">{buildTitleInitials(item.title)}</span>
+          </div>
+        )}
+
+        <div className="absolute left-3 top-3">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+              isLiveNow
+                ? 'bg-[#050c18]/90 text-white ring-1 ring-[#ff2e54]/50'
+                : 'bg-[#050c18]/85 text-[#cfe3fc] ring-1 ring-[rgba(148,184,232,0.22)]'
+            }`}
+          >
+            {isLiveNow && <span className="vito-live-dot" aria-hidden="true" />}
+            <span>{isActive && item.isPlayableInApp ? 'No ar' : badge.label}</span>
           </span>
-          <span className="font-mono text-xs text-vito-cyan">
-            {buildTitleInitials(item.title)}
-          </span>
-        </div>
-        <div className="mt-3 line-clamp-2 font-heading text-xl font-bold leading-snug text-white">
-          {item.title}
         </div>
       </div>
-      <div className="mt-4 font-mono text-xs text-vito-cyan">
-        {item.channel
-          ? `${item.channel.modality.toUpperCase()} // ${item.channel.region}${
-              item.channel.epg?.available ? ` • EPG (${item.channel.epg.guidesCount})` : ''
-            }`
-          : item.subtitle ?? item.providerName}
+
+      <div className="p-4">
+        <div className="line-clamp-2 font-heading text-lg font-semibold leading-snug text-white">
+          {item.title}
+        </div>
+        <div className="mt-1 truncate text-sm text-[#8ea7c7]">
+          {item.channel
+            ? `${item.channel.category} • ${item.channel.country}`
+            : item.subtitle ?? item.providerName}
+        </div>
       </div>
     </button>
   );
@@ -158,20 +223,23 @@ const TvHistoryCard: React.FC<TvHistoryCardProps> = ({ entry, onSelect }) => {
         if (getCurrentFocusKey() !== focusKey) setFocus(focusKey);
       }}
       onClick={() => onSelect(entry)}
-      className={`vito-card flex flex-col p-5 text-left ${focused ? 'vito-card--tv-focused' : ''}`}
+      className={`vito-card flex flex-col p-5 text-left outline-none ${
+        focused ? 'vito-card--tv-focused' : ''
+      }`}
     >
-      <span className="vito-kicker vito-kicker--accent">
-        {entry.isLive ? 'AO VIVO' : `RETOMAR • ${entry.progressPercent}%`}
+      <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[#122340] px-2.5 py-0.5 text-xs font-semibold text-[#cfe3fc]">
+        {entry.isLive && <span className="vito-live-dot" aria-hidden="true" />}
+        <span>{entry.isLive ? 'Ao vivo' : `Retomar • ${entry.progressPercent}%`}</span>
       </span>
-      <div className="mt-2 font-heading text-lg font-bold text-white">
+      <div className="mt-3 font-heading text-lg font-semibold text-white">
         {entry.seriesTitle ?? entry.title}
       </div>
-      <div className="mt-1 font-mono text-xs text-slate-300">
+      <div className="mt-1 text-sm text-[#8ea7c7]">
         {entry.episodeLabel ?? (entry.isLive ? 'Canal recente' : 'Continuar assistindo')}
       </div>
-      <div className="mt-3 h-1.5 w-full bg-vito-canvas">
+      <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-[rgba(148,184,232,0.18)]">
         <div
-          className="h-full bg-vito-accent"
+          className="h-full rounded-full bg-[#ff2e54]"
           style={{ width: `${entry.isLive ? 100 : entry.progressPercent}%` }}
         />
       </div>
@@ -183,6 +251,7 @@ interface TvNavButtonProps {
   readonly label: string;
   readonly focusKey: string;
   readonly active: boolean;
+  readonly icon?: React.ReactNode;
   readonly autoWidth?: boolean;
   readonly onSelect: () => void;
 }
@@ -191,6 +260,7 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({
   label,
   focusKey,
   active,
+  icon,
   autoWidth = false,
   onSelect,
 }) => {
@@ -208,15 +278,18 @@ const TvNavButton: React.FC<TvNavButtonProps> = ({
         if (getCurrentFocusKey() !== focusKey) setFocus(focusKey);
       }}
       onClick={onSelect}
-      className={`vito-nav-item ${autoWidth ? '!w-auto shrink-0 px-6' : 'mb-1.5 px-4'} py-2.5 text-sm ${
+      className={`vito-nav-item gap-3 outline-none ${
+        autoWidth ? '!w-auto shrink-0 px-6' : 'mb-1 px-4'
+      } py-3 text-base ${
         focused
           ? 'vito-nav-item--focused'
           : active
             ? 'vito-nav-item--active'
-            : 'text-slate-300 hover:bg-vito-elevated hover:text-white'
+            : 'text-[#9cb4d4] hover:bg-[#122340] hover:text-white'
       }`}
     >
-      <span>{label}</span>
+      {icon}
+      <span className="truncate">{label}</span>
     </button>
   );
 };
@@ -227,8 +300,6 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   favoritesCount,
   historyCount,
   activeAddonsCount,
-  playableCount,
-  totalCatalogCount,
   items,
   homeFeatured,
   continueWatching,
@@ -245,6 +316,8 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   historyPanel,
   settingsPanel,
   videoStage,
+  regionScope,
+  onChangeRegionScope,
   onSelectWorkspaceTab,
   onSelectAccessFilter,
   onPlayItem,
@@ -254,7 +327,9 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   ensureNoriginInitialized();
 
   const lastFocusedKeyRef = useRef<string | null>(null);
+  const prevActiveChannelRef = useRef<string | null>(null);
   const [tvLimit, setTvLimit] = useState(48);
+  const [, setHeroImgFailureTick] = useState(0);
 
   useEffect(() => {
     setTvLimit(48);
@@ -280,6 +355,26 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
     focusSelf();
   }, [focusSelf]);
 
+  // Ao abrir o player em TV, move foco D-pad para dentro dos controles (Reproduzir / Fechar)
+  useEffect(() => {
+    const prev = prevActiveChannelRef.current;
+    prevActiveChannelRef.current = activeChannelId;
+    if (!prev && activeChannelId) {
+      const timer = window.setTimeout(() => {
+        const player = document.querySelector('section[aria-label="Player de vídeo"]');
+        if (!(player instanceof HTMLElement)) return;
+        const buttons = Array.from(player.querySelectorAll('button'));
+        const preferred =
+          buttons.find((b) => /reproduzir|fechar/i.test(b.textContent ?? '')) ?? buttons[0];
+        if (preferred instanceof HTMLElement) {
+          preferred.focus({ preventScroll: false });
+        }
+      }, 90);
+      return () => window.clearTimeout(timer);
+    }
+    return undefined;
+  }, [activeChannelId]);
+
   // Restaura o foco no card anterior quando o player ou modal fecha
   useEffect(() => {
     if (restoreFocusSignal <= 0) return;
@@ -291,7 +386,7 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
       } catch {
         // Elemento pode ter sido desmontado
       }
-    }, 40);
+    }, 60);
     return () => window.clearTimeout(timer);
   }, [restoreFocusSignal]);
 
@@ -308,11 +403,13 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
   };
 
   const getNavLabel = (section: AppSection): string => {
-    if (section === 'favorites') return `Favoritos (${favoritesCount})`;
-    if (section === 'history') return `Histórico (${historyCount})`;
-    if (section === 'addons') return `Addons (${activeAddonsCount})`;
-    if (section === 'playlists') return `Listas (${privatePlaylistsCount})`;
-    if (section === 'settings') return 'Config';
+    if (section === 'favorites' && favoritesCount > 0) return `Favoritos (${favoritesCount})`;
+    if (section === 'history' && historyCount > 0) return `Histórico (${historyCount})`;
+    if (section === 'addons' && activeAddonsCount > 0) return `Addons (${activeAddonsCount})`;
+    if (section === 'playlists' && privatePlaylistsCount > 0) {
+      return `Listas (${privatePlaylistsCount})`;
+    }
+    if (section === 'settings') return 'Configurações';
     return SECTION_LABELS[section];
   };
 
@@ -324,17 +421,15 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
     <FocusContext.Provider value={rootFocusKey}>
       <div
         ref={rootRef}
-        className="vito-tv-overscan relative z-10 flex min-h-screen text-vito-ice"
+        className="vito-tv-overscan relative z-10 flex min-h-screen text-[#f1f6fd]"
       >
         <aside className="vito-surface-block mr-8 w-64 shrink-0 self-start p-5">
-          <div className="mb-5 border-b border-vito-cyan/20 pb-4">
+          <div className="mb-6 px-2">
             <div className="vito-brand text-2xl">
-              <span className="vito-brand__badge">VITO</span>
-              <span className="vito-brand__suffix">IPTV</span>
+              <span className="vito-brand__badge">V</span>
+              <span className="vito-brand__suffix">Vito IPTV</span>
             </div>
-            <div className="mt-3">
-              <span className="vito-kicker vito-kicker--accent">10-FOOT • TV BOX</span>
-            </div>
+            <p className="mt-2 text-xs text-[#8ea7c7]">Modo TV • Controle D-pad</p>
           </div>
 
           <nav aria-label="Navegação TV">
@@ -342,21 +437,35 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
               <TvNavButton
                 key={section}
                 label={getNavLabel(section)}
+                icon={<SectionIcon section={section} className="h-5 w-5 shrink-0" />}
                 focusKey={`tv-tab-${section}`}
                 active={workspaceTab === section}
                 onSelect={() => onSelectWorkspaceTab(section)}
               />
             ))}
 
+            {regionScope && onChangeRegionScope && (
+              <div className="my-3 border-t border-[rgba(148,184,232,0.12)] pt-3">
+                <TvNavButton
+                  label={`Região: ${getRegionScopeLabel(regionScope)}`}
+                  icon={<GlobeIcon className="h-5 w-5 shrink-0 text-[#38bdf8]" />}
+                  focusKey="tv-region-toggle"
+                  active={false}
+                  onSelect={() => {
+                    const order: CatalogRegionScope[] = ['br_pt', 'international', 'all'];
+                    onChangeRegionScope(order[(order.indexOf(regionScope) + 1) % order.length]);
+                  }}
+                />
+              </div>
+            )}
+
             {(workspaceTab === 'live' ||
               workspaceTab === 'movies' ||
               workspaceTab === 'series' ||
               workspaceTab === 'anime') && (
-              <div className="my-3 border-t border-vito-cyan/20 pt-3">
+              <div className="my-3 border-t border-[rgba(148,184,232,0.12)] pt-3">
                 <TvNavButton
-                  label={
-                    accessFilter === 'playable' ? 'Filtro: Só Reproduzíveis' : 'Filtro: Todos'
-                  }
+                  label={accessFilter === 'playable' ? 'Filtro: No app' : 'Filtro: Todos'}
                   focusKey="tv-filter-toggle"
                   active={accessFilter === 'playable'}
                   onSelect={() =>
@@ -366,9 +475,10 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
               </div>
             )}
 
-            <div className="mt-4 border-t border-vito-cyan/20 pt-4">
+            <div className="mt-4 border-t border-[rgba(148,184,232,0.12)] pt-4">
               <TvNavButton
-                label="Sair TV"
+                label="Sair do modo TV"
+                icon={<TvIcon className="h-5 w-5 shrink-0" />}
                 focusKey="tv-exit-mode"
                 active={false}
                 onSelect={onExitTvMode}
@@ -378,64 +488,73 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
         </aside>
 
         <main className="relative min-w-0 flex-1">
-          <div className="vito-watermark" aria-hidden="true">
-            {headerTitle}
-          </div>
-
           <header className="vito-section-header relative z-10 mb-6 flex items-end justify-between gap-4">
             <div>
-              <span className="vito-kicker mb-2">D-PAD • CH+ / CH- TROCA RÁPIDA</span>
-              <h1 className="vito-display-title text-4xl text-vito-ice">{headerTitle}</h1>
-              <p className="mt-2 font-mono text-sm text-slate-300">
-                Setas e OK para navegar. CH-/CH+ ou PageUp/PageDown trocam o canal ativo.
+              <h1 className="vito-display-title text-4xl text-white">{headerTitle}</h1>
+              <p className="mt-1.5 text-sm text-[#8ea7c7]">
+                Use as setas e OK para navegar. CH- e CH+ trocam o canal ao vivo.
               </p>
-            </div>
-            <div className="text-right font-mono text-xs text-slate-300">
-              <div>
-                Reproduzíveis: <strong className="text-vito-cyan">{playableCount.toLocaleString('pt-BR')}</strong>
-              </div>
-              <div>
-                Total Catalogado: <strong className="text-white">{totalCatalogCount.toLocaleString('pt-BR')}</strong>
-              </div>
             </div>
           </header>
 
           <div className="relative z-10">{videoStage}</div>
 
           {workspaceTab === 'home' && (
-            <div className="relative z-10 space-y-8">
+            <div className="relative z-10 space-y-9">
               {homeFeatured && (
-                <section className="vito-hero border border-vito-cyan/35 p-6">
-                  <span className="vito-kicker vito-kicker--accent">DESTAQUE • 10-FOOT</span>
-                  <h2 className="vito-display-title mt-3 text-5xl text-white">
-                    {homeFeatured.title}
-                  </h2>
-                  <p className="mt-2 font-mono text-sm text-slate-200">
-                    {homeFeatured.category} • Reproduzível diretamente no app via HTTPS
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-4">
-                    <TvNavButton
-                      label="▶ Assistir Agora"
-                      focusKey="tv-hero-play"
-                      active
-                      autoWidth
-                      onSelect={() => rememberFocusAndRun(() => onPlayItem(homeFeatured))}
-                    />
-                    <TvNavButton
-                      label="Explorar Addons"
-                      focusKey="tv-hero-addons"
-                      active={false}
-                      autoWidth
-                      onSelect={() => onSelectWorkspaceTab('addons')}
-                    />
+                <section className="vito-hero flex items-center justify-between gap-8 p-8">
+                  <div className="min-w-0 max-w-2xl">
+                    <span className="inline-flex items-center gap-2 rounded-full bg-[#122340] px-3 py-1 text-xs font-semibold text-[#e6f3ff]">
+                      {homeFeatured.kind === 'live' && (
+                        <span className="vito-live-dot" aria-hidden="true" />
+                      )}
+                      <span>Destaque ao vivo</span>
+                    </span>
+                    <h2 className="vito-display-title mt-4 text-5xl text-white">
+                      {homeFeatured.title}
+                    </h2>
+                    <p className="mt-3 text-base text-[#b9cde6]">
+                      {homeFeatured.category} • Reprodução direta em HTTPS no aplicativo
+                    </p>
+                    <div className="mt-6 flex flex-wrap gap-4">
+                      <TvNavButton
+                        label="Assistir agora"
+                        icon={<PlayIcon className="h-4 w-4" />}
+                        focusKey="tv-hero-play"
+                        active
+                        autoWidth
+                        onSelect={() => rememberFocusAndRun(() => onPlayItem(homeFeatured))}
+                      />
+                      <TvNavButton
+                        label="Explorar addons"
+                        focusKey="tv-hero-addons"
+                        active={false}
+                        autoWidth
+                        onSelect={() => onSelectWorkspaceTab('addons')}
+                      />
+                    </div>
                   </div>
+                  {homeFeatured.logoUrl && !isImageBlocked(homeFeatured.logoUrl) && (
+                    <div className="vito-logo-plate hidden h-32 w-56 shrink-0 !rounded-2xl !p-4 lg:flex">
+                      <img
+                        src={homeFeatured.logoUrl}
+                        alt=""
+                        referrerPolicy="no-referrer"
+                        onError={() => {
+                          recordImageFailure(homeFeatured.logoUrl);
+                          setHeroImgFailureTick((tick) => tick + 1);
+                        }}
+                        className="max-h-full max-w-full object-contain"
+                      />
+                    </div>
+                  )}
                 </section>
               )}
 
               {continueWatching.length > 0 && (
                 <section>
-                  <h2 className="mb-3 font-display text-3xl uppercase text-white">
-                    Continuar Assistindo
+                  <h2 className="mb-4 font-heading text-2xl font-semibold text-white">
+                    Continuar assistindo
                   </h2>
                   <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
                     {continueWatching.slice(0, 6).map((entry) => (
@@ -450,15 +569,23 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
               )}
 
               {[
-                { title: 'TV ao Vivo Brasil', key: 'live', items: homeLiveRail.slice(0, 6) },
-                { title: 'Filmes', key: 'movies', items: homeMoviesRail.slice(0, 6) },
-                { title: 'Séries', key: 'series', items: homeSeriesRail.slice(0, 6) },
-                { title: 'Anime', key: 'anime', items: homeAnimeRail.slice(0, 6) },
+                { title: 'TV ao vivo Brasil', key: 'live', items: homeLiveRail.slice(0, 6), poster: false },
+                { title: 'Filmes', key: 'movies', items: homeMoviesRail.slice(0, 6), poster: true },
+                { title: 'Séries', key: 'series', items: homeSeriesRail.slice(0, 6), poster: true },
+                { title: 'Anime', key: 'anime', items: homeAnimeRail.slice(0, 6), poster: true },
               ].map((rail) =>
                 rail.items.length > 0 ? (
                   <section key={rail.key}>
-                    <h2 className="mb-3 font-display text-3xl uppercase text-white">{rail.title}</h2>
-                    <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
+                    <h2 className="mb-4 font-heading text-2xl font-semibold text-white">
+                      {rail.title}
+                    </h2>
+                    <div
+                      className={
+                        rail.poster
+                          ? 'grid grid-cols-3 gap-5 xl:grid-cols-6'
+                          : 'grid grid-cols-2 gap-5 lg:grid-cols-3'
+                      }
+                    >
                       {rail.items.map((item) => (
                         <TvMediaCard
                           key={item.id}
@@ -486,20 +613,37 @@ export const Tv10FootShell: React.FC<Tv10FootShellProps> = ({
             <div className="relative z-10">
               {workspaceTab === 'playlists' && playlistPanel}
 
-              <div className="grid grid-cols-2 gap-5 lg:grid-cols-3">
-                {visibleItems.map((item) => (
-                  <TvMediaCard
-                    key={item.id}
-                    focusKey={`tv-ch-${item.id}`}
-                    item={item}
-                    isActive={
-                      item.id === activeItemId ||
-                      (activeChannelId !== null && item.channel?.channelId === activeChannelId)
-                    }
-                    onSelect={(it) => rememberFocusAndRun(() => onPlayItem(it))}
-                  />
-                ))}
-              </div>
+              {visibleItems.length === 0 ? (
+                <div className="vito-surface-block p-10 text-center">
+                  <p className="font-heading text-2xl font-semibold text-white">
+                    Nenhum item encontrado nesta seção
+                  </p>
+                  <p className="mt-2 text-base text-[#9cb4d4]">
+                    Ajuste o filtro ou explore outra categoria pelo menu lateral.
+                  </p>
+                </div>
+              ) : (
+                <div
+                  className={
+                    visibleItems.every((it) => it.kind !== 'live')
+                      ? 'grid grid-cols-3 gap-5 xl:grid-cols-5'
+                      : 'grid grid-cols-2 gap-5 lg:grid-cols-3'
+                  }
+                >
+                  {visibleItems.map((item) => (
+                    <TvMediaCard
+                      key={item.id}
+                      focusKey={`tv-ch-${item.id}`}
+                      item={item}
+                      isActive={
+                        item.id === activeItemId ||
+                        (activeChannelId !== null && item.channel?.channelId === activeChannelId)
+                      }
+                      onSelect={(it) => rememberFocusAndRun(() => onPlayItem(it))}
+                    />
+                  ))}
+                </div>
+              )}
 
               {items.length > tvLimit && (
                 <div className="mt-6">

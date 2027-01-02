@@ -1,10 +1,11 @@
 import React, { useState } from 'react';
 import {
-  parseUserM3uPlaylist,
   isPrivateOrLoopbackHost,
+  parseUserM3uPlaylist,
   type PrivatePlaylistRecord,
 } from '../../../../packages/core/src/index.js';
 import { R04_SAMPLE_M3U_CONTENT, R04_SAMPLE_M3U_NAME } from '../fixtures/r04LocalFixture.js';
+import { CloseIcon } from './SectionIcons.js';
 
 interface PlaylistManagerPanelProps {
   readonly playlists: readonly PrivatePlaylistRecord[];
@@ -77,7 +78,8 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
     setRemoteUrl('');
     setFeedback({
       kind: 'ok',
-      text: `Playlist "${cleanName}" salva localmente com ${parsed.accepted.length} canais HTTPS.` +
+      text:
+        `Playlist "${cleanName}" salva localmente com ${parsed.accepted.length} canais HTTPS.` +
         (parsed.rejectedInsecureCount > 0
           ? ` (${parsed.rejectedInsecureCount} entradas HTTP ignoradas por segurança.)`
           : ''),
@@ -91,7 +93,10 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
       if (file.size > 2_000_000) throw new Error('Playlist excede o limite de 2 MB.');
       const text = await new Promise<string>((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = () => typeof reader.result === 'string' ? resolve(reader.result) : reject(new Error('Arquivo M3U inválido.'));
+        reader.onload = () =>
+          typeof reader.result === 'string'
+            ? resolve(reader.result)
+            : reject(new Error('Arquivo M3U inválido.'));
         reader.onerror = () => reject(new Error('Falha ao ler arquivo.'));
         reader.readAsText(file);
       });
@@ -109,9 +114,19 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
     let parsedUrl: URL;
     try {
       parsedUrl = new URL(url);
-      if (parsedUrl.protocol !== 'https:' || parsedUrl.username || parsedUrl.password || isPrivateOrLoopbackHost(parsedUrl.hostname)) throw new Error('blocked');
+      if (
+        parsedUrl.protocol !== 'https:' ||
+        parsedUrl.username ||
+        parsedUrl.password ||
+        isPrivateOrLoopbackHost(parsedUrl.hostname)
+      ) {
+        throw new Error('blocked');
+      }
     } catch {
-      setFeedback({ kind: 'err', text: 'Use uma URL HTTPS pública, sem credenciais ou endereços de rede local.' });
+      setFeedback({
+        kind: 'err',
+        text: 'Use uma URL HTTPS pública, sem credenciais ou endereços de rede local.',
+      });
       return;
     }
     setBusy(true);
@@ -130,7 +145,7 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
     } catch {
       setFeedback({
         kind: 'err',
-        text: 'Falha de rede ou bloqueio de CORS ao baixar a URL no navegador. Baixe o arquivo .m3u e importe via "Arquivo" ou "Colar M3U".',
+        text: 'Falha de rede ou bloqueio de CORS ao baixar a URL no navegador. Baixe o arquivo .m3u e importe via "Arquivo" ou "Colar Texto M3U".',
       });
     } finally {
       setBusy(false);
@@ -138,24 +153,25 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
   };
 
   return (
-    <section className="vito-surface-block mb-6 p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-vito-cyan/20 pb-3">
+    <section className="vito-surface-block mb-6 p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(148,184,232,0.12)] pb-4">
         <div>
-          <span className="vito-kicker vito-kicker--accent">ARMAZENAMENTO LOCAL • DISPOSITIVO</span>
-          <h2 className="mt-2 font-heading text-xl font-bold uppercase text-white">
-            Playlists Particulares (M3U / M3U8)
+          <h2 className="font-heading text-xl font-bold tracking-tight text-white">
+            Playlists particulares (M3U / M3U8)
           </h2>
-          <p className="mt-1 font-mono text-xs text-slate-300">
-            Suas listas ficam salvas apenas neste dispositivo e nunca são enviadas ao catálogo integrado.
+          <p className="mt-1 text-xs text-[#9cb4d4]">
+            Suas listas ficam salvas apenas neste dispositivo e não são enviadas ao catálogo público.
           </p>
         </div>
 
         <button
           type="button"
-          onClick={() => finalizeImport(R04_SAMPLE_M3U_NAME, R04_SAMPLE_M3U_CONTENT, 'paste', 'fixture-r04')}
-          className="vito-focus-ring vito-btn-secondary px-3 py-2 text-xs"
+          onClick={() =>
+            finalizeImport(R04_SAMPLE_M3U_NAME, R04_SAMPLE_M3U_CONTENT, 'paste', 'fixture-r04')
+          }
+          className="vito-focus-ring vito-btn-secondary min-h-[38px] px-3.5 text-xs"
         >
-          <span>Carregar Exemplo HTTPS</span>
+          <span>Carregar exemplo HTTPS</span>
         </button>
       </div>
 
@@ -164,21 +180,26 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
           <button
             type="button"
             onClick={() => onSelectPlaylist('all')}
-            className={`vito-focus-ring px-3 py-1.5 font-mono text-xs font-bold uppercase ${
+            className={`vito-focus-ring rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               selectedPlaylistId === 'all'
-                ? 'bg-vito-cyan text-vito-canvas'
-                : 'border border-vito-cyan/30 bg-vito-canvas text-slate-200'
+                ? 'bg-[#0e7cff] text-white'
+                : 'border border-[rgba(148,184,232,0.16)] bg-[#081324] text-[#c7d7eb] hover:bg-[#122340]'
             }`}
           >
             Todas ({playlists.reduce((acc, p) => acc + p.channels.length, 0)})
           </button>
           {playlists.map((pl) => (
-            <div key={pl.id} className="flex items-center border border-vito-cyan/30 bg-vito-canvas">
+            <div
+              key={pl.id}
+              className="flex items-center overflow-hidden rounded-full border border-[rgba(148,184,232,0.16)] bg-[#081324]"
+            >
               <button
                 type="button"
                 onClick={() => onSelectPlaylist(pl.id)}
-                className={`vito-focus-ring px-3 py-1.5 font-mono text-xs font-bold ${
-                  selectedPlaylistId === pl.id ? 'bg-vito-electric text-white' : 'text-slate-200'
+                className={`vito-focus-ring px-3 py-1.5 text-xs font-semibold transition-colors ${
+                  selectedPlaylistId === pl.id
+                    ? 'bg-[#0e7cff] text-white'
+                    : 'text-[#c7d7eb] hover:bg-[#122340]'
                 }`}
               >
                 {pl.name} ({pl.channels.length})
@@ -187,9 +208,9 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
                 type="button"
                 aria-label={`Remover playlist ${pl.name}`}
                 onClick={() => onDeletePlaylist(pl.id)}
-                className="px-2 py-1.5 font-mono text-xs text-vito-accent hover:bg-red-950/60"
+                className="vito-focus-ring px-2.5 py-1.5 text-[#8ea7c7] hover:bg-[#122340] hover:text-white"
               >
-                ✕
+                <CloseIcon className="h-3.5 w-3.5" />
               </button>
             </div>
           ))}
@@ -198,12 +219,14 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
 
       <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <div className="mb-3 flex flex-wrap gap-2">
-            {([
-              ['file', 'Arquivo .m3u/.m3u8'],
-              ['paste', 'Colar Texto M3U'],
-              ['url', 'URL HTTPS'],
-            ] as const).map(([mode, label]) => (
+          <div className="mb-3 inline-flex flex-wrap gap-1 rounded-xl border border-[rgba(148,184,232,0.14)] bg-[#081324] p-1">
+            {(
+              [
+                ['file', 'Arquivo .m3u/.m3u8'],
+                ['paste', 'Colar Texto M3U'],
+                ['url', 'URL HTTPS'],
+              ] as const
+            ).map(([mode, label]) => (
               <button
                 key={mode}
                 type="button"
@@ -211,10 +234,10 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
                   setImportMode(mode);
                   setFeedback(null);
                 }}
-                className={`vito-focus-ring px-3 py-1.5 font-mono text-xs font-bold uppercase ${
+                className={`vito-focus-ring rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
                   importMode === mode
-                    ? 'bg-vito-white text-vito-canvas'
-                    : 'border border-vito-cyan/30 bg-vito-canvas text-slate-300'
+                    ? 'bg-[#0e7cff] text-white'
+                    : 'text-[#9cb4d4] hover:text-white'
                 }`}
               >
                 {label}
@@ -227,11 +250,11 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
             value={playlistName}
             onChange={(e) => setPlaylistName(e.target.value)}
             placeholder="Nome da playlist (opcional, ex.: Minha Operadora)"
-            className="vito-focus-ring mb-3 w-full border border-vito-cyan/40 bg-vito-canvas px-3 py-2 font-mono text-xs text-white placeholder-slate-400"
+            className="vito-focus-ring mb-3 w-full rounded-xl border border-[rgba(148,184,232,0.18)] bg-[#081324] px-3.5 py-2.5 text-sm text-white placeholder-[#7c95b8]"
           />
 
           {importMode === 'file' && (
-            <label className="vito-focus-ring block cursor-pointer border border-dashed border-vito-cyan/50 bg-vito-canvas p-4 text-center font-mono text-xs text-vito-cyan hover:border-vito-cyan">
+            <label className="vito-focus-ring flex cursor-pointer items-center justify-center rounded-xl border border-dashed border-[rgba(56,189,248,0.4)] bg-[#081324] px-4 py-6 text-center text-sm font-medium text-[#38bdf8] transition-colors hover:border-[#38bdf8] hover:bg-[#0e203d]">
               <span>Selecionar arquivo .m3u ou .m3u8 do dispositivo</span>
               <input
                 type="file"
@@ -249,12 +272,12 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
                 value={rawM3u}
                 onChange={(e) => setRawM3u(e.target.value)}
                 placeholder={'#EXTM3U\n#EXTINF:-1 group-title="Notícias" tvg-country="BR" tvg-language="por",Canal Exemplo\nhttps://exemplo.com/live/stream.m3u8'}
-                className="vito-focus-ring w-full border border-vito-cyan/40 bg-vito-canvas p-3 font-mono text-xs text-white placeholder-slate-500"
+                className="vito-focus-ring w-full rounded-xl border border-[rgba(148,184,232,0.18)] bg-[#081324] p-3 font-mono text-xs text-white placeholder-[#6b84a6]"
               />
               <button
                 type="button"
                 onClick={() => finalizeImport(playlistName, rawM3u, 'paste')}
-                className="vito-focus-ring vito-btn-primary mt-2 px-4 py-2 text-xs"
+                className="vito-focus-ring vito-btn-primary mt-2.5 min-h-[40px] px-4 text-xs"
               >
                 <span>Importar Texto M3U</span>
               </button>
@@ -262,19 +285,19 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
           )}
 
           {importMode === 'url' && (
-            <div className="flex flex-wrap gap-2">
+            <div className="flex flex-col gap-2 sm:flex-row">
               <input
                 type="url"
                 value={remoteUrl}
                 onChange={(e) => setRemoteUrl(e.target.value)}
                 placeholder="https://servidor.autorizado/minha-lista.m3u8"
-                className="vito-focus-ring flex-1 border border-vito-cyan/40 bg-vito-canvas px-3 py-2 font-mono text-xs text-white placeholder-slate-400"
+                className="vito-focus-ring flex-1 rounded-xl border border-[rgba(148,184,232,0.18)] bg-[#081324] px-3.5 py-2.5 text-sm text-white placeholder-[#7c95b8]"
               />
               <button
                 type="button"
                 disabled={busy}
                 onClick={handleUrlImport}
-                className="vito-focus-ring vito-btn-primary px-4 py-2 text-xs"
+                className="vito-focus-ring vito-btn-primary min-h-[42px] px-4 text-xs"
               >
                 <span>{busy ? 'Importando...' : 'Importar URL'}</span>
               </button>
@@ -282,19 +305,19 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
           )}
         </div>
 
-        <div className="border border-vito-cyan/25 bg-vito-canvas p-3 font-mono text-xs text-slate-300">
-          <p className="font-bold uppercase text-vito-cyan">Segurança e Privacidade</p>
-          <ul className="mt-2 space-y-1.5 text-[11px] leading-relaxed">
+        <div className="rounded-xl border border-[rgba(148,184,232,0.12)] bg-[#081324] p-4 text-xs text-[#9cb4d4]">
+          <p className="font-heading text-sm font-semibold text-white">Segurança e privacidade</p>
+          <ul className="mt-2 space-y-1.5 leading-relaxed">
             <li>• Apenas streams HTTPS públicos são aceitos (HTTP e hosts locais bloqueados).</li>
-            <li>• Diretivas de cabeçalho arbitrário (#EXTVLCOPT/#EXTHTTP) são ignoradas.</li>
+            <li>• Cabeçalhos arbitrários (#EXTVLCOPT/#EXTHTTP) são ignorados.</li>
             <li>• Nenhum contorno de DRM ou autenticação é realizado.</li>
           </ul>
-          <label className="mt-3 flex items-start gap-2 text-[11px] text-white">
+          <label className="mt-3.5 flex cursor-pointer items-start gap-2.5 rounded-lg border border-[rgba(148,184,232,0.12)] bg-[#0b1629] p-2.5 text-xs text-[#e6f3ff]">
             <input
               type="checkbox"
               checked={authorizedConfirmed}
               onChange={(e) => setAuthorizedConfirmed(e.target.checked)}
-              className="mt-0.5"
+              className="mt-0.5 accent-[#0e7cff]"
             />
             <span>Confirmo possuir autorização de acesso para a playlist importada.</span>
           </label>
@@ -303,10 +326,10 @@ export const PlaylistManagerPanel: React.FC<PlaylistManagerPanelProps> = ({
 
       {feedback && (
         <div
-          className={`mt-3 border-l-4 px-3 py-2 font-mono text-xs ${
+          className={`mt-4 rounded-xl border px-3.5 py-2.5 text-xs font-medium ${
             feedback.kind === 'ok'
-              ? 'border-vito-cyan bg-vito-canvas text-vito-cyan'
-              : 'border-vito-accent bg-red-950/80 text-red-100'
+              ? 'border-[#38bdf8]/35 bg-[#0e2240] text-[#cbe6ff]'
+              : 'border-[rgba(255,46,84,0.35)] bg-[#231422] text-[#ffc0cc]'
           }`}
         >
           {feedback.text}

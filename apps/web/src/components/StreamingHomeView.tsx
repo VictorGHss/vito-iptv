@@ -1,15 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
 import type {
   CatalogItem,
+  CatalogRegionScope,
   ContinueWatchingItem,
 } from '../../../../packages/core/src/index.js';
+import { isImageBlocked, recordImageFailure } from '../utils/imageFallbackCache.js';
 import {
   formatDurationMs,
   getChannelFavoriteKey,
   getKindLabel,
+  getRegionScopeLabel,
   type AppSection,
 } from '../utils/streaming.js';
 import { CompactMediaCard } from './CompactMediaCard.js';
+import { ChevronRightIcon, CloseIcon, GlobeIcon, PlayIcon } from './SectionIcons.js';
 
 export interface HomeMetrics {
   readonly playableCount: number;
@@ -33,6 +37,8 @@ interface StreamingHomeViewProps {
   readonly activeChannelId: string | null;
   readonly favorites: ReadonlySet<string>;
   readonly mobile?: boolean;
+  readonly regionScope?: CatalogRegionScope;
+  readonly onChangeRegionScope?: (scope: CatalogRegionScope) => void;
   readonly onPlayItem: (item: CatalogItem) => void;
   readonly onOpenDetails: (item: CatalogItem) => void;
   readonly onResumeHistory: (entry: ContinueWatchingItem) => void;
@@ -43,12 +49,13 @@ interface StreamingHomeViewProps {
 
 interface ContentRailProps {
   readonly title: string;
-  readonly kicker: string;
+  readonly subtitle?: string;
   readonly items: readonly CatalogItem[];
   readonly activeItemId: string | null;
   readonly activeChannelId: string | null;
   readonly favorites: ReadonlySet<string>;
   readonly mobile: boolean;
+  readonly posterRail?: boolean;
   readonly seeAllSection?: AppSection;
   readonly onPlayItem: (item: CatalogItem) => void;
   readonly onOpenDetails: (item: CatalogItem) => void;
@@ -58,12 +65,13 @@ interface ContentRailProps {
 
 const ContentRail: React.FC<ContentRailProps> = ({
   title,
-  kicker,
+  subtitle,
   items,
   activeItemId,
   activeChannelId,
   favorites,
   mobile,
+  posterRail = false,
   seeAllSection,
   onPlayItem,
   onOpenDetails,
@@ -73,26 +81,29 @@ const ContentRail: React.FC<ContentRailProps> = ({
   if (items.length === 0) return null;
 
   return (
-    <section className="mb-7 min-w-0">
-      <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-vito-cyan/20 pb-2">
-        <div>
-          <span className="vito-kicker !text-[10px]">{kicker}</span>
-          <h2 className="mt-1.5 font-display text-2xl uppercase tracking-wide text-vito-ice sm:text-3xl">
+    <section className="mb-8 min-w-0">
+      <div className="mb-3 flex items-end justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="font-heading text-lg font-semibold tracking-tight text-white sm:text-xl">
             {title}
           </h2>
+          {subtitle && (
+            <p className="mt-0.5 text-xs text-[#8ea7c7]">{subtitle}</p>
+          )}
         </div>
         {seeAllSection && (
           <button
             type="button"
             onClick={() => onNavigateSection(seeAllSection)}
-            className="vito-focus-ring font-mono text-xs font-bold uppercase text-vito-cyan hover:text-white"
+            className="vito-focus-ring inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2 py-1 text-xs font-semibold text-[#38bdf8] transition-colors hover:bg-[#122340] hover:text-white"
           >
-            Ver todos →
+            <span>Ver todos</span>
+            <ChevronRightIcon className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
 
-      <div className="vito-rail flex gap-3 overflow-x-auto pb-3">
+      <div className="vito-rail flex gap-3 overflow-x-auto pb-2.5 sm:gap-3.5">
         {items.map((item) => {
           const isActive =
             item.id === activeItemId ||
@@ -101,7 +112,13 @@ const ContentRail: React.FC<ContentRailProps> = ({
             <div
               key={item.id}
               className={`vito-rail-item shrink-0 ${
-                mobile ? 'w-[215px]' : 'w-[250px] lg:w-[270px]'
+                posterRail
+                  ? mobile
+                    ? 'w-[144px]'
+                    : 'w-[168px] lg:w-[186px]'
+                  : mobile
+                    ? 'w-[210px]'
+                    : 'w-[244px] lg:w-[260px]'
               }`}
             >
               <CompactMediaCard
@@ -136,6 +153,8 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
   activeChannelId,
   favorites,
   mobile = false,
+  regionScope,
+  onChangeRegionScope,
   onPlayItem,
   onOpenDetails,
   onResumeHistory,
@@ -143,172 +162,174 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
   onToggleFavorite,
   onNavigateSection,
 }) => {
+  const [, setHeroLogoFailureTick] = useState(0);
+
+  const heroLogo = heroItem?.logoUrl ?? null;
+  const showHeroLogo = Boolean(heroLogo) && !isImageBlocked(heroLogo);
+
   return (
     <div className="min-w-0">
-      {/* Diagonal Persona Hero Spotlight */}
-      <section className="vito-hero relative mb-6 overflow-hidden border border-vito-cyan/35 p-5 sm:p-7">
-        <div className="vito-hero__halftone" aria-hidden="true" />
-        <div className="vito-hero__slash" aria-hidden="true" />
-
-        <div className="relative z-10 max-w-2xl">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="vito-kicker vito-kicker--accent">
-              {heroItem ? 'DESTAQUE REPRODUZÍVEL' : 'VITO STREAMING'}
-            </span>
-            {heroItem?.channel?.epg?.available && (
-              <span className="border border-vito-cyan/40 bg-vito-canvas/85 px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vito-cyan">
-                EPG ATIVO ({heroItem.channel.epg.guidesCount})
+      {/* Hero limpo estilo streaming moderno */}
+      <section className="vito-hero relative mb-7 overflow-hidden p-4 sm:p-7 lg:p-8">
+        <div className="relative z-10 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <div className="min-w-0 max-w-2xl">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-[#122340] px-2.5 py-1 text-xs font-semibold text-[#e6f3ff] ring-1 ring-[rgba(56,189,248,0.28)]">
+                {heroItem?.isPlayableInApp && heroItem.kind === 'live' && (
+                  <span className="vito-live-dot" aria-hidden="true" />
+                )}
+                <span>
+                  {heroItem
+                    ? heroItem.kind === 'live'
+                      ? 'Destaque ao vivo'
+                      : `Destaque • ${getKindLabel(heroItem.kind)}`
+                    : 'Vito IPTV'}
+                </span>
               </span>
-            )}
-          </div>
 
-          <h1 className="vito-display-title mt-3 text-4xl text-white sm:text-5xl lg:text-6xl">
-            {heroItem ? heroItem.title : 'Vito IPTV'}
-          </h1>
+              {regionScope && onChangeRegionScope && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    const order: CatalogRegionScope[] = ['br_pt', 'international', 'all'];
+                    const next = order[(order.indexOf(regionScope) + 1) % order.length];
+                    onChangeRegionScope(next);
+                  }}
+                  className="vito-focus-ring inline-flex items-center gap-1.5 rounded-full border border-[rgba(148,184,232,0.18)] bg-[#081324] px-2.5 py-1 text-xs font-medium text-[#b9cde6] hover:text-white"
+                >
+                  <GlobeIcon className="h-3.5 w-3.5 text-[#38bdf8]" />
+                  <span>{getRegionScopeLabel(regionScope)}</span>
+                </button>
+              )}
+            </div>
 
-          <p className="mt-3 max-w-xl font-sans text-sm leading-relaxed text-slate-200 sm:text-base">
-            {heroItem
-              ? `${heroItem.category}${heroItem.country ? ` • ${heroItem.country}` : ''} — transmissão HTTPS autorizada pronta para reprodução imediata no app, além de catálogo de filmes, séries, anime e addons compatíveis.`
-              : 'Assista canais ao vivo autorizados em HTTPS, importe playlists particulares M3U e conecte addons compatíveis com o protocolo Stremio.'}
-          </p>
+            <h1 className="vito-display-title mt-3 text-3xl text-white sm:text-4xl lg:text-5xl">
+              {heroItem ? heroItem.title : 'Vito IPTV'}
+            </h1>
 
-          <div className="mt-5 flex flex-wrap items-center gap-3">
-            {heroItem && (
+            <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#b9cde6] sm:text-base">
+              {heroItem
+                ? `${heroItem.category}${heroItem.country ? ` • ${heroItem.country}` : ''} — transmissão HTTPS pronta para assistir no app, junto com filmes, séries, anime e listas particulares.`
+                : 'Canais ao vivo autorizados em HTTPS, playlists particulares M3U e catálogo sob demanda em um só lugar.'}
+            </p>
+
+            <div className="mt-5 flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+              {heroItem && (
+                <button
+                  type="button"
+                  onClick={() => onPlayItem(heroItem)}
+                  className="vito-focus-ring vito-btn-primary min-h-[42px] whitespace-nowrap px-3.5 text-[13px] sm:min-h-[44px] sm:px-5 sm:text-sm"
+                >
+                  <PlayIcon className="h-3.5 w-3.5 shrink-0" />
+                  <span>Assistir agora</span>
+                </button>
+              )}
               <button
                 type="button"
-                onClick={() => onPlayItem(heroItem)}
-                className="vito-focus-ring vito-btn-primary min-h-[44px] px-5 py-2.5 text-xs sm:text-sm"
+                onClick={() => onNavigateSection('live')}
+                className="vito-focus-ring vito-btn-secondary min-h-[42px] whitespace-nowrap px-3 text-[13px] sm:min-h-[44px] sm:px-4 sm:text-sm"
               >
-                <span>▶ Assistir Agora</span>
+                <span>TV ao vivo</span>
               </button>
-            )}
-            <button
-              type="button"
-              onClick={() => onNavigateSection('addons')}
-              className="vito-focus-ring vito-btn-secondary min-h-[44px] px-5 py-2.5 text-xs sm:text-sm"
-            >
-              <span>Explorar Addons</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigateSection('live')}
-              className="vito-focus-ring font-mono text-xs font-bold uppercase text-vito-cyan underline-offset-4 hover:text-white hover:underline"
-            >
-              Ver TV ao Vivo →
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Honest Metrics Strip */}
-      <section
-        aria-label="Métricas do catálogo"
-        className="mb-7 grid grid-cols-2 gap-3 lg:grid-cols-4"
-      >
-        <div className="vito-stat-card p-3.5">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-vito-cyan">
-            Reproduzíveis no App
-          </span>
-          <div className="mt-1 font-display text-3xl text-white">
-            {metrics.playableCount.toLocaleString('pt-BR')}
-          </div>
-          <p className="mt-0.5 font-mono text-[10px] text-slate-300">
-            Streams HTTPS ativos / listas / addons
-          </p>
-        </div>
-
-        <div className="vito-stat-card p-3.5">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-slate-300">
-            Total Catalogado
-          </span>
-          <div className="mt-1 font-display text-3xl text-white">
-            {metrics.totalCatalogCount.toLocaleString('pt-BR')}
-          </div>
-          <p className="mt-0.5 font-mono text-[10px] text-slate-300">
-            Metadados (inclui portais e assinaturas)
-          </p>
-        </div>
-
-        <div className="vito-stat-card p-3.5">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-vito-cyan">
-            EPG
-          </span>
-          <div className="mt-1 font-display text-3xl text-white">
-            {metrics.epgCount.toLocaleString('pt-BR')}
-          </div>
-          <p className="mt-0.5 font-mono text-[10px] text-slate-300">
-            Canais com guia de programação
-          </p>
-        </div>
-
-        <div className="vito-stat-card p-3.5">
-          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-vito-accent">
-            Addons
-          </span>
-          <div className="mt-1 font-display text-3xl text-white">{metrics.activeAddonsCount}</div>
-          <p className="mt-0.5 font-mono text-[10px] text-slate-300">
-            {metrics.activeAddonsCount > 0 ? 'Fontes ativas conectadas' : 'Pronto para conectar'}
-          </p>
-        </div>
-      </section>
-
-      {/* Continuar Assistindo Rail */}
-      {continueWatching.length > 0 && (
-        <section className="mb-7 min-w-0">
-          <div className="mb-3 flex flex-wrap items-end justify-between gap-2 border-b border-vito-cyan/20 pb-2">
-            <div>
-              <span className="vito-kicker vito-kicker--accent !text-[10px]">RETOMAR AGORA</span>
-              <h2 className="mt-1.5 font-display text-2xl uppercase tracking-wide text-vito-ice sm:text-3xl">
-                Continuar Assistindo
-              </h2>
+              <button
+                type="button"
+                onClick={() => onNavigateSection('addons')}
+                className="vito-focus-ring whitespace-nowrap rounded-xl px-2 py-2 text-[13px] font-medium text-[#38bdf8] transition-colors hover:bg-[#122340] hover:text-white sm:px-3 sm:text-sm"
+              >
+                Addons
+              </button>
             </div>
+
+            {/* Resumo sutil e honesto sem poluir com cards administrativos */}
+            <p className="mt-4 text-xs text-[#8ea7c7]">
+              {metrics.playableCount.toLocaleString('pt-BR')} reproduzíveis no app
+              {' • '}
+              {metrics.totalCatalogCount.toLocaleString('pt-BR')} catalogados
+              {metrics.epgCount > 0
+                ? ` • ${metrics.epgCount.toLocaleString('pt-BR')} com EPG`
+                : ''}
+            </p>
+          </div>
+
+          {showHeroLogo && heroLogo && (
+            <div className="hidden shrink-0 sm:flex">
+              <div className="vito-logo-plate h-28 w-44 !rounded-2xl !p-4 lg:h-32 lg:w-52">
+                <img
+                  src={heroLogo}
+                  alt={heroItem?.title ?? ''}
+                  referrerPolicy="no-referrer"
+                  onError={() => {
+                    recordImageFailure(heroLogo);
+                    setHeroLogoFailureTick((tick) => tick + 1);
+                  }}
+                  className="max-h-full max-w-full object-contain"
+                />
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* Continuar Assistindo */}
+      {continueWatching.length > 0 && (
+        <section className="mb-8 min-w-0">
+          <div className="mb-3 flex items-end justify-between gap-3">
+            <h2 className="font-heading text-lg font-semibold tracking-tight text-white sm:text-xl">
+              Continuar assistindo
+            </h2>
             <button
               type="button"
               onClick={() => onNavigateSection('history')}
-              className="vito-focus-ring font-mono text-xs font-bold uppercase text-vito-cyan hover:text-white"
+              className="vito-focus-ring inline-flex shrink-0 items-center gap-0.5 rounded-lg px-2 py-1 text-xs font-semibold text-[#38bdf8] transition-colors hover:bg-[#122340] hover:text-white"
             >
-              Ver histórico →
+              <span>Histórico</span>
+              <ChevronRightIcon className="h-3.5 w-3.5" />
             </button>
           </div>
 
-          <div className="vito-rail flex gap-3 overflow-x-auto pb-3">
+          <div className="vito-rail flex gap-3 overflow-x-auto pb-2.5 sm:gap-3.5">
             {continueWatching.map((entry) => (
               <article
                 key={entry.id}
-                className={`vito-rail-item vito-card flex shrink-0 flex-col p-3 ${
-                  mobile ? 'w-[240px]' : 'w-[280px]'
+                className={`vito-rail-item vito-card flex shrink-0 flex-col p-3.5 ${
+                  mobile ? 'w-[228px]' : 'w-[264px]'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
-                  <span className="vito-kicker !px-2 !py-0.5 !text-[10px]">
-                    {entry.isLive ? 'AO VIVO' : `${getKindLabel(entry.kind)} • ${entry.progressPercent}%`}
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-[#122340] px-2 py-0.5 text-[10px] font-semibold text-[#cfe3fc]">
+                    {entry.isLive && <span className="vito-live-dot" aria-hidden="true" />}
+                    <span>
+                      {entry.isLive
+                        ? 'Ao vivo'
+                        : `${getKindLabel(entry.kind)} • ${entry.progressPercent}%`}
+                    </span>
                   </span>
                   <button
                     type="button"
-                    aria-label={`Remover ${entry.title} de Continuar Assistindo`}
+                    aria-label={`Remover ${entry.title} de Continuar assistindo`}
                     onClick={() => onRemoveHistory(entry.id)}
-                    className="px-1 font-mono text-xs text-slate-400 hover:text-vito-accent"
+                    className="vito-focus-ring rounded-lg p-1 text-[#7c95b8] transition-colors hover:bg-[#122340] hover:text-white"
                   >
-                    ✕
+                    <CloseIcon className="h-3.5 w-3.5" />
                   </button>
                 </div>
 
-                <h3 className="mt-2 line-clamp-1 font-heading text-sm font-bold text-white">
-                  {entry.seriesTitle ? `${entry.seriesTitle}` : entry.title}
+                <h3 className="mt-2.5 line-clamp-1 font-heading text-sm font-semibold text-white">
+                  {entry.seriesTitle ? entry.seriesTitle : entry.title}
                 </h3>
-                <p className="mt-0.5 line-clamp-1 font-mono text-[11px] text-slate-300">
+                <p className="mt-0.5 line-clamp-1 text-xs text-[#8ea7c7]">
                   {entry.episodeLabel
                     ? `${entry.episodeLabel} • ${entry.title}`
                     : entry.isLive
-                      ? 'Retomar canal ao vivo'
+                      ? 'Canal recente'
                       : `${formatDurationMs(entry.positionMs)}${
                           entry.durationMs ? ` / ${formatDurationMs(entry.durationMs)}` : ''
                         }`}
                 </p>
 
-                <div className="mt-2.5 h-1.5 w-full overflow-hidden bg-vito-canvas">
+                <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[rgba(148,184,232,0.18)]">
                   <div
-                    className="h-full bg-vito-accent"
+                    className="h-full rounded-full bg-[#ff2e54]"
                     style={{ width: `${entry.isLive ? 100 : entry.progressPercent}%` }}
                   />
                 </div>
@@ -318,6 +339,7 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
                   onClick={() => onResumeHistory(entry)}
                   className="vito-focus-ring vito-btn-primary mt-3 min-h-[38px] w-full text-xs"
                 >
+                  <PlayIcon className="h-3 w-3" />
                   <span>{entry.isLive ? 'Sintonizar' : 'Retomar'}</span>
                 </button>
               </article>
@@ -326,10 +348,10 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
         </section>
       )}
 
-      {/* Horizontal Persona Rails */}
+      {/* Trilhos horizontais */}
       <ContentRail
-        title="TV ao Vivo Brasil"
-        kicker="SINAIS ABERTOS & PÚBLICOS"
+        title="TV ao vivo Brasil"
+        subtitle="Canais abertos, públicos e regionais com sinal HTTPS"
         items={liveBrazilRail}
         activeItemId={activeItemId}
         activeChannelId={activeChannelId}
@@ -344,12 +366,12 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
 
       <ContentRail
         title="Filmes"
-        kicker="CANAIS & ADDONS"
         items={moviesRail}
         activeItemId={activeItemId}
         activeChannelId={activeChannelId}
         favorites={favorites}
         mobile={mobile}
+        posterRail
         seeAllSection="movies"
         onPlayItem={onPlayItem}
         onOpenDetails={onOpenDetails}
@@ -359,12 +381,12 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
 
       <ContentRail
         title="Séries"
-        kicker="TEMPORADAS & CANAIS"
         items={seriesRail}
         activeItemId={activeItemId}
         activeChannelId={activeChannelId}
         favorites={favorites}
         mobile={mobile}
+        posterRail
         seeAllSection="series"
         onPlayItem={onPlayItem}
         onOpenDetails={onOpenDetails}
@@ -374,12 +396,12 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
 
       <ContentRail
         title="Anime"
-        kicker="ANIMAÇÃO & ADDONS"
         items={animeRail}
         activeItemId={activeItemId}
         activeChannelId={activeChannelId}
         favorites={favorites}
         mobile={mobile}
+        posterRail
         seeAllSection="anime"
         onPlayItem={onPlayItem}
         onOpenDetails={onOpenDetails}
@@ -389,7 +411,6 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
 
       <ContentRail
         title="Esportes & FAST"
-        kicker="TRANSMISSÕES LINEARES"
         items={sportsFastRail}
         activeItemId={activeItemId}
         activeChannelId={activeChannelId}
@@ -404,7 +425,6 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
 
       <ContentRail
         title="Documentários & Música"
-        kicker="CULTURA & SOM"
         items={docsMusicRail}
         activeItemId={activeItemId}
         activeChannelId={activeChannelId}
@@ -419,13 +439,13 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
 
       {addonRail.length > 0 ? (
         <ContentRail
-          title="Catálogos de Addons"
-          kicker="PROTOCOLO STREMIO • HTTPS"
+          title="Catálogos de addons"
           items={addonRail}
           activeItemId={activeItemId}
           activeChannelId={activeChannelId}
           favorites={favorites}
           mobile={mobile}
+          posterRail
           seeAllSection="addons"
           onPlayItem={onPlayItem}
           onOpenDetails={onOpenDetails}
@@ -433,24 +453,22 @@ export const StreamingHomeView: React.FC<StreamingHomeViewProps> = ({
           onNavigateSection={onNavigateSection}
         />
       ) : (
-        <section className="vito-surface-block mb-6 flex flex-wrap items-center justify-between gap-4 p-5">
+        <section className="vito-surface-block mb-6 flex flex-col items-start justify-between gap-4 p-5 sm:flex-row sm:items-center">
           <div className="max-w-xl">
-            <span className="vito-kicker !text-[10px]">EXPANSÃO MODULAR</span>
-            <h2 className="mt-2 font-heading text-xl font-bold text-white">
-              Conecte Addons de Filmes, Séries e Anime
+            <h2 className="font-heading text-lg font-semibold text-white">
+              Amplie com addons de filmes, séries e anime
             </h2>
-            <p className="mt-1 font-sans text-sm text-slate-300">
-              Suporte estrutural ao protocolo HTTP JSON de addons (Stremio) com validação HTTPS,
-              anti-SSRF e bloqueio de P2P. Ative o catálogo QA de exemplo ou instale seu addon
-              autorizado.
+            <p className="mt-1 text-sm leading-relaxed text-[#9cb4d4]">
+              Conecte fontes compatíveis via HTTPS (protocolo Stremio) ou ative o catálogo de
+              demonstração na área de Addons.
             </p>
           </div>
           <button
             type="button"
             onClick={() => onNavigateSection('addons')}
-            className="vito-focus-ring vito-btn-primary min-h-[42px] px-4 py-2 text-xs"
+            className="vito-focus-ring vito-btn-secondary min-h-[42px] shrink-0 px-4 text-xs sm:text-sm"
           >
-            <span>Gerenciar Addons</span>
+            <span>Gerenciar addons</span>
           </button>
         </section>
       )}

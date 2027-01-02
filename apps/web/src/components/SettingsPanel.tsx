@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
+import type { CatalogRegionScope } from '../../../../packages/core/src/index.js';
 import type { DeviceCapabilities } from '../../../../packages/platform-ports/src/index.js';
+import { ChevronDownIcon, GlobeIcon, TvIcon } from './SectionIcons.js';
 
 interface SettingsPanelProps {
   readonly capabilities: DeviceCapabilities | null;
@@ -9,12 +11,20 @@ interface SettingsPanelProps {
   readonly totalCatalogCount: number;
   readonly historyCount: number;
   readonly favoritesCount: number;
+  readonly regionScope?: CatalogRegionScope;
+  readonly onChangeRegionScope?: (scope: CatalogRegionScope) => void;
   readonly onToggleManualTv: () => void;
   readonly onToggleManualLowRam: () => void;
   readonly onClearHistory: () => void;
   readonly onClearFavorites: () => void;
   readonly onOpenLab: () => void;
 }
+
+const REGION_OPTIONS: readonly { id: CatalogRegionScope; label: string; desc: string }[] = [
+  { id: 'br_pt', label: 'Brasil / PT', desc: 'Prioriza canais brasileiros e em português' },
+  { id: 'international', label: 'Internacional', desc: 'Destaca emissoras globais fora do Brasil' },
+  { id: 'all', label: 'Todos', desc: 'Exibe todo o catálogo sem filtro regional' },
+];
 
 export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   capabilities,
@@ -24,6 +34,8 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   totalCatalogCount,
   historyCount,
   favoritesCount,
+  regionScope,
+  onChangeRegionScope,
   onToggleManualTv,
   onToggleManualLowRam,
   onClearHistory,
@@ -35,29 +47,72 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
   const [notice, setNotice] = useState<string | null>(null);
 
   return (
-    <div className="space-y-6">
-      <section className="vito-surface-block p-5">
-        <span className="vito-kicker vito-kicker--accent">PREFERÊNCIAS LOCAIS</span>
-        <h2 className="mt-2 font-heading text-2xl font-bold uppercase text-white">
+    <div className="space-y-5">
+      <section className="vito-surface-block p-5 sm:p-6">
+        <h2 className="font-heading text-2xl font-bold tracking-tight text-white">
           Configurações do Aplicativo
         </h2>
+        <p className="mt-1 text-sm text-[#9cb4d4]">
+          Preferências salvas apenas neste dispositivo.
+        </p>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+          {/* Região (opcional — aparece quando integrado pelo App) */}
+          {regionScope && onChangeRegionScope && (
+            <div className="rounded-xl border border-[rgba(148,184,232,0.12)] bg-[#081324] p-4 md:col-span-2">
+              <div className="flex items-center gap-2">
+                <GlobeIcon className="h-4 w-4 text-[#38bdf8]" />
+                <h3 className="font-heading text-base font-semibold text-white">
+                  Preferência regional do catálogo
+                </h3>
+              </div>
+              <p className="mt-1 text-xs text-[#9cb4d4]">
+                Define a ordem e o escopo padrão exibidos na Home e na TV ao Vivo.
+              </p>
+              <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
+                {REGION_OPTIONS.map((opt) => {
+                  const selected = regionScope === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => {
+                        onChangeRegionScope(opt.id);
+                        setNotice(`Escopo regional alterado para ${opt.label}.`);
+                      }}
+                      className={`vito-focus-ring rounded-xl border p-3 text-left transition-colors ${
+                        selected
+                          ? 'border-[#38bdf8]/55 bg-[#0e7cff]/20 text-white'
+                          : 'border-[rgba(148,184,232,0.12)] bg-[#0b1629] text-[#c7d7eb] hover:bg-[#122340]'
+                      }`}
+                    >
+                      <div className="text-sm font-semibold">{opt.label}</div>
+                      <div className="mt-0.5 text-xs text-[#8ea7c7]">{opt.desc}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Modo TV */}
-          <div className="border border-vito-cyan/25 bg-vito-canvas p-4">
-            <h3 className="font-heading text-base font-bold text-white">Modo TV (10-Foot)</h3>
-            <p className="mt-1 font-sans text-xs leading-relaxed text-slate-300">
-              Ativa layout com overscan de 5%, alvos grandes e navegação espacial D-pad para TV
-              Boxes, Smart TVs e controle remoto.
+          <div className="rounded-xl border border-[rgba(148,184,232,0.12)] bg-[#081324] p-4">
+            <div className="flex items-center gap-2">
+              <TvIcon className="h-4 w-4 text-[#38bdf8]" />
+              <h3 className="font-heading text-base font-semibold text-white">Modo TV (10-Foot)</h3>
+            </div>
+            <p className="mt-1.5 text-xs leading-relaxed text-[#9cb4d4]">
+              Ativa layout com overscan de 5%, alvos maiores e navegação D-pad para TV Boxes, Smart
+              TVs e controle remoto.
             </p>
-            <p className="mt-2 font-mono text-[11px] text-vito-cyan">
-              Status atual:{' '}
-              {capabilities?.formFactor === 'tv' ? 'Modo TV ativo' : 'Desktop / Mobile'}
+            <p className="mt-2 text-xs font-medium text-[#38bdf8]">
+              {capabilities?.formFactor === 'tv' ? 'Modo TV ativo' : 'Modo Desktop / Mobile'}
             </p>
             <button
               type="button"
               onClick={onToggleManualTv}
-              className="vito-focus-ring vito-btn-primary mt-3 min-h-[40px] px-4 py-2 text-xs"
+              className="vito-focus-ring vito-btn-primary mt-3 min-h-[40px] px-4 text-xs"
             >
               <span>
                 {capabilities?.manualTvModeEnabled ? 'Desativar Modo TV' : 'Ativar Modo TV'}
@@ -66,157 +121,196 @@ export const SettingsPanel: React.FC<SettingsPanelProps> = ({
           </div>
 
           {/* Low-RAM */}
-          <div className="border border-vito-cyan/25 bg-vito-canvas p-4">
-            <h3 className="font-heading text-base font-bold text-white">
-              Perfil Low-RAM &amp; Animações Reduzidas
+          <div className="rounded-xl border border-[rgba(148,184,232,0.12)] bg-[#081324] p-4">
+            <h3 className="font-heading text-base font-semibold text-white">
+              Economia de memória e animações
             </h3>
-            <p className="mt-1 font-sans text-xs leading-relaxed text-slate-300">
-              Desativa transições de onda, partículas e reduz buffers do player HLS.js para menor
-              uso de memória e GPU.
+            <p className="mt-1.5 text-xs leading-relaxed text-[#9cb4d4]">
+              Reduz transições visuais e buffers do player HLS para melhorar fluidez em celulares
+              modestos e TV Boxes de baixa RAM.
             </p>
-            <p className="mt-2 font-mono text-[11px] text-vito-cyan">
-              Detecção de hardware: {capabilities?.isLowRamDevice ? 'Low-RAM' : 'Padrão'} • Efetivo:{' '}
-              {isLowRamEffective ? 'Ativo' : 'Desativado'}
+            <p className="mt-2 text-xs font-medium text-[#38bdf8]">
+              Perfil efetivo: {isLowRamEffective ? 'Econômico ativo' : 'Padrão'}
             </p>
             <button
               type="button"
               onClick={onToggleManualLowRam}
-              className="vito-focus-ring vito-btn-secondary mt-3 min-h-[40px] px-4 py-2 text-xs"
+              className="vito-focus-ring vito-btn-secondary mt-3 min-h-[40px] px-4 text-xs"
             >
-              <span>{manualLowRam ? 'Desativar Força Low-RAM' : 'Ativar Economia Low-RAM'}</span>
+              <span>{manualLowRam ? 'Desativar economia manual' : 'Ativar economia'}</span>
             </button>
           </div>
         </div>
       </section>
 
-      {/* Dados locais & Segurança */}
-      <section className="vito-surface-block p-5">
-        <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-vito-cyan">
-          Armazenamento Local &amp; Diagnóstico
-        </h3>
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="border border-vito-cyan/25 bg-vito-canvas p-4">
-            <p className="font-heading text-sm font-bold text-white">Histórico Local</p>
-            <p className="mt-1 font-mono text-[11px] text-slate-300">
-              {historyCount} item(ns) salvo(s)
-            </p>
+      {/* Dados locais & resumo do catálogo */}
+      <section className="vito-surface-block p-5 sm:p-6">
+        <h3 className="font-heading text-lg font-semibold text-white">Dados locais e catálogo</h3>
+
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div className="vito-stat-card p-3.5">
+            <div className="text-xs text-[#8ea7c7]">Reproduzíveis</div>
+            <div className="mt-1 font-heading text-2xl font-bold text-[#38bdf8]">
+              {playableCount.toLocaleString('pt-BR')}
+            </div>
+          </div>
+          <div className="vito-stat-card p-3.5">
+            <div className="text-xs text-[#8ea7c7]">Catalogados</div>
+            <div className="mt-1 font-heading text-2xl font-bold text-white">
+              {totalCatalogCount.toLocaleString('pt-BR')}
+            </div>
+          </div>
+          <div className="vito-stat-card p-3.5">
+            <div className="text-xs text-[#8ea7c7]">Histórico</div>
+            <div className="mt-1 font-heading text-2xl font-bold text-white">{historyCount}</div>
+          </div>
+          <div className="vito-stat-card p-3.5">
+            <div className="text-xs text-[#8ea7c7]">Favoritos</div>
+            <div className="mt-1 font-heading text-2xl font-bold text-white">{favoritesCount}</div>
+          </div>
+        </div>
+
+        <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(148,184,232,0.12)] bg-[#081324] p-4">
+            <div>
+              <p className="font-heading text-sm font-semibold text-white">Histórico local</p>
+              <p className="text-xs text-[#8ea7c7]">{historyCount} item(ns) salvo(s)</p>
+            </div>
             {confirmClearHistory ? (
-              <div className="mt-3 flex gap-2">
+              <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     onClearHistory();
                     setConfirmClearHistory(false);
-                    setNotice('Histórico local removido com sucesso.');
+                    setNotice('Histórico local removido.');
                   }}
-                  className="vito-focus-ring border border-vito-accent bg-vito-accent px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-white"
+                  className="vito-focus-ring rounded-xl bg-[#ff2e54] px-3 py-1.5 text-xs font-semibold text-white"
                 >
                   Confirmar
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClearHistory(false)}
-                  className="vito-focus-ring vito-btn-secondary px-3 py-1.5 text-[11px]"
+                  className="vito-focus-ring vito-btn-secondary px-3 py-1.5 text-xs"
                 >
-                  <span>Não</span>
+                  Cancelar
                 </button>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setConfirmClearHistory(true)}
-                className="vito-focus-ring vito-btn-secondary mt-3 px-3 py-2 text-xs"
+                className="vito-focus-ring vito-btn-secondary px-3.5 py-2 text-xs"
               >
-                <span>Limpar Histórico</span>
+                Limpar histórico
               </button>
             )}
           </div>
 
-          <div className="border border-vito-cyan/25 bg-vito-canvas p-4">
-            <p className="font-heading text-sm font-bold text-white">Favoritos</p>
-            <p className="mt-1 font-mono text-[11px] text-slate-300">
-              {favoritesCount} canal(is)/item(ns)
-            </p>
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[rgba(148,184,232,0.12)] bg-[#081324] p-4">
+            <div>
+              <p className="font-heading text-sm font-semibold text-white">Favoritos</p>
+              <p className="text-xs text-[#8ea7c7]">{favoritesCount} item(ns) salvo(s)</p>
+            </div>
             {confirmClearFavs ? (
-              <div className="mt-3 flex gap-2">
+              <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     onClearFavorites();
                     setConfirmClearFavs(false);
-                    setNotice('Lista de favoritos limpa.');
+                    setNotice('Favoritos removidos.');
                   }}
-                  className="vito-focus-ring border border-vito-accent bg-vito-accent px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-white"
+                  className="vito-focus-ring rounded-xl bg-[#ff2e54] px-3 py-1.5 text-xs font-semibold text-white"
                 >
                   Confirmar
                 </button>
                 <button
                   type="button"
                   onClick={() => setConfirmClearFavs(false)}
-                  className="vito-focus-ring vito-btn-secondary px-3 py-1.5 text-[11px]"
+                  className="vito-focus-ring vito-btn-secondary px-3 py-1.5 text-xs"
                 >
-                  <span>Não</span>
+                  Cancelar
                 </button>
               </div>
             ) : (
               <button
                 type="button"
                 onClick={() => setConfirmClearFavs(true)}
-                className="vito-focus-ring vito-btn-secondary mt-3 px-3 py-2 text-xs"
+                className="vito-focus-ring vito-btn-secondary px-3.5 py-2 text-xs"
               >
-                <span>Limpar Favoritos</span>
+                Limpar favoritos
               </button>
             )}
-          </div>
-
-          <div className="border border-vito-cyan/25 bg-vito-canvas p-4">
-            <p className="font-heading text-sm font-bold text-white">Laboratório de Segurança</p>
-            <p className="mt-1 font-mono text-[11px] text-slate-300">
-              Diagnóstico HTTPS, allowlist e capacidades (?lab=1)
-            </p>
-            <button
-              type="button"
-              onClick={onOpenLab}
-              className="vito-focus-ring vito-btn-primary mt-3 px-3 py-2 text-xs"
-            >
-              <span>Abrir Security Lab</span>
-            </button>
           </div>
         </div>
 
         {notice && (
-          <p className="mt-3 border-l-4 border-vito-cyan bg-vito-canvas px-3 py-2 font-mono text-xs text-vito-cyan">
+          <p className="mt-4 rounded-xl border border-[#38bdf8]/30 bg-[#0e2240] px-3.5 py-2.5 text-xs font-medium text-[#cbe6ff]">
             {notice}
           </p>
         )}
       </section>
 
-      {/* Transparência honestidade */}
-      <section className="vito-surface-block p-5">
-        <span className="vito-kicker !text-[10px]">TRANSPARÊNCIA &amp; STATUS</span>
-        <h3 className="mt-2 font-heading text-lg font-bold text-white">
-          Catálogo vs. Reprodução Real e Homologação
-        </h3>
-        <ul className="mt-3 space-y-2 font-sans text-sm leading-relaxed text-slate-300">
-          <li>
-            • <strong className="text-white">Reproduzíveis no App ({playableCount.toLocaleString('pt-BR')}):</strong>{' '}
-            canais com stream HTTPS autorizado no catálogo integrado, playlists particulares
-            importadas pelo usuário ou addons ativos com streams HTTPS públicos.
-          </li>
-          <li>
-            • <strong className="text-white">Total Catalogado ({totalCatalogCount.toLocaleString('pt-BR')}):</strong>{' '}
-            soma dos metadados públicos (inclui canais de assinatura, portais externos oficiais,
-            em revisão e indisponíveis — não equivale ao total de sinais reproduzíveis).
-          </li>
-          <li>
-            • <strong className="text-white">Verificação automatizada vs. homologação física:</strong>{' '}
-            testes unitários e fixtures locais validam o player, filtros HTTPS/anti-SSRF e navegação.
-            A disponibilidade contínua de emissoras remotas depende de CORS/restrições geográficas,
-            e a homologação final em hardware físico (Android TV, TV Box e iOS Safari standalone)
-            deve ser registrada separadamente.
-          </li>
-        </ul>
-      </section>
+      {/* Diagnóstico técnico recolhível */}
+      <details className="vito-details vito-surface-block">
+        <summary className="vito-focus-ring flex items-center justify-between rounded-2xl px-5 py-4 text-sm font-semibold text-[#d7e2f0] hover:text-white">
+          <span>Diagnóstico técnico e transparência</span>
+          <ChevronDownIcon className="h-4 w-4 text-[#8ea7c7]" />
+        </summary>
+        <div className="space-y-4 border-t border-[rgba(148,184,232,0.12)] px-5 py-4">
+          <div className="grid grid-cols-1 gap-2 rounded-xl bg-[#081324] p-3.5 font-mono text-xs text-[#b9cde6] sm:grid-cols-2">
+            <div>
+              <strong className="text-[#38bdf8]">Form factor:</strong>{' '}
+              {capabilities?.formFactor ?? 'desconhecido'}
+            </div>
+            <div>
+              <strong className="text-[#38bdf8]">Entrada primária:</strong>{' '}
+              {capabilities?.primaryInput ?? 'pointer'}
+            </div>
+            <div>
+              <strong className="text-[#38bdf8]">Low-RAM hardware:</strong>{' '}
+              {capabilities?.isLowRamDevice ? 'sim' : 'não'}
+            </div>
+            <div>
+              <strong className="text-[#38bdf8]">Manual TV mode:</strong>{' '}
+              {capabilities?.manualTvModeEnabled ? 'sim' : 'não'}
+            </div>
+          </div>
+
+          <ul className="space-y-2 text-sm leading-relaxed text-[#9cb4d4]">
+            <li>
+              <strong className="text-white">
+                Reproduzíveis ({playableCount.toLocaleString('pt-BR')}):
+              </strong>{' '}
+              canais com stream HTTPS autorizado no catálogo integrado, playlists particulares
+              importadas pelo usuário ou addons ativos com streams HTTPS públicos.
+            </li>
+            <li>
+              <strong className="text-white">
+                Total catalogado ({totalCatalogCount.toLocaleString('pt-BR')}):
+              </strong>{' '}
+              metadados públicos totais (inclui canais por assinatura, portais externos oficiais,
+              em revisão e indisponíveis).
+            </li>
+            <li>
+              A disponibilidade contínua de emissoras remotas depende de CORS, CDN e restrições
+              geográficas da própria emissora.
+            </li>
+          </ul>
+
+          <div>
+            <button
+              type="button"
+              onClick={onOpenLab}
+              className="vito-focus-ring vito-btn-secondary px-4 py-2 text-xs"
+            >
+              <span>Abrir Laboratório de Segurança</span>
+            </button>
+          </div>
+        </div>
+      </details>
     </div>
   );
 };

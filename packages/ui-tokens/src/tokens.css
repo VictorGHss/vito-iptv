@@ -1,51 +1,61 @@
 :root {
-  /* Paleta Vito IPTV — estética Persona (midnight, electric blue, cyan e crimson cirúrgico) */
-  --vito-midnight: #040b16;
-  --vito-elevated: #09172e;
-  --vito-deep: #102b57;
+  /* Paleta Vito IPTV R09 — streaming moderno (midnight blue, electric blue, cyan e crimson cirúrgico) */
+  --vito-midnight: #050c18;
+  --vito-elevated: #0b1629;
+  --vito-hover: #122340;
+  --vito-deep: #102447;
   --vito-electric: #0e7cff;
-  --vito-cyan: #3ce2ff;
-  --vito-ice: #f4f9ff;
+  --vito-cyan: #38bdf8;
+  --vito-cyan-bright: #3ce2ff;
+  --vito-ice: #f1f6fd;
   --vito-white: #ffffff;
+  /* Crimson reservado estritamente para indicador de ao vivo e barra de progresso */
   --vito-accent: #ff2e54;
 
   /* Superfícies e bordas */
   --vito-bg: var(--vito-midnight);
   --vito-surface: var(--vito-elevated);
-  --vito-surface-deep: #0e2345;
-  --vito-border-subtle: rgba(60, 226, 255, 0.2);
-  --vito-border-strong: rgba(14, 124, 255, 0.65);
-  --vito-border-accent: rgba(255, 46, 84, 0.8);
+  --vito-surface-rail: #07101f;
+  --vito-surface-deep: #081324;
+  --vito-surface-hover: var(--vito-hover);
+  --vito-surface-card-top: #0e1d36;
+  --vito-surface-card-bot: #091325;
+  --vito-scrim: rgba(3, 8, 16, 0.88);
+  --vito-border-subtle: rgba(148, 184, 232, 0.14);
+  --vito-border-strong: rgba(56, 189, 248, 0.42);
+  --vito-border-accent: rgba(255, 46, 84, 0.55);
 
   /* Tipografia */
   --vito-text: var(--vito-ice);
-  --vito-text-secondary: #bfd4ee;
-  --vito-text-muted: #7e9bc0;
-  --vito-text-inverse: #040b16;
+  --vito-text-secondary: #b9cde6;
+  --vito-text-muted: #7c95b8;
+  --vito-text-inverse: #050c18;
 
-  --vito-font-display: 'Anton', Impact, 'Arial Narrow', system-ui, sans-serif;
+  --vito-font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --vito-font-heading: 'Space Grotesk', system-ui, -apple-system, sans-serif;
   --vito-font-sans: 'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --vito-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
+  /* Raios de borda */
+  --vito-radius-sm: 8px;
+  --vito-radius-md: 12px;
+  --vito-radius-lg: 16px;
+  --vito-radius-pill: 9999px;
+
+  /* Elevação suave (sem sombras duras e sem backdrop-filter para Chrome 60+) */
+  --vito-shadow-card: 0 6px 20px rgba(2, 8, 18, 0.36);
+  --vito-shadow-hover: 0 14px 32px rgba(2, 8, 18, 0.52);
+  --vito-shadow-active: 0 10px 28px rgba(14, 124, 255, 0.24);
+  --vito-shadow-focus-tv: 0 16px 40px rgba(2, 8, 18, 0.68), 0 0 0 3px #3ce2ff;
+  --vito-progress-track: rgba(148, 184, 232, 0.2);
+
   /* Ritmo e curvas de animação */
   --vito-ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --vito-ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
   --vito-ease-fluid: cubic-bezier(0.16, 1, 0.3, 1);
-  --vito-duration-fast: 220ms;
-  --vito-duration-base: 380ms;
+  --vito-duration-fast: 180ms;
+  --vito-duration-base: 260ms;
 
   /* Safe-area TV (5% overscan) */
   --vito-tv-overscan-x: 48px;
   --vito-tv-overscan-y: 27px;
-
-  /* R08 Streaming UI tokens (sem backdrop-filter para Chrome 60+) */
-  --vito-scrim: rgba(4, 11, 22, 0.92);
-  --vito-surface-rail: #071327;
-  --vito-surface-card-top: #0c1f3f;
-  --vito-surface-card-bot: #071327;
-  --vito-shadow-hard: 5px 5px 0px rgba(10, 34, 70, 0.95);
-  --vito-shadow-electric: 7px 7px 0px #0e7cff;
-  --vito-shadow-accent: 7px 7px 0px #ff2e54;
-  --vito-progress-track: rgba(60, 226, 255, 0.2);
 }
